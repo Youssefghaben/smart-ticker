@@ -1,0 +1,16 @@
+{
+  "name": "smart-ticker",
+  "version": "2.5.3",
+  "private": true,
+  "description": "Smart Ticker - Saudi market terminal (frontend source and page build)",
+  "type": "module",
+  "scripts": {
+    "build": "node build/build.mjs",
+    "check": "node build/build.mjs --check",
+    "test": "node --test",
+    "serve": "node build/serve.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,21 @@
+/* 60-cloud.css */
+/* cloud link: server pill, wallet button, overlays, ticket, wallet */
+.nav-tab.sx-cloud-off { display: none !important; }
+.sx-cloud-pill { flex: none; margin-inline-start: 8px; font-size: 11px; color: #94A3B8; cursor: default; transition: color .3s; }
+.sx-cloud-pill.sx-c-online { color: #22C55E; } .sx-cloud-pill.sx-c-offline { color: #EF4444; } .sx-cloud-pill.sx-c-connecting, .sx-cloud-pill.sx-c-starting { color: #F59E0B; }
+.sx-wallet-btn { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 26px; margin-inline-start: 10px; padding: 0 10px; border: 1px solid #2A3B57; border-radius: 6px; background: transparent; color: #E6EDF7; font: 600 12px 'IBM Plex Sans', sans-serif; cursor: pointer; }
+.sx-wallet-btn:hover { border-color: #1463FF; }
+html[data-sts-theme="light"] .sx-wallet-btn { border-color: #CBD5E1; color: #0B1524; }
+.sx-ov { position: fixed; inset: 0; display: grid; place-items: center; background: rgba(5,10,20,.72); backdrop-filter: blur(3px); z-index: 5; }
+.sx-ov-card { width: min(460px, calc(100vw - 32px)); padding: 28px; border-radius: 14px; background: var(--panel); color: var(--ink); text-align: center; box-shadow: var(--shadow); }
+.sx-ov-ic { font-size: 36px; } .sx-ov-t { margin: 10px 0 6px; font-size: 18px; font-weight: 700; } .sx-ov-m { margin-bottom: 18px; color: var(--ink2); white-space: pre-wrap; }
+.sx-ov-card .sx-btn { display: inline-flex; align-items: center; text-decoration: none; }
+.sx-msg-warning .sx-dlg-head { box-shadow: inset 4px 0 0 #F59E0B; } .sx-msg-critical .sx-dlg-head { box-shadow: inset 4px 0 0 #EF4444; } .sx-msg-success .sx-dlg-head { box-shadow: inset 4px 0 0 #16A34A; }
+.sx-tk-side { margin-bottom: 12px; } .sx-tk-side .sx-btn { flex: 1; height: 34px; }
+.sx-tk-sum { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 18px; padding: 10px 12px; border-radius: 8px; background: var(--panel2); }
+.sx-tk-row { display: flex; justify-content: space-between; gap: 8px; }
+.sx-wl-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.sx-wl-bal { font-size: 24px; font-weight: 700; }
+.sx-wl-list { max-height: 46vh; overflow: auto; margin-top: 8px; }
+.sx-empty { padding: 28px; text-align: center; }
+

@@ -1,0 +1,168 @@
+
+<div class="{{themeClass}}" style="position: relative; box-sizing: border-box; width: 100%; height: 100%; min-height: 700px; display: flex; flex-direction: column; overflow: hidden; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 12.5px">
+
+<div style="display: flex; align-items: center; gap: 12px; flex: none; height: 40px; padding-inline-end: 12px; background: var(--panel); border-bottom: 1px solid var(--line)">
+<div style="display: flex; flex-direction: column; justify-content: center; flex: none; height: 40px; padding: 0 12px; background: var(--acc); color: var(--onacc); line-height: 1.1; white-space: nowrap"><span style="font-size: 9.5px; font-weight: 600; letter-spacing: 0.1em; opacity: 0.85">DirectFN</span><span style="font-size: 12.5px; font-weight: 700; letter-spacing: 0.05em">SMART TICKER</span></div>
+<span style="font-size: 14px; font-weight: 700; letter-spacing: 0.04em">REPORTS · BUILD YOUR REPORT</span>
+<span style="color: var(--ai); font-size: 11px; font-weight: 700">{{aiBadge}}</span>
+<button type="button" onClick="{{openWatch}}" style="margin-inline-start: auto; height: 24px; padding: 0 10px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 11px; font-weight: 700; cursor: pointer">MARKET WATCH</button>
+<div data-noi18n="1" title="Language / اللغة" style="display: flex; flex: none; margin: 0 4px; border: 1px solid var(--line3, #3A3A3A); background: var(--panel, #0D0D0D)"><sc-for list="{{i18nLangs}}" as="lg" hint-placeholder-count="2"><button type="button" onClick="{{lg.pick}}" aria-pressed="{{lg.on}}" title="{{lg.tip}}" style="height: 22px; padding: 0 10px; border: 0; background: {{lg.bg}}; color: {{lg.ink}}; font-family: {{lg.font}}; font-size: 11.5px; font-weight: 700; cursor: pointer"><span>{{lg.label}}</span></button></sc-for></div><div style="display: flex; border: 1px solid var(--line3)"><sc-for list="{{themes}}" as="t" hint-placeholder-count="2"><button type="button" onClick="{{t.pick}}" style="height: 22px; padding: 0 10px; border: 0; background: {{t.bg}}; color: {{t.ink}}; font-family: inherit; font-size: 11px; font-weight: 700; cursor: pointer">{{t.label}}</button></sc-for></div>
+</div>
+
+<div style="display: flex; flex: 1; min-height: 0">
+
+<aside style="display: flex; flex-direction: column; flex: none; width: 272px; border-inline-end: 1px solid var(--line); background: var(--panel)">
+<div style="display: flex; align-items: center; gap: 6px; padding: 10px 12px 8px">
+<span style="flex: 1; color: var(--head); font-size: 11px; font-weight: 700; letter-spacing: 0.08em">REPORT LIST</span>
+<button type="button" onClick="{{newReport}}" style="height: 24px; padding: 0 10px; border: 0; background: var(--acc); color: var(--onacc); font-family: inherit; font-size: 11px; font-weight: 700; cursor: pointer">+ NEW REPORT</button>
+</div>
+<div style="padding: 0 12px 8px"><input type="search" value="{{listQ}}" onChange="{{onListQ}}" placeholder="Search reports" aria-label="Search reports" style="box-sizing: border-box; width: 100%; height: 28px; padding: 0 8px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 12px"></div>
+<div style="flex: 1; min-height: 0; overflow: auto">
+<div style="padding: 6px 12px 4px; color: var(--mute); font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em">MY REPORTS</div>
+<sc-if value="{{noMine}}" hint-placeholder-val="{{ false }}"><div style="padding: 2px 12px 8px; color: var(--dim); font-size: 11.5px">Nothing saved yet — open a template or build one, then SAVE.</div></sc-if>
+<sc-for list="{{mine}}" as="r" hint-placeholder-count="2">
+<div style="display: flex; align-items: stretch; background: {{r.bg}}; box-shadow: inset 3px 0 0 {{r.bar}}">
+<button type="button" onClick="{{r.pick}}" style="flex: 1; min-width: 0; padding: 7px 8px 7px 12px; border: 0; background: transparent; color: var(--ink); font-family: inherit; text-align: start; cursor: pointer">
+<div style="display: flex; align-items: center; gap: 6px"><span style="padding: 0 4px; border: 1px solid {{r.bink}}; color: {{r.bink}}; font-size: 9.5px; font-weight: 700; letter-spacing: 0.05em">{{r.badge}}</span><span style="overflow: hidden; font-size: 12.5px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap">{{r.name}}</span></div>
+<div style="margin-top: 2px; color: var(--mute); font-size: 11px">{{r.meta}}</div>
+</button>
+<button type="button" onClick="{{r.del}}" aria-label="Delete report" title="Delete" style="flex: none; width: 28px; border: 0; background: transparent; color: var(--mute); font-size: 14px; cursor: pointer">×</button>
+</div>
+</sc-for>
+<div style="padding: 10px 12px 4px; color: var(--mute); font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em">TEMPLATES</div>
+<sc-for list="{{tpls}}" as="r" hint-placeholder-count="8">
+<button type="button" onClick="{{r.pick}}" style="display: block; width: 100%; padding: 7px 12px; border: 0; background: {{r.bg}}; box-shadow: inset 3px 0 0 {{r.bar}}; color: var(--ink); font-family: inherit; text-align: start; cursor: pointer">
+<div style="display: flex; align-items: center; gap: 6px"><span style="padding: 0 4px; border: 1px solid {{r.bink}}; color: {{r.bink}}; font-size: 9.5px; font-weight: 700; letter-spacing: 0.05em">{{r.badge}}</span><span style="overflow: hidden; font-size: 12.5px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap">{{r.name}}</span></div>
+<div style="margin-top: 2px; color: var(--mute); font-size: 11px">{{r.meta}}</div>
+</button>
+</sc-for>
+</div>
+<div style="flex: none; padding: 10px 12px; border-top: 1px solid var(--line); background: var(--aibg)">
+<div style="color: var(--ai); font-size: 11px; font-weight: 700; letter-spacing: 0.06em">✦ BUILD A REPORT WITH AI</div>
+<textarea value="{{askText}}" onChange="{{onAsk}}" onKeyDown="{{askKey}}" rows="3" placeholder="e.g. Banks with net outflow between 10:00 and 11:00, top 5, with a chart and AI summary" aria-label="Describe the report" style="box-sizing: border-box; width: 100%; margin-top: 6px; padding: 6px 8px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 12px; resize: none"></textarea>
+<div style="display: flex; align-items: center; gap: 6px; margin-top: 6px"><span style="flex: 1; color: var(--mute); font-size: 10.5px">{{askVia}}</span><button type="button" onClick="{{askGo}}" style="height: 26px; padding: 0 12px; border: 0; background: var(--ai); color: #FFFFFF; font-family: inherit; font-size: 11px; font-weight: 700; cursor: pointer">{{askBtn}}</button></div>
+<div style="display: flex; flex-direction: column; gap: 3px; margin-top: 6px"><sc-for list="{{askEx}}" as="x" hint-placeholder-count="3"><button type="button" onClick="{{x.use}}" style="padding: 2px 0; border: 0; background: transparent; color: var(--ai); font-family: inherit; font-size: 11px; text-align: start; cursor: pointer">› <span>{{x.t}}</span></button></sc-for></div>
+</div>
+</aside>
+
+<section style="display: flex; flex-direction: column; flex: none; width: 476px; border-inline-end: 1px solid var(--line)">
+<div style="display: flex; align-items: center; gap: 8px; flex: none; padding: 8px 12px; border-bottom: 1px solid var(--line)">
+<input value="{{name}}" onChange="{{onName}}" aria-label="Report name" style="flex: 1; min-width: 0; height: 30px; padding: 0 8px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 14px; font-weight: 700">
+<span style="color: {{dirtyInk}}; font-size: 11px; white-space: nowrap">{{dirtyTxt}}</span>
+</div>
+<div style="flex: 1; min-height: 0; overflow: auto; padding: 0 12px 16px">
+
+<div style="margin-top: 12px; color: var(--head); font-size: 11px; font-weight: 700; letter-spacing: 0.08em">1 · DATA &amp; TIME RANGE</div>
+<div style="display: flex; margin-top: 8px; border: 1px solid var(--line3)"><sc-for list="{{modes}}" as="m" hint-placeholder-count="2"><button type="button" onClick="{{m.pick}}" style="flex: 1; height: 30px; border: 0; background: {{m.bg}}; color: {{m.ink}}; font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer">{{m.label}}</button></sc-for></div>
+
+<sc-if value="{{isRt}}" hint-placeholder-val="{{ true }}">
+<div style="margin-top: 10px; color: var(--mute); font-size: 11px">Time range · today's session (10:00 – 15:00)</div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px"><sc-for list="{{rtPresets}}" as="p" hint-placeholder-count="5"><button type="button" onClick="{{p.pick}}" style="height: 24px; padding: 0 9px; border: 1px solid {{p.bd}}; background: {{p.bg}}; color: {{p.ink}}; font-family: inherit; font-size: 11.5px; font-weight: 600; cursor: pointer">{{p.label}}</button></sc-for></div>
+<sc-if value="{{rtCustom}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; gap: 8px; margin-top: 6px"><span style="color: var(--mute); font-size: 11px">From</span><input type="time" min="09:30" max="15:20" value="{{rtFrom}}" onChange="{{onRtFrom}}" aria-label="From time" style="height: 26px; padding: 0 6px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: inherit"><span style="color: var(--mute); font-size: 11px">To</span><input type="time" min="09:30" max="15:20" value="{{rtTo}}" onChange="{{onRtTo}}" aria-label="To time" style="height: 26px; padding: 0 6px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: inherit"></div>
+</sc-if>
+<div style="margin-top: 10px; color: var(--mute); font-size: 11px">Refresh</div>
+<div style="display: flex; align-items: center; gap: 4px; margin-top: 4px"><sc-for list="{{refreshOpts}}" as="p" hint-placeholder-count="2"><button type="button" onClick="{{p.pick}}" style="height: 24px; padding: 0 9px; border: 1px solid {{p.bd}}; background: {{p.bg}}; color: {{p.ink}}; font-family: inherit; font-size: 11.5px; font-weight: 600; cursor: pointer">{{p.label}}</button></sc-for>
+<sc-if value="{{isStatic}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{snapNow}}" style="height: 24px; padding: 0 9px; border: 1px solid var(--line3); background: var(--bg); color: var(--acc); font-family: inherit; font-size: 11.5px; font-weight: 700; cursor: pointer">TAKE SNAPSHOT NOW</button></sc-if></div>
+</sc-if>
+
+<sc-if value="{{isH}}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 10px; color: var(--mute); font-size: 11px">Period</div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px"><sc-for list="{{hPresets}}" as="p" hint-placeholder-count="7"><button type="button" onClick="{{p.pick}}" style="height: 24px; padding: 0 9px; border: 1px solid {{p.bd}}; background: {{p.bg}}; color: {{p.ink}}; font-family: inherit; font-size: 11.5px; font-weight: 600; cursor: pointer">{{p.label}}</button></sc-for></div>
+<div style="display: flex; align-items: center; gap: 8px; margin-top: 6px"><span style="color: var(--mute); font-size: 11px">From</span><input type="date" min="{{hMin}}" max="{{hMax}}" value="{{hFrom}}" onChange="{{onHFrom}}" aria-label="From date" style="height: 26px; padding: 0 6px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: inherit"><span style="color: var(--mute); font-size: 11px">To</span><input type="date" min="{{hMin}}" max="{{hMax}}" value="{{hTo}}" onChange="{{onHTo}}" aria-label="To date" style="height: 26px; padding: 0 6px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: inherit"></div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 8px"><span style="width: 56px; color: var(--mute); font-size: 11px">Interval</span><sc-for list="{{intervals}}" as="p" hint-placeholder-count="3"><button type="button" onClick="{{p.pick}}" style="height: 24px; padding: 0 9px; border: 1px solid {{p.bd}}; background: {{p.bg}}; color: {{p.ink}}; font-family: inherit; font-size: 11.5px; font-weight: 600; cursor: pointer">{{p.label}}</button></sc-for></div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 6px"><span style="width: 56px; color: var(--mute); font-size: 11px">Rows</span><sc-for list="{{rowModes}}" as="p" hint-placeholder-count="2"><button type="button" onClick="{{p.pick}}" style="height: 24px; padding: 0 9px; border: 1px solid {{p.bd}}; background: {{p.bg}}; color: {{p.ink}}; font-family: inherit; font-size: 11.5px; font-weight: 600; cursor: pointer">{{p.label}}</button></sc-for></div>
+<sc-if value="{{isPeriods}}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: center; gap: 8px; margin-top: 6px"><span style="width: 56px; color: var(--mute); font-size: 11px">Symbol</span><select onChange="{{onPeriodSym}}" aria-label="Symbol" style="flex: 1; height: 26px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: inherit"><sc-for list="{{symOpts}}" as="o" hint-placeholder-count="20"><option value="{{o.value}}" selected="{{o.selected}}">{{o.label}}</option></sc-for></select></div></sc-if>
+</sc-if>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px">
+<label style="display: flex; flex-direction: column; gap: 3px; color: var(--mute); font-size: 11px">Sector<select onChange="{{onSector}}" style="height: 26px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 12px"><sc-for list="{{sectors}}" as="o" hint-placeholder-count="6"><option value="{{o.value}}" selected="{{o.selected}}">{{o.label}}</option></sc-for></select></label>
+<label style="display: flex; flex-direction: column; gap: 3px; color: var(--mute); font-size: 11px">Symbols<select onChange="{{onList}}" style="height: 26px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 12px"><sc-for list="{{lists}}" as="o" hint-placeholder-count="3"><option value="{{o.value}}" selected="{{o.selected}}">{{o.label}}</option></sc-for></select></label>
+<label style="display: flex; flex-direction: column; gap: 3px; color: var(--mute); font-size: 11px">Sort by<span style="display: flex; gap: 4px"><select onChange="{{onSort}}" style="flex: 1; min-width: 0; height: 26px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 12px"><sc-for list="{{sortOpts}}" as="o" hint-placeholder-count="20"><option value="{{o.value}}" selected="{{o.selected}}">{{o.label}}</option></sc-for></select><button type="button" onClick="{{flipSort}}" style="height: 26px; padding: 0 8px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 11px; font-weight: 700; cursor: pointer">{{sortDirTxt}}</button></span></label>
+<label style="display: flex; flex-direction: column; gap: 3px; color: var(--mute); font-size: 11px">Top N rows<input type="number" min="1" max="20" value="{{topN}}" onChange="{{onTopN}}" style="height: 24px; padding: 0 6px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 12px"></label>
+</div>
+<div style="display: flex; align-items: center; gap: 6px; margin-top: 8px"><span style="color: var(--mute); font-size: 11px">Only rows where</span><select onChange="{{onCondCol}}" aria-label="Filter column" style="flex: 1; min-width: 0; height: 26px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 12px"><sc-for list="{{condOpts}}" as="o" hint-placeholder-count="10"><option value="{{o.value}}" selected="{{o.selected}}">{{o.label}}</option></sc-for></select>
+<sc-if value="{{hasCond}}" hint-placeholder-val="{{ false }}"><sc-for list="{{condOps}}" as="p" hint-placeholder-count="2"><button type="button" onClick="{{p.pick}}" style="width: 26px; height: 26px; border: 1px solid {{p.bd}}; background: {{p.bg}}; color: {{p.ink}}; font-family: inherit; font-weight: 700; cursor: pointer">{{p.label}}</button></sc-for><input type="number" value="{{condVal}}" onChange="{{onCondVal}}" aria-label="Filter value" style="width: 80px; height: 24px; padding: 0 6px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: inherit"></sc-if></div>
+
+<div style="display: flex; align-items: center; margin-top: 16px"><span style="flex: 1; color: var(--head); font-size: 11px; font-weight: 700; letter-spacing: 0.08em">2 · COLUMNS</span><span style="color: var(--mute); font-size: 11px">{{colCount}}</span><button type="button" onClick="{{allCols}}" style="margin-inline-start: 8px; height: 22px; padding: 0 8px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink2); font-family: inherit; font-size: 10.5px; font-weight: 700; cursor: pointer">ALL AVAILABLE</button><button type="button" onClick="{{clearCols}}" style="margin-inline-start: 4px; height: 22px; padding: 0 8px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink2); font-family: inherit; font-size: 10.5px; font-weight: 700; cursor: pointer">CLEAR</button></div>
+<div style="display: flex; flex-wrap: wrap; gap: 3px; margin-top: 6px"><sc-for list="{{groups}}" as="p" hint-placeholder-count="7"><button type="button" onClick="{{p.pick}}" style="height: 22px; padding: 0 8px; border: 1px solid {{p.bd}}; background: {{p.bg}}; color: {{p.ink}}; font-family: inherit; font-size: 11px; font-weight: 600; cursor: pointer">{{p.label}}</button></sc-for></div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px"><sc-for list="{{colChips}}" as="c" hint-placeholder-count="12"><button type="button" onClick="{{c.toggle}}" title="{{c.tip}}" aria-pressed="{{c.on}}" style="height: 24px; padding: 0 8px; border: 1px solid {{c.bd}}; background: {{c.bg}}; color: {{c.ink}}; font-family: inherit; font-size: 11.5px; cursor: pointer"><span style="font-weight: 700">{{c.mark}}</span> <span>{{c.label}}</span></button></sc-for></div>
+<div style="margin-top: 8px; border: 1px solid var(--line)"><sc-for list="{{selCols}}" as="c" hint-placeholder-count="6"><div style="display: flex; align-items: center; height: 24px; padding: 0 4px 0 8px; border-bottom: 1px solid var(--rule); font-size: 12px"><span style="flex: 1">{{c.label}}</span><button type="button" onClick="{{c.up}}" aria-label="Move up" style="width: 22px; height: 20px; border: 0; background: transparent; color: var(--mute); cursor: pointer">↑</button><button type="button" onClick="{{c.down}}" aria-label="Move down" style="width: 22px; height: 20px; border: 0; background: transparent; color: var(--mute); cursor: pointer">↓</button><button type="button" onClick="{{c.remove}}" aria-label="Remove column" style="width: 22px; height: 20px; border: 0; background: transparent; color: var(--mute); cursor: pointer">×</button></div></sc-for></div>
+
+<div style="margin-top: 16px; color: var(--head); font-size: 11px; font-weight: 700; letter-spacing: 0.08em">3 · REPORT LAYOUT</div>
+<div style="display: flex; flex-direction: column; gap: 4px; margin-top: 6px"><sc-for list="{{blockList}}" as="b" hint-placeholder-count="5"><div style="display: flex; align-items: center; border: 1px solid {{b.bd}}; background: {{b.bg}}"><button type="button" onClick="{{b.pick}}" style="flex: 1; display: flex; align-items: baseline; gap: 8px; height: 28px; padding: 0 8px; border: 0; background: transparent; color: var(--ink); font-family: inherit; text-align: start; cursor: pointer"><span style="font-size: 12px; font-weight: 600">{{b.label}}</span><span style="color: var(--mute); font-size: 11px">{{b.sub}}</span></button><button type="button" onClick="{{b.up}}" aria-label="Move block up" style="width: 24px; height: 26px; border: 0; background: transparent; color: var(--mute); cursor: pointer">↑</button><button type="button" onClick="{{b.down}}" aria-label="Move block down" style="width: 24px; height: 26px; border: 0; background: transparent; color: var(--mute); cursor: pointer">↓</button><button type="button" onClick="{{b.remove}}" aria-label="Remove block" style="width: 24px; height: 26px; border: 0; background: transparent; color: var(--mute); cursor: pointer">×</button></div></sc-for></div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px"><sc-for list="{{adds}}" as="a" hint-placeholder-count="6"><button type="button" onClick="{{a.add}}" style="height: 24px; padding: 0 8px; border: 1px dashed var(--line3); background: var(--bg); color: var(--ink2); font-family: inherit; font-size: 11.5px; font-weight: 600; cursor: pointer">{{a.label}}</button></sc-for></div>
+
+<div style="margin-top: 10px; padding: 10px; border: 1px solid var(--line); background: var(--panel)">
+<div style="color: var(--ink2); font-size: 11px; font-weight: 700; letter-spacing: 0.05em">{{blkTitle}}</div>
+<sc-if value="{{blk.isOther}}" hint-placeholder-val="{{ false }}"><div style="margin-top: 4px; color: var(--mute); font-size: 11.5px">{{blk.otherNote}}</div></sc-if>
+<sc-if value="{{blk.isChart}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px"><sc-for list="{{blk.charts}}" as="p" hint-placeholder-count="3"><button type="button" onClick="{{p.pick}}" style="height: 24px; padding: 0 9px; border: 1px solid {{p.bd}}; background: {{p.bg}}; color: {{p.ink}}; font-family: inherit; font-size: 11.5px; font-weight: 600; cursor: pointer">{{p.label}}</button></sc-for></div>
+<label style="display: flex; align-items: center; gap: 8px; margin-top: 6px; color: var(--mute); font-size: 11px">Metric<select onChange="{{blk.onMetric}}" style="flex: 1; height: 26px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 12px"><sc-for list="{{blk.metrics}}" as="o" hint-placeholder-count="12"><option value="{{o.value}}" selected="{{o.selected}}">{{o.label}}</option></sc-for></select></label>
+</sc-if>
+<sc-if value="{{blk.isImage}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px"><sc-for list="{{blk.srcs}}" as="p" hint-placeholder-count="3"><button type="button" onClick="{{p.pick}}" style="height: 24px; padding: 0 9px; border: 1px solid {{p.bd}}; background: {{p.bg}}; color: {{p.ink}}; font-family: inherit; font-size: 11.5px; font-weight: 600; cursor: pointer">{{p.label}}</button></sc-for></div>
+<sc-if value="{{blk.srcApp}}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px"><sc-for list="{{blk.apps}}" as="p" hint-placeholder-count="3"><button type="button" onClick="{{p.pick}}" style="height: 24px; padding: 0 9px; border: 1px solid {{p.bd}}; background: {{p.bg}}; color: {{p.ink}}; font-family: inherit; font-size: 11.5px; cursor: pointer">{{p.label}}</button></sc-for></div><div style="margin-top: 4px; color: var(--mute); font-size: 11px">Drawn from the report's own data, so it updates with the report.</div></sc-if>
+<sc-if value="{{blk.srcFile}}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: center; gap: 8px; margin-top: 6px"><label style="display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-size: 11.5px; font-weight: 700; cursor: pointer">CHOOSE IMAGE…<input type="file" accept="image/*" onChange="{{blk.onFile}}" style="display: none"></label><span style="color: var(--mute); font-size: 11px">{{blk.fileName}}</span></div></sc-if>
+<sc-if value="{{blk.srcUrl}}" hint-placeholder-val="{{ false }}"><input value="{{blk.url}}" onChange="{{blk.onUrl}}" placeholder="https://… image link (PNG, JPG, SVG)" aria-label="Image URL" style="box-sizing: border-box; width: 100%; height: 26px; margin-top: 6px; padding: 0 8px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 12px"><div style="margin-top: 4px; color: var(--mute); font-size: 11px">External images load from their site; some sites block embedding.</div></sc-if>
+<input value="{{blk.caption}}" onChange="{{blk.onCaption}}" placeholder="Caption" aria-label="Caption" style="box-sizing: border-box; width: 100%; height: 26px; margin-top: 6px; padding: 0 8px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 12px">
+</sc-if>
+<sc-if value="{{blk.isAi}}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: center; gap: 8px; margin-top: 6px"><button type="button" onClick="{{blk.aiGo}}" style="height: 26px; padding: 0 12px; border: 0; background: var(--ai); color: #FFFFFF; font-family: inherit; font-size: 11px; font-weight: 700; cursor: pointer">{{blk.aiBtn}}</button><span style="color: var(--mute); font-size: 11px">{{blk.aiVia}}</span></div><textarea value="{{blk.text}}" onChange="{{blk.onText}}" rows="4" aria-label="Commentary text" placeholder="The commentary appears here — you can edit it" style="box-sizing: border-box; width: 100%; margin-top: 6px; padding: 6px 8px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 12px; resize: vertical"></textarea></sc-if>
+<sc-if value="{{blk.isText}}" hint-placeholder-val="{{ false }}"><textarea value="{{blk.text}}" onChange="{{blk.onText}}" rows="4" aria-label="Text" placeholder="Type a note for the report" style="box-sizing: border-box; width: 100%; margin-top: 6px; padding: 6px 8px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 12px; resize: vertical"></textarea></sc-if>
+</div>
+
+<div style="margin-top: 16px; color: var(--head); font-size: 11px; font-weight: 700; letter-spacing: 0.08em">4 · SCHEDULE</div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px"><sc-for list="{{schedules}}" as="p" hint-placeholder-count="4"><button type="button" onClick="{{p.pick}}" style="height: 24px; padding: 0 9px; border: 1px solid {{p.bd}}; background: {{p.bg}}; color: {{p.ink}}; font-family: inherit; font-size: 11.5px; font-weight: 600; cursor: pointer">{{p.label}}</button></sc-for></div>
+</div>
+<div style="display: flex; gap: 6px; flex: none; padding: 8px 12px; border-top: 1px solid var(--line); background: var(--panel)">
+<button type="button" onClick="{{save}}" style="flex: 1; height: 30px; border: 0; background: var(--acc); color: var(--onacc); font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer">SAVE TO MY REPORTS</button>
+<button type="button" onClick="{{dup}}" style="height: 30px; padding: 0 12px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer">DUPLICATE</button>
+</div>
+</section>
+
+<main style="position: relative; display: flex; flex-direction: column; flex: 1; min-width: 0">
+<div style="display: flex; align-items: center; gap: 8px; flex: none; height: 44px; padding: 0 12px; border-bottom: 1px solid var(--line); background: var(--panel)">
+<span style="color: var(--head); font-size: 11px; font-weight: 700; letter-spacing: 0.08em">PREVIEW</span>
+<span style="padding: 1px 6px; border: 1px solid {{sInk}}; color: {{sInk}}; font-family: var(--num); font-size: 11px; font-weight: 700">{{sNow}}</span>
+<button type="button" onClick="{{run}}" style="height: 26px; padding: 0 10px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 11px; font-weight: 700; cursor: pointer">{{runTxt}}</button>
+<div style="position: relative; margin-inline-start: auto">
+<button type="button" onClick="{{toggleExport}}" aria-expanded="{{exportOpen}}" style="height: 28px; padding: 0 14px; border: 0; background: var(--acc); color: var(--onacc); font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer">EXPORT ▾</button>
+<sc-if value="{{exportOpen}}" hint-placeholder-val="{{ false }}">
+<div role="menu" style="position: absolute; top: 32px; right: 0; z-index: 20; width: 300px; padding: 4px 0; border: 1px solid var(--line3); background: var(--bg); box-shadow: var(--shadow)">
+<sc-for list="{{exportItems}}" as="x" hint-placeholder-count="7"><button type="button" role="menuitem" onClick="{{x.go}}" class="xm" style="display: flex; align-items: center; width: 100%; height: 30px; padding: 0 12px; border: 0; background: transparent; color: var(--ink); font-family: inherit; font-size: 12.5px; text-align: start; cursor: pointer"><span style="flex: 1">{{x.label}}</span><span style="color: {{x.tagInk}}; font-size: 10.5px; font-weight: 700">{{x.tag}}</span></button></sc-for>
+</div>
+</sc-if>
+</div>
+</div>
+<div style="flex: 1; min-height: 0; overflow: auto; padding: 18px; background: var(--panel2)">
+<div style="max-width: 860px; margin: 0 auto; padding: 24px 28px; border: 1px solid var(--line); background: var(--bg); box-shadow: 0 2px 10px rgba(15,23,42,0.06)">
+<div style="color: var(--acc); font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em">SMART TICKER · REPORT</div>
+<div style="margin-top: 4px; font-size: 21px; font-weight: 700">{{pTitle}}</div>
+<div style="margin-top: 3px; color: var(--mute); font-family: var(--num); font-size: 12px">{{rangeTxt}}</div>
+<sc-for list="{{view}}" as="v" hint-placeholder-count="4">
+<div onClick="{{v.pick}}" style="margin-top: 16px; outline: 2px solid {{v.ring}}; outline-offset: 4px; cursor: pointer">
+<sc-if value="{{v.isKpi}}" hint-placeholder-val="{{ false }}"><div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px"><sc-for list="{{v.kpis}}" as="k" hint-placeholder-count="5"><div style="padding: 8px 10px; border: 1px solid var(--line)"><div style="color: var(--mute); font-size: 11px">{{k.label}}</div><div style="margin-top: 2px; color: {{k.ink}}; font-family: var(--num); font-size: 18px; font-weight: 700">{{k.value}}</div><div style="overflow: hidden; color: var(--mute); font-size: 11px; text-overflow: ellipsis; white-space: nowrap">{{k.sub}}</div></div></sc-for></div></sc-if>
+<sc-if value="{{v.isTable}}" hint-placeholder-val="{{ true }}">
+<div style="overflow-x: auto; border: 1px solid var(--line)">
+<div style="display: grid; grid-template-columns: {{v.gtc}}; min-width: max-content; background: var(--chip); font-size: 11px; font-weight: 700"><sc-for list="{{v.head}}" as="h" hint-placeholder-count="6"><div style="padding: 6px 8px; text-align: {{h.al}}; white-space: nowrap">{{h.t}}</div></sc-for></div>
+<sc-for list="{{v.rows}}" as="r" hint-placeholder-count="8"><div style="display: grid; grid-template-columns: {{v.gtc}}; min-width: max-content; border-top: 1px solid var(--rule); background: {{r.bg}}; font-size: 12px"><sc-for list="{{r.cells}}" as="c" hint-placeholder-count="6"><div style="padding: 4px 8px; color: {{c.ink}}; font-family: var(--num); font-weight: {{c.fw}}; text-align: {{c.al}}; white-space: nowrap">{{c.t}}</div></sc-for></div></sc-for>
+<sc-if value="{{v.empty}}" hint-placeholder-val="{{ false }}"><div style="padding: 14px; color: var(--mute)">No rows match the filters.</div></sc-if>
+</div>
+</sc-if>
+<sc-if value="{{v.isImg}}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{v.has}}" hint-placeholder-val="{{ true }}"><img src="{{v.src}}" alt="{{v.cap}}" style="display: block; max-width: 100%; border: 1px solid var(--line)"></sc-if>
+<sc-if value="{{v.none}}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: center; justify-content: center; height: 120px; border: 1px dashed var(--line3); color: var(--mute)">{{v.noneTxt}}</div></sc-if>
+<div style="margin-top: 4px; color: var(--mute); font-size: 11.5px">{{v.cap}}</div>
+</sc-if>
+<sc-if value="{{v.isAi}}" hint-placeholder-val="{{ false }}"><div style="padding: 10px 12px; border-inline-start: 3px solid var(--ai); background: var(--aibg)"><div style="display: flex; align-items: center; gap: 8px"><span style="color: var(--ai); font-size: 11px; font-weight: 700; letter-spacing: 0.06em">✦ AI COMMENTARY</span><span style="color: var(--mute); font-size: 11px">{{v.via}}</span></div><div style="margin-top: 4px; font-size: 13px; line-height: 1.55">{{v.text}}</div></div></sc-if>
+<sc-if value="{{v.isText}}" hint-placeholder-val="{{ false }}"><div style="font-size: 13px; line-height: 1.55; white-space: pre-wrap">{{v.text}}</div></sc-if>
+</div>
+</sc-for>
+<div style="margin-top: 20px; padding-top: 8px; border-top: 1px solid var(--rule); color: var(--dim); font-size: 11px">{{srcNote}}</div>
+</div>
+</div>
+<sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}"><div role="status" style="position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); padding: 8px 14px; background: var(--ink); color: var(--bg); font-size: 12.5px; box-shadow: var(--shadow)">{{toast}}</div></sc-if>
+</main>
+</div>
+</div>
+

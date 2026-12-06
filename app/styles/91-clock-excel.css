@@ -1,0 +1,30 @@
+/* 2.2: the top-panel time flashes on every tick; Excel live link badge */
+/* 2.3: every flash swaps between two identical animations (…-a / …-b) to restart, so it never forces a page layout */
+@keyframes sts-clock-a { 0%, 25% { background: var(--acc, #1a6dff); color: var(--onacc, #fff); box-shadow: 0 0 8px var(--acc, #1a6dff); } 100% { background: transparent; box-shadow: none; } }
+@keyframes sts-clock-b { 0%, 25% { background: var(--acc, #1a6dff); color: var(--onacc, #fff); box-shadow: 0 0 8px var(--acc, #1a6dff); } 100% { background: transparent; box-shadow: none; } }
+[data-sts-local-clock] { display: inline-block; padding: 1px 6px; border-radius: 3px; font-variant-numeric: tabular-nums; font-weight: 600; }
+html.sx-main-win [data-sts-local-clock] { margin-inline-end: 48px; }
+.rw .cl, .tp-v, .sx-tasibar .sx-num { font-variant-numeric: tabular-nums; }   /* 2.4: digits of equal width, so changing prices do not nudge their neighbours */   /* 2.4: fixed place for the XL badge (drawn on top), so the header never changes width */
+.sts-xl-badge.sts-xl-float { position: fixed; z-index: 3; margin: 0; width: 40px; justify-content: center; pointer-events: auto; background: var(--panel, transparent); }
+[data-sts-local-clock].sts-ck-a { animation: sts-clock-a 0.7s ease-out; } [data-sts-local-clock].sts-ck-b { animation: sts-clock-b 0.7s ease-out; }
+@media (prefers-reduced-motion: reduce) { [data-sts-local-clock].sts-ck-a, [data-sts-local-clock].sts-ck-b { animation-duration: 0.3s; } }
+.sts-xl-badge { display: inline-flex; align-items: center; gap: 4px; margin-inline-start: 6px; padding: 0 6px; height: 18px; border: 1px solid var(--line3, #3b4c68); border-radius: 3px; background: transparent; color: var(--mute, #94a3b8); font: 600 11px var(--num, monospace); cursor: pointer; }
+.sts-xl-badge i { width: 7px; height: 7px; border-radius: 50%; background: #64748b; }
+.sts-xl-badge[data-s="on"] i { background: var(--up, #16c784); } .sts-xl-badge[data-s="wait"] i { background: #f5b301; } .sts-xl-badge[data-s="off"] i { background: #64748b; }
+
+/* 2.2: index panel (TASI / NOMUC cards and the TASI bar) flashes green / red when a value changes */
+@keyframes sts-ix-up-a { 0%, 25% { background: var(--up, #16c784); color: #fff; } 100% { background: transparent; } }
+@keyframes sts-ix-up-b { 0%, 25% { background: var(--up, #16c784); color: #fff; } 100% { background: transparent; } }
+@keyframes sts-ix-dn-a { 0%, 25% { background: var(--dn, #ea3943); color: #fff; } 100% { background: transparent; } }
+@keyframes sts-ix-dn-b { 0%, 25% { background: var(--dn, #ea3943); color: #fff; } 100% { background: transparent; } }
+.sts-ix-up-a, .sts-ix-up-b, .sts-ix-dn-a, .sts-ix-dn-b { border-radius: 3px; }
+.sts-ix-up-a { animation: sts-ix-up-a 0.7s ease-out; } .sts-ix-up-b { animation: sts-ix-up-b 0.7s ease-out; }
+.sts-ix-dn-a { animation: sts-ix-dn-a 0.7s ease-out; } .sts-ix-dn-b { animation: sts-ix-dn-b 0.7s ease-out; }
+/* 2.3: Market Watch last price flashes for 0.8 s on every change, whatever the screen redraws in between */
+@keyframes sts-mw-up-a { 0%, 30% { background: rgba(0, 146, 74, 0.34); } 100% { background: transparent; } }
+@keyframes sts-mw-up-b { 0%, 30% { background: rgba(0, 146, 74, 0.34); } 100% { background: transparent; } }
+@keyframes sts-mw-dn-a { 0%, 30% { background: rgba(220, 31, 38, 0.32); } 100% { background: transparent; } }
+@keyframes sts-mw-dn-b { 0%, 30% { background: rgba(220, 31, 38, 0.32); } 100% { background: transparent; } }
+.sts-mw-up-a { animation: sts-mw-up-a 0.8s ease-out; } .sts-mw-up-b { animation: sts-mw-up-b 0.8s ease-out; }
+.sts-mw-dn-a { animation: sts-mw-dn-a 0.8s ease-out; } .sts-mw-dn-b { animation: sts-mw-dn-b 0.8s ease-out; }
+@media (prefers-reduced-motion: reduce) { .sts-ix-up-a, .sts-ix-up-b, .sts-ix-dn-a, .sts-ix-dn-b, .sts-mw-up-a, .sts-mw-up-b, .sts-mw-dn-a, .sts-mw-dn-b { animation-duration: 0.3s; } }

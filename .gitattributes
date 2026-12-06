@@ -1,0 +1,3 @@
+# The page is LF-only and the build refuses CRLF: never let git convert line endings.
+* -text
+*.ico binary

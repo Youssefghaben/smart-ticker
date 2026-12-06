@@ -1,0 +1,579 @@
+
+<div class="{{themeClass}}" style="position: relative; box-sizing: border-box; width: 100%; height: 100%; min-height: 600px; display: flex; flex-direction: column; overflow: hidden; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 12.5px">
+<sc-if value="{{anyOpen}}" hint-placeholder-val="{{ false }}">
+<button type="button" aria-label="Close menu" onClick="{{closeAll}}" style="position: absolute; inset: 0; z-index: 25; border: 0; background: transparent; cursor: default"></button>
+</sc-if>
+<header class="k-head" data-kroot="{{ws.id}}">
+<div class="k-brand"><span>DirectFN</span><b>SMART TICKER</b></div>
+<div class="k-mod"><span class="k-modic"><svg class="k-ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ws.ic}}"></path></svg></span><div style="min-width: 0"><div class="k-modt">{{ws.title}}</div><div class="k-mods">{{ws.sub}}</div></div></div>
+<span class="k-chip" style="color: {{statusColor}}">{{status}}</span><span class="k-chip" style="color: {{dirtyColor}}">{{dirtyMark}}</span>
+<span class="k-sp"></span>
+<button type="button" class="k-cmd" onClick="{{ws.palOpen}}" title="Search every action, panel and view (Ctrl+K)"><svg class="k-ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ws.icons.search}}"></path></svg><span>Search actions, panels, views…</span><kbd>Ctrl K</kbd></button>
+<div style="position: relative">
+<button type="button" class="{{ws.viewsCls}}" onClick="{{ws.viewsToggle}}" aria-expanded="{{ws.viewsOpen}}" title="Saved views"><svg class="k-ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ws.icons.views}}"></path></svg><span>{{ws.viewName}}</span></button>
+<sc-if value="{{ws.viewsOpen}}" hint-placeholder-val="{{ false }}">
+<div class="k-pop" role="menu" style="width: 320px">
+<h6>Built-in views</h6>
+<sc-for list="{{ws.builtIn}}" as="v" hint-placeholder-count="3"><button type="button" class="k-mi" onClick="{{v.apply}}" title="{{v.desc}}"><svg class="k-ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="{{v.ic}}"></path></svg><span style="display: flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 4px 0"><span style="font-weight: 600">{{v.name}}</span><span style="color: var(--mute); font-size: 11px">{{v.desc}}</span></span><sc-if value="{{v.on}}" hint-placeholder-val="{{ false }}"><span class="k-mut">✓</span></sc-if></button></sc-for>
+<h6>My views</h6>
+<sc-if value="{{ws.noMine}}" hint-placeholder-val="{{ true }}"><div style="padding: 2px 8px 6px; color: var(--mute); font-size: 11.5px">Save the current layout, mode and filters as a view to come back to it in one click.</div></sc-if>
+<sc-for list="{{ws.mine}}" as="v" hint-placeholder-count="1"><div style="display: flex; align-items: center"><button type="button" class="k-mi" onClick="{{v.apply}}"><svg class="k-ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="{{v.ic}}"></path></svg><span style="display: flex; flex-direction: column; align-items: flex-start; padding: 4px 0"><span style="font-weight: 600">{{v.name}}</span><span style="color: var(--mute); font-size: 11px">{{v.desc}}</span></span></button><button type="button" class="k-ib" onClick="{{v.del}}" aria-label="Delete view" title="Delete view"><svg class="k-ic" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ws.icons.trash}}"></path></svg></button></div></sc-for>
+<div style="display: flex; gap: 6px; padding: 8px; border-top: 1px solid var(--line); margin-top: 6px"><input type="text" value="{{ws.viewInput}}" onChange="{{ws.onViewName}}" onKeyDown="{{ws.viewKey}}" placeholder="Name this view, e.g. Morning review" aria-label="View name" style="flex: 1; min-width: 0; height: 30px; padding: 0 8px; border: 1px solid var(--line3); background: var(--card); color: var(--ink); font-family: inherit; font-size: 12px"><button type="button" class="k-qa pri" onClick="{{ws.saveView}}"><svg class="k-ic" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ws.icons.save}}"></path></svg><span>Save view</span></button></div>
+</div>
+</sc-if>
+</div>
+<div style="position: relative">
+<button type="button" class="{{ws.panelsCls}}" onClick="{{ws.panelsToggle}}" aria-expanded="{{ws.panelsOpen}}" title="Show, hide and arrange panels"><svg class="k-ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ws.icons.grid}}"></path></svg><span>Panels</span><span style="color: var(--mute); font-family: var(--num)">{{ws.nPanels}}</span></button>
+<sc-if value="{{ws.panelsOpen}}" hint-placeholder-val="{{ false }}">
+<div class="k-pop" role="menu" style="width: 300px">
+<h6>Panels · drag a panel header to move it, its corner to resize</h6>
+<sc-for list="{{ws.panelMenu}}" as="pm" hint-placeholder-count="6"><button type="button" class="k-mi" onClick="{{pm.toggle}}" title="{{pm.desc}}" style="color: {{pm.ink}}"><svg class="k-ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="{{pm.ic}}"></path></svg><span style="flex: 1">{{pm.title}}</span><svg class="k-ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="{{pm.eye}}"></path></svg></button></sc-for>
+<div style="padding: 6px 4px 2px; border-top: 1px solid var(--line); margin-top: 6px"><button type="button" class="k-mi" onClick="{{ws.resetLayout}}"><svg class="k-ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ws.icons.refresh}}"></path></svg><span>Reset layout</span></button></div>
+</div>
+</sc-if>
+</div>
+<div class="k-seg" role="group" aria-label="Experience level"><sc-for list="{{ws.modes}}" as="m" hint-placeholder-count="2"><button type="button" class="{{m.cls}}" onClick="{{m.pick}}" title="{{m.tip}}"><svg class="k-ic" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="{{m.ic}}"></path></svg><span>{{m.label}}</span></button></sc-for></div>
+<div data-noi18n="1" title="Language / اللغة" style="display: flex; flex: none; margin: 0 4px; border: 1px solid var(--line3, #3A3A3A); background: var(--panel, #0D0D0D)"><sc-for list="{{i18nLangs}}" as="lg" hint-placeholder-count="2"><button type="button" onClick="{{lg.pick}}" aria-pressed="{{lg.on}}" title="{{lg.tip}}" style="height: 22px; padding: 0 10px; border: 0; background: {{lg.bg}}; color: {{lg.ink}}; font-family: {{lg.font}}; font-size: 11.5px; font-weight: 700; cursor: pointer"><span>{{lg.label}}</span></button></sc-for></div>
+<button type="button" class="k-hb ico" onClick="{{ws.themeToggle}}" title="Bright / dark theme" aria-label="Bright / dark theme"><svg class="k-ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ws.icons.sun}}"></path></svg></button>
+<button type="button" class="k-hb" onClick="{{ws.openWatch}}" title="Back to Market Watch"><svg class="k-ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ws.icons.mw}}"></path></svg><span>Market Watch</span></button>
+</header>
+<div class="k-qbar">
+<span style="flex: none; color: var(--mute); font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em">QUICK</span>
+<sc-for list="{{ws.quick}}" as="qa" hint-placeholder-count="6"><button type="button" class="{{qa.cls}}" onClick="{{qa.run}}" title="{{qa.tip}}"><svg class="k-ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="{{qa.ic}}"></path></svg><span>{{qa.label}}</span><sc-if value="{{qa.hasKey}}" hint-placeholder-val="{{ false }}"><kbd>{{qa.key}}</kbd></sc-if></button></sc-for>
+<button type="button" class="k-ib" onClick="{{ws.pinsToggle}}" title="Choose and order your quick actions" aria-label="Customize quick actions" style="width: 30px; height: 30px"><svg class="k-ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ws.icons.pin}}"></path></svg></button>
+<span class="k-sp"></span>
+<span style="color: var(--mute); font-size: 11px; white-space: nowrap">Runs on 9408 · TDWL as you type · <kbd>Ctrl K</kbd> for every command</span>
+</div>
+<sc-if value="{{ws.pinsOpen}}" hint-placeholder-val="{{ false }}">
+<div class="k-pop" role="dialog" aria-label="Quick actions" style="top: 96px; inset-inline-start: 12px; inset-inline-end: auto; width: 340px">
+<div style="display: flex; align-items: center; padding: 4px 8px 6px"><span style="flex: 1; font-size: 12.5px; font-weight: 700">Quick actions</span><button type="button" class="k-mi" onClick="{{ws.pinsReset}}" style="width: auto; min-height: 24px; color: var(--mute); font-size: 11.5px">Reset</button></div>
+<div style="padding: 0 8px 6px; color: var(--mute); font-size: 11.5px">Tick the actions you use most; ▲▼ sets their order on the bar. Every action is also in Ctrl+K.</div>
+<div style="max-height: 420px; overflow: auto">
+<sc-for list="{{ws.pinList}}" as="pl" hint-placeholder-count="8"><div style="display: flex; align-items: center; gap: 2px"><button type="button" class="k-mi" onClick="{{pl.toggle}}"><span style="color: var(--acc); font-size: 14px">{{pl.box}}</span><svg class="k-ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="{{pl.ic}}"></path></svg><span style="flex: 1">{{pl.label}}</span><span class="k-mut">{{pl.pos}}</span></button><button type="button" class="k-ib" onClick="{{pl.up}}" aria-label="Move up" title="Move up" style="width: 22px">▲</button><button type="button" class="k-ib" onClick="{{pl.down}}" aria-label="Move down" title="Move down" style="width: 22px">▼</button></div></sc-for>
+</div>
+</div>
+</sc-if>
+<div class="k-gridw">
+<div class="{{ws.grid.cls}}" data-kgrid="1" onMouseEnter="{{ws.hot}}" style="grid-template-columns: {{ws.grid.cols}}; grid-template-rows: {{ws.grid.rows}}; grid-auto-rows: {{ws.grid.auto}}">
+<sc-for list="{{ws.panels}}" as="kp" hint-placeholder-count="6">
+<section class="{{kp.cls}}" data-kpanel="{{kp.key}}" style="grid-column: {{kp.col}}; grid-row: {{kp.row}}">
+<div class="k-ch" onMouseDown="{{kp.drag}}" title="{{kp.tip}}">
+<span class="k-ci"><svg class="k-ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="{{kp.ic}}"></path></svg></span><span class="k-t">{{kp.title}}</span>
+<sc-if value="{{kp.hasBadge}}" hint-placeholder-val="{{ false }}"><span class="k-badge">{{kp.badge}}</span></sc-if>
+<span class="k-info" style="flex: 1">{{kp.info}}</span>
+<button type="button" class="k-ib" onClick="{{kp.toggle}}" title="{{kp.collTip}}" aria-label="{{kp.collTip}}"><svg class="k-ic" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="{{kp.collIc}}"></path></svg></button>
+<button type="button" class="k-ib" onClick="{{kp.maximize}}" title="{{kp.maxTip}}" aria-label="{{kp.maxTip}}"><svg class="k-ic" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="{{kp.maxIc}}"></path></svg></button>
+<button type="button" class="k-ib" onClick="{{kp.hide}}" title="Hide panel" aria-label="Hide panel"><svg class="k-ic" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ws.icons.x}}"></path></svg></button>
+</div>
+<sc-if value="{{kp.open}}" hint-placeholder-val="{{ true }}">
+<div class="k-cb">
+<sc-if value="{{kp.is.lib}}" hint-placeholder-val="{{ false }}">
+<div style="position: relative; z-index: 30; display: flex; flex-direction: column; flex: 1; min-height: 0">
+<div style="display: flex; gap: 6px; padding: 10px 10px 8px">
+<div style="position: relative; flex: 1">
+<button type="button" onClick="{{toggleNew}}" aria-expanded="{{newOpen}}" style="width: 100%; height: 34px; border: 0; background: var(--acc); color: var(--onacc); font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer">+ New ▾</button>
+<sc-if value="{{newOpen}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; top: 38px; left: 0; z-index: 32; width: 220px; padding: 4px 0; background: var(--bg); border: 1px solid var(--line3); border-top: 2px solid var(--acc); box-shadow: var(--shadow)">
+<sc-for list="{{newMenu}}" as="nm" hint-placeholder-count="4">
+<button type="button" class="mi" onClick="{{nm.pick}}" style="display: flex; align-items: center; gap: 10px; width: 100%; height: 32px; padding: 0 12px; border: 0; background: transparent; color: var(--ink); font-family: inherit; font-size: 13px; text-align: start; cursor: pointer"><span style="width: 44px; padding: 1px 0; border: 1px solid {{nm.badgeColor}}; color: {{nm.badgeColor}}; font-size: 9.5px; font-weight: 700; text-align: center">{{nm.badge}}</span><span>{{nm.label}}</span></button>
+</sc-for>
+</div>
+</sc-if>
+</div>
+<button type="button" class="tb" onClick="{{openImport}}" style="flex: 1; height: 34px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer">⭳ Import</button>
+</div>
+<label style="display: flex; align-items: center; gap: 8px; height: 32px; margin: 0 10px 8px; padding: 0 10px; border: 1px solid var(--line3); background: var(--bg); color: var(--mute)">
+<span aria-hidden="true">⌕</span><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%)">Filter formulas</span>
+<input type="search" value="{{q}}" onChange="{{onQ}}" placeholder="Filter formulas" style="flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; outline: 0; background: transparent; color: var(--ink); font-family: inherit; font-size: 13px">
+</label>
+<div style="flex: 1; min-height: 0; overflow: auto">
+<div style="display: flex; justify-content: space-between; padding: 8px 12px 4px; color: var(--head); font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em"><span>MY FORMULAS</span><span style="color: var(--mute)">{{mineCount}}</span></div>
+<sc-for list="{{mineRows}}" as="lr" hint-placeholder-count="3">
+<div class="row" style="display: flex; align-items: center; background: {{lr.bg}}; box-shadow: {{lr.ring}}">
+<button type="button" onClick="{{lr.pick}}" aria-pressed="{{lr.active}}" style="display: flex; flex: 1; min-width: 0; align-items: center; gap: 8px; height: 36px; padding: 0 4px 0 12px; border: 0; background: transparent; color: {{lr.color}}; font-family: inherit; font-size: 13px; font-weight: 600; text-align: start; cursor: pointer"><span style="flex: none; width: 42px; padding: 1px 0; border: 1px solid {{lr.badgeColor}}; color: {{lr.badgeColor}}; font-size: 9px; font-weight: 700; letter-spacing: 0.04em; text-align: center">{{lr.badge}}</span><span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{lr.name}}</span></button>
+<button type="button" class="ra ib" onClick="{{lr.dup}}" aria-label="Duplicate" title="Duplicate" style="width: 26px; height: 30px; border: 0; background: transparent; color: var(--mute); font-size: 13px; cursor: pointer">⧉</button>
+<button type="button" class="ra ib" onClick="{{lr.del}}" aria-label="Delete" title="Delete" style="width: 26px; height: 30px; margin-inline-end: 4px; border: 0; background: transparent; color: var(--mute); font-size: 15px; cursor: pointer">×</button>
+</div>
+</sc-for>
+<div style="display: flex; justify-content: space-between; padding: 14px 12px 4px; color: var(--head); font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em"><span>TEMPLATES</span><span style="color: var(--mute)">{{tplCount}}</span></div>
+<sc-for list="{{tplRows}}" as="tr" hint-placeholder-count="6">
+<div class="row" style="display: flex; align-items: center; background: {{tr.bg}}; box-shadow: {{tr.ring}}">
+<button type="button" onClick="{{tr.pick}}" aria-pressed="{{tr.active}}" style="display: flex; flex: 1; min-width: 0; align-items: center; gap: 8px; height: 36px; padding: 0 4px 0 12px; border: 0; background: transparent; color: {{tr.color}}; font-family: inherit; font-size: 13px; font-weight: 500; text-align: start; cursor: pointer"><span style="flex: none; width: 42px; padding: 1px 0; border: 1px solid {{tr.badgeColor}}; color: {{tr.badgeColor}}; font-size: 9px; font-weight: 700; letter-spacing: 0.04em; text-align: center">{{tr.badge}}</span><span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{tr.name}}</span></button>
+<button type="button" class="ra ib" onClick="{{tr.dup}}" aria-label="Copy to My formulas" title="Copy to My formulas" style="width: 26px; height: 30px; margin-inline-end: 4px; border: 0; background: transparent; color: var(--mute); font-size: 13px; cursor: pointer">⧉</button>
+</div>
+</sc-for>
+</div>
+<div style="padding: 10px 12px; border-top: 1px solid var(--line); color: var(--mute); font-size: 11px; line-height: 1.5">Formulas are written once in PRO Script and translated automatically. Preview data: 9408 · daily · 08 Sep – 08 Oct 2026.</div>
+</div>
+</sc-if>
+<sc-if value="{{kp.is.editor}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; flex: none; padding: 10px 14px; border-bottom: 1px solid var(--line)">
+<label style="display: flex; flex-direction: column; gap: 3px; flex: 1 1 260px"><span style="color: var(--mute); font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em">FORMULA NAME</span><input type="text" value="{{name}}" onChange="{{onName}}" placeholder="Name your formula" style="height: 34px; box-sizing: border-box; padding: 0 10px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 15px; font-weight: 600"></label>
+<div style="display: flex; flex-direction: column; gap: 3px"><span style="color: var(--mute); font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em">TYPE</span><div style="display: flex">
+<sc-for list="{{kinds}}" as="kd" hint-placeholder-count="4">
+<button type="button" onClick="{{kd.pick}}" aria-pressed="{{kd.on}}" style="height: 34px; margin-inline-start: -1px; padding: 0 14px; border: 1px solid {{kd.border}}; background: {{kd.bg}}; color: {{kd.color}}; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer">{{kd.label}}</button>
+</sc-for>
+</div></div>
+<div style="display: flex; flex-direction: column; gap: 3px; margin-inline-start: auto; text-align: end"><span style="color: {{statusColor}}; font-size: 13px; font-weight: 700">{{status}}</span><span style="color: {{dirtyColor}}; font-size: 11px">{{dirtyMark}}</span></div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; align-items: stretch; flex: none; padding: 0 8px; border-bottom: 1px solid var(--line); background: var(--panel2)">
+<sc-for list="{{views}}" as="vw" hint-placeholder-count="6">
+<button type="button" onClick="{{vw.pick}}" aria-pressed="{{vw.on}}" style="display: flex; align-items: center; gap: 6px; height: 38px; padding: 0 10px; border: 0; white-space: nowrap; background: {{vw.bg}}; box-shadow: {{vw.ring}}; color: {{vw.color}}; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer"><span>{{vw.label}}</span><span style="color: {{vw.tagColor}}; font-size: 9px; font-weight: 700; letter-spacing: 0.06em">{{vw.tag}}</span></button>
+</sc-for>
+<div style="display: flex; flex: none; align-items: center; gap: 4px; margin-inline-start: auto; padding-inline-start: 6px">
+<button type="button" class="ib" onClick="{{undo}}" aria-label="Undo" title="Undo" style="width: 30px; height: 30px; border: 0; background: transparent; color: {{undoColor}}; font-size: 16px; cursor: pointer">↶</button>
+<button type="button" class="ib" onClick="{{redo}}" aria-label="Redo" title="Redo" style="width: 30px; height: 30px; border: 0; background: transparent; color: {{redoColor}}; font-size: 16px; cursor: pointer">↷</button>
+<button type="button" class="tb" onClick="{{format}}" style="height: 28px; padding: 0 8px; white-space: nowrap; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer">✦ Format</button>
+<button type="button" class="tb" onClick="{{clearAll}}" style="height: 28px; padding: 0 8px; white-space: nowrap; border: 1px solid var(--line3); background: var(--bg); color: var(--mute); font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer">Clear</button>
+</div>
+</div>
+
+<sc-if value="{{isScript}}" hint-placeholder-val="{{ true }}">
+<div style="position: relative; z-index: 28; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; flex: none; padding: 6px 8px; border-bottom: 1px solid var(--line)">
+<sc-for list="{{insertMenus}}" as="im" hint-placeholder-count="6">
+<div style="position: relative">
+<button type="button" class="tb" onClick="{{im.pick}}" aria-expanded="{{im.open}}" style="height: 28px; padding: 0 10px; border: 1px solid var(--line3); background: {{im.bg}}; color: {{im.color}}; font-family: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer">{{im.label}} ▾</button>
+<sc-if value="{{im.open}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; top: 32px; left: 0; z-index: 32; width: 330px; max-height: 360px; overflow: auto; padding: 4px 0; background: var(--bg); border: 1px solid var(--line3); border-top: 2px solid var(--acc); box-shadow: var(--shadow)">
+<sc-for list="{{im.items}}" as="it" hint-placeholder-count="6">
+<button type="button" class="mi" onClick="{{it.insert}}" style="display: flex; flex-direction: column; align-items: flex-start; gap: 1px; width: 100%; padding: 5px 12px; border: 0; background: transparent; color: var(--ink); font-family: inherit; text-align: start; cursor: pointer"><span style="font-size: 12.5px; font-weight: 600">{{it.label}}</span><span style="color: var(--mute); font-family: var(--mono); font-size: 11px">{{it.snip}}</span></button>
+</sc-for>
+</div>
+</sc-if>
+</div>
+</sc-for>
+<span style="width: 1px; height: 20px; margin: 0 4px; background: var(--line)"></span>
+<sc-for list="{{opChips}}" as="oc" hint-placeholder-count="13">
+<button type="button" class="tb" onClick="{{oc.insert}}" style="min-width: 30px; height: 28px; padding: 0 6px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: var(--mono); font-size: 13px; font-weight: 600; cursor: pointer">{{oc.label}}</button>
+</sc-for>
+<span style="margin-inline-start: auto; color: var(--mute); font-size: 11px">Inserts at the cursor</span>
+</div>
+
+<div style="flex: 1; min-height: 0; overflow: auto; background: var(--edbg)">
+<div style="display: flex; min-height: 100%; min-width: max-content">
+<div aria-hidden="true" style="flex: none; width: 54px; padding: 12px 0; background: var(--gutter); border-inline-end: 1px solid var(--line); font-family: var(--mono); font-size: 12px; line-height: 20px; text-align: end">
+<sc-for list="{{gutter}}" as="gl" hint-placeholder-count="16"><div style="height: 20px; padding-inline-end: 10px; color: {{gl.color}}"><span style="font-size: 9px">{{gl.mark}}</span> {{gl.n}}</div></sc-for>
+</div>
+<div style="position: relative; flex: 1; min-width: 640px; height: {{editorH}}">
+<div aria-hidden="true" style="padding: 12px 16px; font-family: var(--mono); font-size: 13px; line-height: 20px; tab-size: 4">
+<sc-for list="{{lines}}" as="ln" hint-placeholder-count="16"><div style="height: 20px; margin: 0 -16px; padding: 0 16px; white-space: pre; background: {{ln.bg}}"><sc-for list="{{ln.toks}}" as="tk" hint-placeholder-count="4"><span style="color: {{tk.c}}">{{tk.t}}</span></sc-for></div></sc-for>
+</div>
+<textarea class="ed" aria-label="PRO Script code" spellcheck="false" wrap="off" autocomplete="off" autocapitalize="off" value="{{code}}" onChange="{{onCode}}" onKeyUp="{{onCaret}}" onClick="{{onCaret}}" style="position: absolute; inset: 0; width: 100%; height: 100%; box-sizing: border-box; margin: 0; padding: 12px 16px; border: 0; background: transparent; color: transparent; caret-color: var(--ink); font-family: var(--mono); font-size: 13px; line-height: 20px; tab-size: 4; letter-spacing: 0; white-space: pre; overflow: hidden; resize: none"></textarea>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isVisual}}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; min-height: 0; overflow: auto; padding: 14px 16px; background: var(--panel2)">
+<sc-if value="{{visOk}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px"><span style="font-size: 15px; font-weight: 700">Rules</span><span style="color: var(--mute); font-size: 12px">Pick values from the lists — the PRO Script code is written for you</span></div>
+<sc-for list="{{visRules}}" as="vr" hint-placeholder-count="2">
+<div class="card" style="margin-bottom: 10px; border: 1px solid var(--line); border-left: 3px solid {{vr.actColor}}; background: var(--bg)">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 10px; border-bottom: 1px solid var(--rule)">
+<span style="color: var(--head); font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em">RULE {{vr.num}}</span>
+<span style="font-weight: 600">When</span>
+<select aria-label="Match" onChange="{{vr.pickJoin}}" style="height: 28px; padding: 0 6px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 12.5px; cursor: pointer; font-weight: 700"><sc-for list="{{vr.joinOpts}}" as="jo"><option value="{{jo.v}}" selected="{{jo.sel}}">{{jo.l}}</option></sc-for></select>
+<span style="font-weight: 600">of these are true</span>
+<button type="button" class="ib" onClick="{{vr.dup}}" title="Duplicate rule" aria-label="Duplicate rule" style="margin-inline-start: auto; width: 28px; height: 26px; border: 0; background: transparent; color: var(--mute); font-size: 13px; cursor: pointer">⧉</button>
+<button type="button" class="ib" onClick="{{vr.remove}}" title="Delete rule" aria-label="Delete rule" style="width: 28px; height: 26px; border: 0; background: transparent; color: var(--mute); font-size: 16px; cursor: pointer">×</button>
+</div>
+<div style="padding: 6px 10px">
+<sc-if value="{{vr.noConds}}" hint-placeholder-val="{{ false }}"><div style="padding: 6px 0; color: var(--mute)">No conditions — runs on every bar.</div></sc-if>
+<sc-for list="{{vr.conds}}" as="cd" hint-placeholder-count="2">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 5px 0; border-top: 1px dashed var(--rule)">
+<span style="width: 34px; color: var(--mute); font-size: 10.5px; font-weight: 700">{{cd.joinWord}}</span>
+<span style="display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px">
+<select aria-label="Value" onChange="{{cd.l.pick}}" style="height: 28px; padding: 0 6px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 12.5px; cursor: pointer; font-weight: 600"><sc-for list="{{cd.l.opts}}" as="oo"><option value="{{oo.v}}" selected="{{oo.sel}}" disabled="{{oo.dis}}">{{oo.l}}</option></sc-for></select>
+<sc-if value="{{cd.l.isNum}}" hint-placeholder-val="{{ false }}"><input type="text" inputmode="decimal" aria-label="Number" value="{{cd.l.value}}" onChange="{{cd.l.change}}" style="width: 56px; height: 28px; box-sizing: border-box; padding: 0 6px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: var(--mono); font-size: 12.5px"></sc-if>
+<sc-if value="{{cd.l.isFn}}" hint-placeholder-val="{{ true }}"><span style="color: var(--mute)">(</span><sc-for list="{{cd.l.args}}" as="ag"><span style="display: inline-flex; align-items: center; gap: 2px" title="{{ag.label}}"><select aria-label="{{ag.label}}" onChange="{{ag.pick}}" style="height: 28px; padding: 0 6px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 12.5px; cursor: pointer; max-width: 92px"><sc-for list="{{ag.opts}}" as="ao"><option value="{{ao.v}}" selected="{{ao.sel}}">{{ao.l}}</option></sc-for></select><sc-if value="{{ag.isNum}}" hint-placeholder-val="{{ true }}"><input type="text" inputmode="decimal" aria-label="{{ag.label}}" value="{{ag.value}}" onChange="{{ag.change}}" style="width: 56px; height: 28px; box-sizing: border-box; padding: 0 6px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: var(--mono); font-size: 12.5px; width: 48px"></sc-if></span></sc-for><span style="color: var(--mute)">)</span></sc-if>
+<span style="display: inline-flex; align-items: center; gap: 3px; color: var(--mute); font-size: 11px" title="Bars ago"><input type="text" inputmode="numeric" aria-label="Bars ago" value="{{cd.l.off}}" onChange="{{cd.l.offChange}}" style="width: 56px; height: 28px; box-sizing: border-box; padding: 0 6px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: var(--mono); font-size: 12.5px; width: 30px; text-align: center">bars ago</span>
+</span>
+<select aria-label="Comparison" onChange="{{cd.pickOp}}" style="height: 28px; padding: 0 6px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 12.5px; cursor: pointer; color: var(--c-kw); font-weight: 700"><sc-for list="{{cd.opOpts}}" as="po"><option value="{{po.v}}" selected="{{po.sel}}">{{po.l}}</option></sc-for></select>
+<span style="display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px">
+<select aria-label="Value" onChange="{{cd.r.pick}}" style="height: 28px; padding: 0 6px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 12.5px; cursor: pointer; font-weight: 600"><sc-for list="{{cd.r.opts}}" as="oo"><option value="{{oo.v}}" selected="{{oo.sel}}" disabled="{{oo.dis}}">{{oo.l}}</option></sc-for></select>
+<sc-if value="{{cd.r.isNum}}" hint-placeholder-val="{{ false }}"><input type="text" inputmode="decimal" aria-label="Number" value="{{cd.r.value}}" onChange="{{cd.r.change}}" style="width: 56px; height: 28px; box-sizing: border-box; padding: 0 6px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: var(--mono); font-size: 12.5px"></sc-if>
+<sc-if value="{{cd.r.isFn}}" hint-placeholder-val="{{ true }}"><span style="color: var(--mute)">(</span><sc-for list="{{cd.r.args}}" as="ag"><span style="display: inline-flex; align-items: center; gap: 2px" title="{{ag.label}}"><select aria-label="{{ag.label}}" onChange="{{ag.pick}}" style="height: 28px; padding: 0 6px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 12.5px; cursor: pointer; max-width: 92px"><sc-for list="{{ag.opts}}" as="ao"><option value="{{ao.v}}" selected="{{ao.sel}}">{{ao.l}}</option></sc-for></select><sc-if value="{{ag.isNum}}" hint-placeholder-val="{{ true }}"><input type="text" inputmode="decimal" aria-label="{{ag.label}}" value="{{ag.value}}" onChange="{{ag.change}}" style="width: 56px; height: 28px; box-sizing: border-box; padding: 0 6px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: var(--mono); font-size: 12.5px; width: 48px"></sc-if></span></sc-for><span style="color: var(--mute)">)</span></sc-if>
+<span style="display: inline-flex; align-items: center; gap: 3px; color: var(--mute); font-size: 11px" title="Bars ago"><input type="text" inputmode="numeric" aria-label="Bars ago" value="{{cd.r.off}}" onChange="{{cd.r.offChange}}" style="width: 56px; height: 28px; box-sizing: border-box; padding: 0 6px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: var(--mono); font-size: 12.5px; width: 30px; text-align: center">bars ago</span>
+</span>
+<button type="button" class="ib" onClick="{{cd.remove}}" aria-label="Remove condition" title="Remove condition" style="margin-inline-start: auto; width: 26px; height: 26px; border: 0; background: transparent; color: var(--mute); font-size: 15px; cursor: pointer">×</button>
+</div>
+</sc-for>
+<button type="button" onClick="{{vr.addCond}}" style="margin: 4px 0 2px 40px; height: 26px; padding: 0 8px; border: 1px dashed var(--line3); background: transparent; color: var(--acc); font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer">+ Add condition</button>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 10px; border-top: 1px solid var(--rule); background: var(--panel)">
+<span style="font-weight: 700; color: {{vr.actColor}}">THEN</span>
+<select aria-label="Action" onChange="{{vr.pickAct}}" style="height: 28px; padding: 0 6px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 12.5px; cursor: pointer; font-weight: 700; color: {{vr.actColor}}"><sc-for list="{{vr.actOpts}}" as="ac"><option value="{{ac.v}}" selected="{{ac.sel}}">{{ac.l}}</option></sc-for></select>
+<input type="text" aria-label="Signal name or alert message" value="{{vr.text}}" onChange="{{vr.textChange}}" placeholder="{{vr.textPh}}" style="flex: 1 1 200px; height: 28px; box-sizing: border-box; padding: 0 8px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 12.5px">
+<span style="color: var(--mute); font-size: 11px">fills at the next bar's open</span>
+</div>
+</div>
+</sc-for>
+<button type="button" onClick="{{addRule}}" style="height: 34px; padding: 0 14px; border: 1px dashed var(--acc); background: var(--bg); color: var(--acc); font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer">+ Add rule</button>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin-top: 16px">
+<div style="border: 1px solid var(--line); background: var(--bg)">
+<div style="display: flex; align-items: center; padding: 8px 10px; border-bottom: 1px solid var(--rule)"><span style="font-weight: 700">Inputs</span><span style="margin-inline-start: 8px; color: var(--mute); font-size: 11px">settings users can change</span><button type="button" onClick="{{addInput}}" style="margin-inline-start: auto; height: 24px; padding: 0 8px; border: 1px dashed var(--line3); background: transparent; color: var(--acc); font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer">+ Add</button></div>
+<sc-if value="{{hasVisInputs}}" hint-placeholder-val="{{ true }}">
+<sc-for list="{{visInputs}}" as="vi" hint-placeholder-count="3">
+<div style="display: flex; align-items: center; gap: 6px; padding: 4px 10px; border-bottom: 1px solid var(--rule)"><input type="text" aria-label="Input name" value="{{vi.name}}" onChange="{{vi.rename}}" style="flex: 1; min-width: 0; height: 28px; box-sizing: border-box; padding: 0 8px; border: 1px solid var(--line3); background: var(--bg); color: var(--c-id); font-family: var(--mono); font-size: 12.5px; font-weight: 600"><span style="color: var(--mute)">=</span><input type="text" inputmode="decimal" aria-label="Default value" value="{{vi.value}}" onChange="{{vi.change}}" style="width: 56px; height: 28px; box-sizing: border-box; padding: 0 6px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: var(--mono); font-size: 12.5px; width: 70px"><button type="button" class="ib" onClick="{{vi.remove}}" aria-label="Remove input" style="width: 24px; height: 26px; border: 0; background: transparent; color: var(--mute); font-size: 15px; cursor: pointer">×</button></div>
+</sc-for>
+</sc-if>
+</div>
+<div style="border: 1px solid var(--line); background: var(--bg)">
+<div style="padding: 8px 10px; border-bottom: 1px solid var(--rule); font-weight: 700">Risk</div>
+<div style="display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-bottom: 1px solid var(--rule)"><span style="flex: 1">Stop loss %</span><sc-if value="{{stopIsInput}}" hint-placeholder-val="{{ false }}"><span style="color: var(--c-id); font-family: var(--mono)">{{stopInputLabel}}</span></sc-if><sc-if value="{{stopIsInput}}" hint-placeholder-val="{{ false }}"><span></span></sc-if><input type="text" inputmode="decimal" aria-label="Stop loss percent" value="{{stopVal}}" onChange="{{stopChange}}" placeholder="off" style="width: 56px; height: 28px; box-sizing: border-box; padding: 0 6px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: var(--mono); font-size: 12.5px; width: 64px"><button type="button" class="ib" onClick="{{clearStop}}" aria-label="Turn stop off" style="width: 24px; height: 26px; border: 0; background: transparent; color: var(--mute); font-size: 15px; cursor: pointer">×</button></div>
+<div style="display: flex; align-items: center; gap: 8px; padding: 6px 10px"><span style="flex: 1">Profit target %</span><sc-if value="{{tgtIsInput}}" hint-placeholder-val="{{ false }}"><span style="color: var(--c-id); font-family: var(--mono)">{{tgtInputLabel}}</span></sc-if><input type="text" inputmode="decimal" aria-label="Profit target percent" value="{{tgtVal}}" onChange="{{tgtChange}}" placeholder="off" style="width: 56px; height: 28px; box-sizing: border-box; padding: 0 6px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: var(--mono); font-size: 12.5px; width: 64px"><button type="button" class="ib" onClick="{{clearTgt}}" aria-label="Turn target off" style="width: 24px; height: 26px; border: 0; background: transparent; color: var(--mute); font-size: 15px; cursor: pointer">×</button></div>
+</div>
+</div>
+
+<div style="margin-top: 12px; border: 1px solid var(--line); background: var(--bg)">
+<div style="display: flex; align-items: center; padding: 8px 10px; border-bottom: 1px solid var(--rule)"><span style="font-weight: 700">Plots</span><span style="margin-inline-start: 8px; color: var(--mute); font-size: 11px">lines drawn on the chart</span><button type="button" onClick="{{addPlot}}" style="margin-inline-start: auto; height: 24px; padding: 0 8px; border: 1px dashed var(--line3); background: transparent; color: var(--acc); font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer">+ Add</button></div>
+<sc-for list="{{visPlots}}" as="vp" hint-placeholder-count="2">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 5px 10px; border-bottom: 1px solid var(--rule)"><span style="width: 12px; height: 3px; background: {{vp.color}}"></span>
+<span style="display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px">
+<select aria-label="Value" onChange="{{vp.o.pick}}" style="height: 28px; padding: 0 6px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 12.5px; cursor: pointer; font-weight: 600"><sc-for list="{{vp.o.opts}}" as="oo"><option value="{{oo.v}}" selected="{{oo.sel}}" disabled="{{oo.dis}}">{{oo.l}}</option></sc-for></select>
+<sc-if value="{{vp.o.isNum}}" hint-placeholder-val="{{ false }}"><input type="text" inputmode="decimal" aria-label="Number" value="{{vp.o.value}}" onChange="{{vp.o.change}}" style="width: 56px; height: 28px; box-sizing: border-box; padding: 0 6px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: var(--mono); font-size: 12.5px"></sc-if>
+<sc-if value="{{vp.o.isFn}}" hint-placeholder-val="{{ true }}"><span style="color: var(--mute)">(</span><sc-for list="{{vp.o.args}}" as="ag"><span style="display: inline-flex; align-items: center; gap: 2px" title="{{ag.label}}"><select aria-label="{{ag.label}}" onChange="{{ag.pick}}" style="height: 28px; padding: 0 6px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 12.5px; cursor: pointer; max-width: 92px"><sc-for list="{{ag.opts}}" as="ao"><option value="{{ao.v}}" selected="{{ao.sel}}">{{ao.l}}</option></sc-for></select><sc-if value="{{ag.isNum}}" hint-placeholder-val="{{ true }}"><input type="text" inputmode="decimal" aria-label="{{ag.label}}" value="{{ag.value}}" onChange="{{ag.change}}" style="width: 56px; height: 28px; box-sizing: border-box; padding: 0 6px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: var(--mono); font-size: 12.5px; width: 48px"></sc-if></span></sc-for><span style="color: var(--mute)">)</span></sc-if>
+<span style="display: inline-flex; align-items: center; gap: 3px; color: var(--mute); font-size: 11px" title="Bars ago"><input type="text" inputmode="numeric" aria-label="Bars ago" value="{{vp.o.off}}" onChange="{{vp.o.offChange}}" style="width: 56px; height: 28px; box-sizing: border-box; padding: 0 6px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: var(--mono); font-size: 12.5px; width: 30px; text-align: center">bars ago</span>
+</span>
+<input type="text" aria-label="Line name" value="{{vp.label}}" onChange="{{vp.labelChange}}" style="width: 130px; height: 28px; box-sizing: border-box; padding: 0 8px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 12.5px"><button type="button" class="ib" onClick="{{vp.remove}}" aria-label="Remove plot" style="margin-inline-start: auto; width: 24px; height: 26px; border: 0; background: transparent; color: var(--mute); font-size: 15px; cursor: pointer">×</button></div>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{visOk}}" hint-placeholder-val="{{ true }}"><span></span></sc-if>
+<div style="display: {{visBlockDisplay}}; max-width: 560px; margin: 40px auto; padding: 18px 20px; border: 1px solid var(--line3); border-top: 3px solid var(--warn); background: var(--bg)">
+<div style="font-size: 15px; font-weight: 700">This formula is too advanced for the visual builder</div>
+<div style="margin-top: 6px; color: var(--ink2); line-height: 1.5">{{visWhy}}. Keep editing it in PRO Script — every other view (Pine, MetaStock, Python, Plain English) still works.</div>
+<button type="button" onClick="{{editInCode}}" style="margin-top: 12px; height: 32px; padding: 0 14px; border: 0; background: var(--acc); color: var(--onacc); font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer">Edit in PRO Script</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isGen}}" hint-placeholder-val="{{ false }}">
+<div style="flex: none; padding: 8px 14px; border-bottom: 1px solid var(--line); background: var(--sel)">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px">
+<span style="color: var(--mute); font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em">TRANSLATE TO</span>
+<div style="display: flex; flex-wrap: wrap"><sc-for list="{{genLangs}}" as="gg" hint-placeholder-count="6"><button type="button" onClick="{{gg.pick}}" aria-pressed="{{gg.on}}" style="height: 28px; margin-inline-start: -1px; padding: 0 11px; border: 1px solid {{gg.border}}; background: {{gg.bg}}; color: {{gg.color}}; font-family: inherit; font-size: 12.5px; font-weight: 600; white-space: nowrap; cursor: pointer">{{gg.label}}</button></sc-for></div>
+<div style="display: flex; gap: 6px; margin-inline-start: auto"><button type="button" class="tb" onClick="{{copyGen}}" style="height: 30px; padding: 0 12px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; height: 28px">Copy</button><button type="button" onClick="{{downloadGen}}" style="height: 28px; padding: 0 12px; border: 0; background: var(--acc); color: var(--onacc); font-family: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer">⭳ Download</button></div>
+</div>
+<div style="margin-top: 6px; color: var(--ink2); font-size: 12px"><span style="font-weight: 700">{{genTitle}}</span> · generated from your PRO Script, read-only · {{genHow}}</div>
+</div>
+<div style="flex: 1; min-height: 0; overflow: auto; background: var(--edbg)">
+<sc-if value="{{genBlocked}}" hint-placeholder-val="{{ false }}"><div style="padding: 30px; color: var(--dn); font-weight: 600">Fix the errors in PRO Script to see the translation.</div></sc-if>
+<div style="padding: 12px 0; font-family: var(--mono); font-size: 13px; line-height: 20px; min-width: max-content">
+<sc-for list="{{genLines}}" as="gn" hint-placeholder-count="16"><div style="display: flex; height: 20px; white-space: pre"><span style="flex: none; width: 54px; padding-inline-end: 14px; box-sizing: border-box; color: var(--dim); font-size: 12px; text-align: end">{{gn.n}}</span><span><sc-for list="{{gn.toks}}" as="gt" hint-placeholder-count="4"><span style="color: {{gt.c}}">{{gt.t}}</span></sc-for></span></div></sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isEnglish}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; gap: 10px; flex: none; padding: 8px 14px; border-bottom: 1px solid var(--line); background: var(--sel)"><span style="font-weight: 700">Plain English</span><span style="color: var(--ink2); font-size: 12px">What your formula does, step by step — share it with clients or compliance</span><button type="button" class="tb" onClick="{{copyGen}}" style="height: 30px; padding: 0 12px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; height: 28px; margin-inline-start: auto">Copy</button><button type="button" onClick="{{downloadGen}}" style="height: 28px; padding: 0 12px; border: 0; background: var(--acc); color: var(--onacc); font-family: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer">⭳ Download</button></div>
+<div style="flex: 1; min-height: 0; overflow: auto; padding: 16px 20px; background: var(--edbg)">
+<sc-if value="{{genBlocked}}" hint-placeholder-val="{{ false }}"><div style="color: var(--dn); font-weight: 600">Fix the errors in PRO Script to see the description.</div></sc-if>
+<sc-for list="{{englishLines}}" as="en" hint-placeholder-count="6"><div style="display: flex; gap: 12px; max-width: 760px; padding: 8px 0; border-bottom: 1px solid var(--rule); font-size: 14px; line-height: 1.55"><span style="flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--sel); color: var(--acc); font-size: 11.5px; font-weight: 700; line-height: 22px; text-align: center">{{en.n}}</span><span>{{en.text}}</span></div></sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{isResearch}}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; min-height: 0; overflow: auto; padding: 14px 16px; background: var(--panel2)">
+<sc-if value="{{researchBlocked}}" hint-placeholder-val="{{ false }}"><div style="padding: 30px; color: var(--dn); font-weight: 600">Fix the errors in PRO Script to run the research.</div></sc-if>
+<sc-if value="{{hasRs}}" hint-placeholder-val="{{ true }}">
+<div style="margin: 0 0 12px; border: 1px solid var(--line); background: var(--bg); border-top: 3px solid var(--s3)">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--rule)"><span style="color: var(--s3); font-size: 16px">✦</span><span style="font-size: 15px; font-weight: 700">AI review</span><span style="padding: 1px 8px; border: 1px solid {{aiBadgeColor}}; color: {{aiBadgeColor}}; font-size: 11px; font-weight: 700">{{aiBadge}}</span>
+<span style="margin-inline-start: auto; color: var(--mute); font-size: 12px">Reads the formula and every result below, then proposes tested variants</span>
+<sc-if value="{{reviewIdle}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{runReview}}" style="height: 32px; padding: 0 16px; border: 0; background: var(--s3); color: #FFFFFF; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer">✦ Review this formula</button></sc-if>
+<sc-if value="{{reviewBusy}}" hint-placeholder-val="{{ false }}"><span style="color: var(--s3); font-weight: 700">Thinking…</span><button type="button" class="tb" onClick="{{stopReview}}" style="height: 30px; padding: 0 12px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; height: 30px">Stop</button></sc-if>
+</div>
+<sc-if value="{{hasReview}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 12px 14px">
+<sc-if value="{{reviewStale}}" hint-placeholder-val="{{ false }}"><div style="margin-bottom: 8px; padding: 6px 10px; background: var(--warnbg); color: var(--warn); font-size: 12px; font-weight: 600">The formula changed after this review — run it again for fresh advice.</div></sc-if>
+<div style="font-size: 14px; line-height: 1.55"><span style="color: var(--mute); font-size: 11px; font-weight: 700; letter-spacing: 0.06em">{{review.via}} · </span>{{review.summary}}</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 10px">
+<div><div style="color: var(--up); font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em">STRENGTHS</div><sc-for list="{{review.strengths}}" as="rsg" hint-placeholder-count="2"><div style="display: flex; gap: 8px; padding: 4px 0; font-size: 13px; line-height: 1.45"><span style="color: var(--up)">✓</span><span>{{rsg.text}}</span></div></sc-for></div>
+<div><div style="color: var(--dn); font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em">RISKS</div><sc-for list="{{review.risks}}" as="rsk" hint-placeholder-count="2"><div style="display: flex; gap: 8px; padding: 4px 0; font-size: 13px; line-height: 1.45"><span style="color: var(--dn)">!</span><span>{{rsk.text}}</span></div></sc-for></div>
+</div>
+<sc-for list="{{review.ideas}}" as="idea" hint-placeholder-count="2">
+<div style="margin-top: 12px; border: 1px solid var(--line); border-inline-start: 3px solid var(--s3); background: var(--panel)">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 12px"><span style="font-size: 14px; font-weight: 700">{{idea.title}}</span><span style="color: {{idea.statusColor}}; font-size: 12px; font-weight: 600">{{idea.status}}</span>
+<button type="button" class="tb" onClick="{{idea.saveNew}}" style="height: 30px; padding: 0 12px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; height: 28px; margin-inline-start: auto">Save as new</button><button type="button" onClick="{{idea.apply}}" style="height: 28px; padding: 0 12px; border: 0; background: var(--acc); color: var(--onacc); font-family: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer">Apply</button></div>
+<div style="padding: 0 12px 8px; color: var(--ink2); font-size: 12.5px">{{idea.why}}</div>
+<div style="max-height: 160px; overflow: auto; padding: 6px 0; border-top: 1px solid var(--rule); background: var(--edbg); font-family: var(--mono); font-size: 12px; line-height: 18px"><sc-for list="{{idea.codeLines}}" as="icl" hint-placeholder-count="4"><div style="display: flex; height: 18px; white-space: pre"><span style="flex: none; width: 34px; padding-inline-end: 8px; box-sizing: border-box; color: var(--dim); text-align: end">{{icl.n}}</span><span><sc-for list="{{icl.toks}}" as="ict" hint-placeholder-count="3"><span style="color: {{ict.c}}">{{ict.t}}</span></sc-for></span></div></sc-for></div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+</div>
+
+<div style="margin: 0 0 12px; border: 1px solid var(--line); background: var(--bg)">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--rule)"><span style="font-size: 15px; font-weight: 700">Parameter optimizer</span><span style="color: var(--mute); font-size: 12px">{{optMetric}} for every combination of two inputs</span>
+<sc-if value="{{hasGrid}}" hint-placeholder-val="{{ true }}"><span style="margin-inline-start: auto; display: flex; align-items: center; gap: 6px; font-size: 12px"><span style="color: var(--mute)">Columns</span><select aria-label="Input on columns" onChange="{{pickOptX}}" style="height: 28px; padding: 0 6px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 12.5px; cursor: pointer"><sc-for list="{{optInputsX}}" as="ox"><option value="{{ox.v}}" selected="{{ox.sel}}">{{ox.l}}</option></sc-for></select><sc-if value="{{hasOptY}}" hint-placeholder-val="{{ true }}"><span style="color: var(--mute)">Rows</span><select aria-label="Input on rows" onChange="{{pickOptY}}" style="height: 28px; padding: 0 6px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 12.5px; cursor: pointer"><sc-for list="{{optInputsY}}" as="oy"><option value="{{oy.v}}" selected="{{oy.sel}}">{{oy.l}}</option></sc-for></select></sc-if><button type="button" onClick="{{applyBest}}" style="height: 28px; padding: 0 12px; border: 0; background: var(--acc); color: var(--onacc); font-family: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer">Use best</button></span></sc-if>
+</div>
+<sc-if value="{{noInputs}}" hint-placeholder-val="{{ false }}"><div style="padding: 14px; color: var(--mute)">Add Inputs (for example <span style="font-family: var(--mono)">Inputs: Len(14);</span>) to let the optimizer try different settings.</div></sc-if>
+<sc-if value="{{hasGrid}}" hint-placeholder-val="{{ true }}">
+<div style="padding: 12px 14px; overflow: auto">
+<div style="display: inline-grid; gap: 2px; font-family: var(--num); font-size: 12.5px">
+<div style="display: flex; gap: 2px"><div style="width: 92px; padding: 4px 6px; color: var(--mute); font-size: 11px; text-align: end">{{optYName}} ↓ / {{optXName}} →</div><sc-for list="{{optHead}}" as="oh" hint-placeholder-count="6"><div style="width: 78px; padding: 4px 0; color: var(--mute); font-weight: 700; text-align: center">{{oh.label}}</div></sc-for></div>
+<sc-for list="{{optRows}}" as="orow" hint-placeholder-count="6"><div style="display: flex; gap: 2px"><div style="width: 92px; padding: 6px; color: var(--mute); font-weight: 700; text-align: end">{{orow.label}}</div><sc-for list="{{orow.cells}}" as="oc2" hint-placeholder-count="6"><button type="button" onClick="{{oc2.pick}}" title="{{oc2.title}}" style="width: 78px; height: 32px; border: 0; background: {{oc2.bg}}; box-shadow: {{oc2.ring}}; color: var(--ink); font-family: inherit; font-size: 12.5px; font-weight: {{oc2.weight}}; cursor: pointer">{{oc2.value}}</button></sc-for></div></sc-for>
+</div>
+<div style="margin-top: 8px; font-size: 13px; font-weight: 700">{{optBest}}</div>
+<div style="margin-top: 2px; color: var(--mute); font-size: 12px">{{optInfo}}</div>
+</div>
+</sc-if>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 12px">
+<div style="margin: 0 0 12px; border: 1px solid var(--line); background: var(--bg)">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--rule)"><span style="font-size: 15px; font-weight: 700">Sensitivity</span><span style="color: var(--mute); font-size: 12px">each input −40% … +40%</span></div>
+<div style="padding: 6px 14px 10px">
+<sc-for list="{{sensRows}}" as="sr2" hint-placeholder-count="3"><div style="padding: 6px 0; border-bottom: 1px solid var(--rule)"><div style="display: flex; align-items: center; gap: 8px"><span style="font-family: var(--mono); font-weight: 700; color: var(--c-id)">{{sr2.name}}</span><span style="color: var(--mute); font-size: 11.5px">now {{sr2.base}}</span><span style="margin-inline-start: auto; color: var(--mute); font-size: 11.5px">swing {{sr2.spread}}</span><span style="width: 60px; height: 5px; background: var(--line)"><span style="display: block; width: {{sr2.barW}}; height: 5px; background: var(--warn)"></span></span></div>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; margin-top: 4px"><sc-for list="{{sr2.pts}}" as="sp" hint-placeholder-count="5"><div style="padding: 3px 4px; background: var(--panel); text-align: center"><div style="color: var(--mute); font-size: 10px">{{sp.label}}</div><div style="color: {{sp.color}}; font-family: var(--num); font-size: 12px; font-weight: 700">{{sp.value}}</div></div></sc-for></div></div></sc-for>
+</div>
+</div>
+<div style="margin: 0 0 12px; border: 1px solid var(--line); background: var(--bg)">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--rule)"><span style="font-size: 15px; font-weight: 700">Signal study</span><span style="color: var(--mute); font-size: 12px">what happened after each buy / alert signal</span></div>
+<div style="padding: 8px 14px 12px">
+<div style="display: grid; grid-template-columns: 70px 40px 1fr 1fr 1fr 1fr; gap: 6px; padding: 4px 0; color: var(--mute); font-size: 10.5px; font-weight: 700; letter-spacing: 0.05em"><span>AFTER</span><span>N</span><span>AVG MOVE</span><span>HIT RATE</span><span>ANY BAR</span><span>EDGE</span></div>
+<sc-for list="{{fwdRows}}" as="fw" hint-placeholder-count="3"><div style="display: grid; grid-template-columns: 70px 40px 1fr 1fr 1fr 1fr; gap: 6px; padding: 6px 0; border-top: 1px solid var(--rule); font-family: var(--num); font-size: 12.5px"><span style="font-family: var(--sans); font-weight: 600">{{fw.k}}</span><span>{{fw.n}}</span><span style="color: {{fw.avgColor}}; font-weight: 700">{{fw.avg}}</span><span>{{fw.hit}}</span><span style="color: var(--mute)">{{fw.base}}</span><span style="color: {{fw.edgeColor}}">{{fw.edge}}</span></div></sc-for>
+<div style="margin-top: 8px; color: var(--mute); font-size: 12px; line-height: 1.5">{{researchNote}}</div>
+</div>
+</div>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<div style="flex: none; border-top: 1px solid var(--line3); background: var(--panel)">
+<button type="button" onClick="{{toggleProb}}" style="display: flex; align-items: center; gap: 8px; width: 100%; height: 30px; padding: 0 12px; border: 0; background: transparent; color: var(--ink); font-family: inherit; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-align: start; cursor: pointer"><span>{{probArrow}}</span><span>PROBLEMS</span><span style="padding: 0 6px; background: var(--chip); color: var(--ink2); font-size: 11px">{{problemCount}}</span><span style="margin-inline-start: auto; color: {{statusColor}}; letter-spacing: 0">{{status}}</span></button>
+<sc-if value="{{probOpen}}" hint-placeholder-val="{{ true }}">
+<div style="max-height: 110px; overflow: auto; padding-bottom: 6px">
+<sc-if value="{{noProblems}}" hint-placeholder-val="{{ true }}"><div style="padding: 4px 14px 6px; color: var(--up)">No problems. The preview and backtest are live.</div></sc-if>
+<sc-for list="{{problems}}" as="pb" hint-placeholder-count="2"><div style="display: flex; gap: 10px; padding: 3px 14px; font-size: 12.5px"><span style="color: {{pb.color}}">{{pb.icon}}</span><span style="flex: none; width: 58px; color: var(--mute); font-family: var(--mono); font-size: 11.5px">{{pb.where}}</span><span>{{pb.msg}}</span></div></sc-for>
+</div>
+</sc-if>
+</div>
+<div style="position: relative; z-index: 30; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; flex: none; min-height: 46px; padding: 0 10px; border-top: 1px solid var(--line); background: var(--panel)">
+<span style="color: var(--mute); font-size: 12px">Default interval</span>
+<select aria-label="Default interval" onChange="{{onInterval}}" style="height: 28px; padding: 0 6px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 12.5px; cursor: pointer; width: 70px"><sc-for list="{{intervals}}" as="iv"><option value="{{iv.v}}" selected="{{iv.sel}}">{{iv.l}}</option></sc-for></select>
+<button type="button" class="tb" onClick="{{openImport}}" style="height: 30px; padding: 0 12px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; height: 34px; margin-inline-start: auto">⭳ Import</button>
+<button type="button" class="tb" onClick="{{openExport}}" style="height: 30px; padding: 0 12px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; height: 34px">⭱ Export</button>
+<button type="button" class="tb" onClick="{{addToChart}}" style="height: 30px; padding: 0 12px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; height: 34px; border-color: {{chartBorder}}">{{chartLabel}}</button>
+<button type="button" onClick="{{save}}" style="height: 34px; padding: 0 22px; border: 0; background: var(--acc); color: var(--onacc); font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer">Save</button>
+</div>
+</sc-if>
+<sc-if value="{{kp.is.preview}}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; min-height: 0; overflow: auto; background: var(--card)">
+<div style="margin: 10px; padding: 10px 12px; border: 1px solid var(--line); border-left: 3px solid {{summary.color}}; background: var(--bg)"><div style="color: {{summary.color}}; font-size: 15px; font-weight: 700">{{summary.title}}</div><div style="margin-top: 2px; color: var(--mute); font-size: 12px">{{summary.sub}}</div></div>
+<div style="margin: 0 10px; border: 1px solid var(--line); background: var(--bg)">
+<div style="display: flex; align-items: baseline; gap: 8px; padding: 6px 8px"><span style="font-weight: 700">9408 · 1D</span><span style="color: var(--mute); font-size: 11px">Albilad MSCI Saudi Growth ETF · sample</span></div>
+<div style="position: relative; height: 230px; margin-inline-end: 44px">
+<svg viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%">
+<path d="{{wU}}" style="fill: none; stroke: var(--up); stroke-width: 1.2; vector-effect: non-scaling-stroke"></path>
+<path d="{{wD}}" style="fill: none; stroke: var(--dn); stroke-width: 1.2; vector-effect: non-scaling-stroke"></path>
+<path d="{{bU}}" style="fill: var(--up); stroke: var(--up); stroke-width: 1; vector-effect: non-scaling-stroke"></path>
+<path d="{{bD}}" style="fill: var(--dn); stroke: var(--dn); stroke-width: 1; vector-effect: non-scaling-stroke"></path>
+</svg>
+<sc-for list="{{ovSlots}}" as="os" hint-placeholder-count="2">
+<svg viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: {{os.show}}"><path d="{{os.d}}" style="fill: none; stroke: {{os.color}}; stroke-width: 1.8; vector-effect: non-scaling-stroke"></path></svg>
+</sc-for>
+<sc-for list="{{markers}}" as="mk" hint-placeholder-count="2"><div style="position: absolute; top: {{mk.top}}; left: {{mk.left}}; transform: translateX(-50%); min-width: 14px; padding: 0 3px; background: {{mk.color}}; color: #FFFFFF; font-size: 10px; font-weight: 700; line-height: 15px; text-align: center; pointer-events: none">{{mk.kind}}</div></sc-for>
+<div style="position: absolute; top: 0; bottom: 0; left: 100%; width: 44px; border-inline-start: 1px solid var(--line); font-family: var(--num); font-size: 10px; color: var(--mute)">
+<sc-for list="{{pticks}}" as="pt" hint-placeholder-count="6"><div style="position: absolute; top: {{pt.top}}; left: 5px">{{pt.label}}</div></sc-for>
+</div>
+</div>
+<sc-if value="{{hasPane}}" hint-placeholder-val="{{ false }}">
+<div style="position: relative; height: 90px; margin-inline-end: 44px; border-top: 1px solid var(--line)">
+<sc-for list="{{paneSlots}}" as="ps" hint-placeholder-count="2">
+<svg viewBox="0 0 1000 110" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: {{ps.show}}"><path d="{{ps.d}}" style="fill: none; stroke: {{ps.color}}; stroke-width: 1.8; vector-effect: non-scaling-stroke"></path></svg>
+</sc-for>
+<div style="position: absolute; top: 0; bottom: 0; left: 100%; width: 44px; border-inline-start: 1px solid var(--line); font-family: var(--num); font-size: 10px; color: var(--mute)"><div style="position: absolute; top: 2px; left: 5px">{{paneHi}}</div><div style="position: absolute; bottom: 2px; left: 5px">{{paneLo}}</div></div>
+</div>
+</sc-if>
+<div style="position: relative; height: 20px; margin-inline-end: 44px; border-top: 1px solid var(--line); font-family: var(--num); font-size: 10px; color: var(--mute)">
+<sc-for list="{{axis}}" as="ax" hint-placeholder-count="5"><span style="position: absolute; top: 3px; left: {{ax.left}}; transform: translateX(-50%); white-space: nowrap">{{ax.label}}</span></sc-for>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 14px; padding: 8px 12px; font-size: 12px">
+<sc-for list="{{legend}}" as="lg" hint-placeholder-count="2"><span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 14px; height: 3px; background: {{lg.color}}"></span><span style="font-weight: 600">{{lg.label}}</span><span style="font-family: var(--num)">{{lg.value}}</span><span style="color: var(--dim); font-size: 10.5px">{{lg.where}}</span></span></sc-for>
+</div>
+<div style="padding: 0 12px 12px; color: var(--mute); font-size: 11px; line-height: 1.5">B = buy fill · S = short fill · X = exit · ◆ = alert. Fills at the next bar's open. 22 approximate daily bars read from the PRO 12 chart; real runs use the full Smart Ticker history.</div>
+
+</div>
+</sc-if>
+<sc-if value="{{kp.is.test}}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; min-height: 0; overflow: auto; background: var(--card)">
+<sc-if value="{{resultsBlocked}}" hint-placeholder-val="{{ false }}"><div style="padding: 20px; color: var(--dn); font-weight: 600">Fix the errors to see results.</div></sc-if>
+<sc-if value="{{isStrategyView}}" hint-placeholder-val="{{ true }}">
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; margin: 10px; border: 1px solid var(--line); background: var(--line)">
+<sc-for list="{{stats}}" as="sx" hint-placeholder-count="9"><div style="padding: 8px 10px; background: var(--bg)"><div style="color: var(--mute); font-size: 10.5px; font-weight: 600; letter-spacing: 0.04em">{{sx.label}}</div><div style="margin-top: 2px; color: {{sx.color}}; font-family: var(--num); font-size: 15px; font-weight: 700">{{sx.value}}</div></div></sc-for>
+</div>
+<div style="margin: 0 10px; border: 1px solid var(--line); background: var(--bg)"><div style="padding: 6px 8px; color: var(--head); font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em">EQUITY · START 100</div>
+<svg viewBox="0 0 1000 80" preserveAspectRatio="none" aria-hidden="true" style="display: block; width: 100%; height: 70px"><path d="M0 {{eqBase}}H1000" style="fill: none; stroke: var(--line3); stroke-dasharray: 3 3; vector-effect: non-scaling-stroke"></path><path d="{{eqPath}}" style="fill: none; stroke: var(--acc); stroke-width: 2; vector-effect: non-scaling-stroke"></path></svg></div>
+<div style="padding: 12px 12px 4px; color: var(--head); font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em">TRADES</div>
+<sc-if value="{{noTrades}}" hint-placeholder-val="{{ false }}"><div style="padding: 4px 12px; color: var(--mute)">No trades on these bars.</div></sc-if>
+<sc-for list="{{tradeRows}}" as="td" hint-placeholder-count="2">
+<div style="margin: 0 10px 6px; padding: 8px 10px; border: 1px solid var(--line); background: var(--bg); font-size: 12px">
+<div style="display: flex; align-items: center; gap: 8px"><span style="padding: 0 5px; background: {{td.sideColor}}; color: #FFFFFF; font-size: 10px; font-weight: 700">{{td.side}}</span><span style="font-weight: 600">{{td.label}}</span><span style="margin-inline-start: auto; color: {{td.color}}; font-family: var(--num); font-size: 14px; font-weight: 700">{{td.pct}}</span></div>
+<div style="display: flex; gap: 10px; margin-top: 4px; color: var(--ink2); font-family: var(--num)"><span>{{td.inD}} @ {{td.inP}}</span><span>→</span><span>{{td.outD}} @ {{td.outP}}</span><span style="margin-inline-start: auto; color: var(--mute); font-family: var(--sans)">{{td.why}}</span></div>
+</div>
+</sc-for>
+</sc-if>
+<sc-if value="{{hasAlerts}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 12px 12px 4px; color: var(--head); font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em">ALERTS · NEWEST FIRST</div>
+<sc-for list="{{alertRows}}" as="al" hint-placeholder-count="3"><div style="display: grid; grid-template-columns: 64px 1fr 48px; gap: 8px; padding: 6px 12px; border-bottom: 1px solid var(--rule); font-size: 12.5px"><span style="color: var(--mute); font-family: var(--num)">{{al.date}}</span><span><span style="color: var(--acc)">◆</span> {{al.text}}</span><span style="font-family: var(--num); text-align: end">{{al.close}}</span></div></sc-for>
+</sc-if>
+<sc-if value="{{hasPlots}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 12px 12px 4px; color: var(--head); font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em">PLOTS · LAST TWO BARS</div>
+<sc-for list="{{plotRows}}" as="pr" hint-placeholder-count="2"><div style="display: grid; grid-template-columns: 16px 1fr 60px 60px 60px; align-items: center; gap: 6px; padding: 6px 12px; border-bottom: 1px solid var(--rule); font-family: var(--num); font-size: 12px"><span style="width: 12px; height: 3px; background: {{pr.color}}"></span><span style="font-family: var(--sans); font-weight: 600">{{pr.label}}</span><span style="text-align: end; color: var(--mute)">{{pr.prev}}</span><span style="text-align: end; font-weight: 700">{{pr.last}}</span><span style="text-align: end; color: var(--mute)">{{pr.chg}}</span></div></sc-for>
+</sc-if>
+<div style="padding: 12px; color: var(--mute); font-size: 11px; line-height: 1.5">Sample of 22 approximate daily bars — results show the formula works, not how it would perform. Commission and slippage not included.</div>
+
+</div>
+</sc-if>
+<sc-if value="{{kp.is.aiasst}}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; min-height: 0; overflow: auto; background: var(--card)">
+<div style="display: flex; flex-direction: column; min-height: 100%">
+<div style="padding: 12px 12px 8px; border-bottom: 1px solid var(--line); background: var(--bg)">
+<div style="display: flex; align-items: center; gap: 8px"><span style="color: var(--s3); font-size: 18px">✦</span><span style="font-size: 15px; font-weight: 700">PRO AI</span><span style="padding: 1px 7px; border: 1px solid {{aiBadgeColor}}; color: {{aiBadgeColor}}; font-size: 10.5px; font-weight: 700">{{aiBadge}}</span><button type="button" class="ib" onClick="{{clearAI}}" style="margin-inline-start: auto; border: 0; background: transparent; color: var(--mute); font-family: inherit; font-size: 12px; cursor: pointer">Clear</button></div>
+<div style="margin-top: 4px; color: var(--mute); font-size: 11.5px; line-height: 1.45">{{aiNote}}</div>
+</div>
+<div style="flex: 1; padding: 10px 12px">
+<sc-if value="{{aiEmpty}}" hint-placeholder-val="{{ true }}">
+<div style="color: var(--ink2); font-size: 13px; line-height: 1.5">Describe a formula in your own words, or ask about the one in the editor. Try:</div>
+<sc-for list="{{aiSuggest}}" as="sg" hint-placeholder-count="5"><button type="button" class="tb" onClick="{{sg.pick}}" style="display: block; width: 100%; margin-top: 6px; padding: 8px 10px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 12.5px; text-align: start; line-height: 1.4; cursor: pointer">{{sg.label}}</button></sc-for>
+</sc-if>
+<sc-for list="{{aiMsgs}}" as="am" hint-placeholder-count="2">
+<sc-if value="{{am.isUser}}" hint-placeholder-val="{{ false }}"><div style="display: flex; justify-content: flex-end; margin: 8px 0"><div style="max-width: 85%; padding: 8px 11px; background: var(--acc); color: var(--onacc); font-size: 13px; line-height: 1.45">{{am.text}}</div></div></sc-if>
+<sc-if value="{{am.isAi}}" hint-placeholder-val="{{ true }}"><div style="margin: 8px 0; border: 1px solid var(--line); border-inline-start: 3px solid var(--s3); background: var(--bg)">
+<div style="padding: 8px 10px; font-size: 13px; line-height: 1.5"><div style="color: var(--s3); font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em">{{am.via}}</div>{{am.text}}</div>
+<sc-if value="{{am.hasCode}}" hint-placeholder-val="{{ true }}">
+<div style="max-height: 200px; overflow: auto; padding: 6px 0; border-top: 1px solid var(--rule); background: var(--edbg); font-family: var(--mono); font-size: 11.5px; line-height: 17px"><sc-for list="{{am.codeLines}}" as="acl" hint-placeholder-count="4"><div style="display: flex; height: 17px; white-space: pre"><span style="flex: none; width: 28px; padding-inline-end: 6px; box-sizing: border-box; color: var(--dim); text-align: end">{{acl.n}}</span><span><sc-for list="{{acl.toks}}" as="act" hint-placeholder-count="3"><span style="color: {{act.c}}">{{act.t}}</span></sc-for></span></div></sc-for></div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 10px; border-top: 1px solid var(--rule)"><span style="flex: 1 1 100%; color: {{am.statusColor}}; font-size: 11.5px; font-weight: 600">{{am.status}}</span><button type="button" onClick="{{am.apply}}" style="height: 28px; padding: 0 12px; border: 0; background: var(--acc); color: var(--onacc); font-family: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer">Apply to editor</button><button type="button" class="tb" onClick="{{am.saveNew}}" style="height: 30px; padding: 0 12px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; height: 28px">Save as new</button></div>
+</sc-if>
+</div></sc-if>
+</sc-for>
+<sc-if value="{{aiBusy}}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: center; gap: 8px; margin: 8px 0; color: var(--s3); font-weight: 700"><span>✦ Thinking…</span><button type="button" class="tb" onClick="{{stopAI}}" style="height: 30px; padding: 0 12px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; height: 26px; margin-inline-start: auto">Stop</button></div></sc-if>
+</div>
+<div style="position: sticky; bottom: 0; padding: 10px 12px; border-top: 1px solid var(--line); background: var(--panel)">
+<textarea aria-label="Message to PRO AI" value="{{aiInput}}" onChange="{{onAiInput}}" onKeyDown="{{aiKey}}" placeholder="e.g. Buy when the 9-day EMA crosses above the 21-day SMA and RSI is above 50, stop loss 3%" style="width: 100%; height: 64px; box-sizing: border-box; padding: 8px 10px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 13px; line-height: 1.4; resize: none"></textarea>
+<div style="display: flex; align-items: center; margin-top: 6px"><span style="color: var(--mute); font-size: 11px">Enter to send · Shift+Enter for a new line</span><button type="button" onClick="{{sendAI}}" style="margin-inline-start: auto; height: 30px; padding: 0 16px; border: 0; background: var(--s3); color: #FFFFFF; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer">Send ✦</button></div>
+</div>
+</div>
+
+</div>
+</sc-if>
+<sc-if value="{{kp.is.ref}}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; min-height: 0; overflow: auto; background: var(--card)">
+<div style="padding: 10px 12px 4px; color: var(--head); font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em">PRO SCRIPT IN ONE MINUTE</div>
+<sc-for list="{{syntax}}" as="sy" hint-placeholder-count="6"><div style="padding: 5px 12px; border-bottom: 1px solid var(--rule)"><div style="color: var(--c-kw); font-family: var(--mono); font-size: 12px; white-space: pre">{{sy.code}}</div><div style="color: var(--mute); font-size: 11.5px">{{sy.desc}}</div></div></sc-for>
+<div style="display: flex; align-items: center; gap: 8px; padding: 14px 12px 6px"><span style="color: var(--head); font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em">FUNCTIONS</span>
+<input type="search" aria-label="Search functions" value="{{refQ}}" onChange="{{onRefQ}}" placeholder="Search" style="flex: 1; height: 28px; box-sizing: border-box; padding: 0 8px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 12.5px"></div>
+<sc-for list="{{refItems}}" as="rf" hint-placeholder-count="6">
+<div class="row" style="display: flex; align-items: center; gap: 8px; padding: 6px 12px; border-bottom: 1px solid var(--rule)">
+<span style="flex: 1; min-width: 0"><span style="display: block; color: var(--c-fn); font-family: var(--mono); font-size: 12.5px; font-weight: 600">{{rf.sig}}</span><span style="display: block; color: var(--mute); font-size: 11.5px">{{rf.desc}} · {{rf.kind}}</span></span>
+<button type="button" class="tb" onClick="{{rf.insert}}" style="flex: none; height: 26px; padding: 0 10px; border: 1px solid var(--line3); background: var(--bg); color: var(--acc); font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer">Insert</button>
+</div>
+</sc-for>
+
+</div>
+</sc-if>
+<sc-if value="{{kp.is.guide}}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; overflow: auto">
+<div class="k-help" style="margin: 10px 12px 4px"><svg class="k-ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--acc)"><path d="{{ws.icons.help}}"></path></svg><span>New here? Follow these steps. Switch to <b>Advanced</b> at the top any time for every tool, or press <kbd>Ctrl K</kbd> to find any action.</span></div>
+<sc-for list="{{ws.guide}}" as="gs" hint-placeholder-count="4">
+<div class="k-step"><span class="{{gs.nCls}}">{{gs.mark}}</span><div style="flex: 1; min-width: 0"><div style="font-weight: 700">{{gs.title}}</div><div style="margin-top: 2px; color: var(--ink2); font-size: 12px; line-height: 1.45">{{gs.text}}</div><button type="button" class="k-fc" onClick="{{gs.run}}" style="margin-top: 6px">{{gs.btn}} →</button></div></div>
+</sc-for>
+<div style="display: flex; align-items: center; padding: 8px 12px; color: var(--mute); font-size: 11px"><span style="flex: 1">{{ws.guideInfo}} done</span><button type="button" class="k-mi" onClick="{{ws.guideReset}}" style="width: auto; min-height: 22px; color: var(--mute); font-size: 11px">Start over</button></div>
+</div>
+</sc-if>
+</div>
+<span class="k-rz" onMouseDown="{{kp.resize}}" title="Drag to resize" aria-hidden="true"></span>
+</sc-if>
+</section>
+</sc-for>
+<sc-if value="{{ws.ghost.on}}" hint-placeholder-val="{{ false }}"><div class="k-ghost" style="grid-column: {{ws.ghost.col}}; grid-row: {{ws.ghost.row}}"></div></sc-if>
+</div>
+</div>
+<sc-if value="{{ws.menuOpen}}" hint-placeholder-val="{{ false }}"><button type="button" aria-label="Close menu" onClick="{{ws.closeMenus}}" style="position: absolute; inset: 0; z-index: 30; border: 0; background: transparent; cursor: default"></button></sc-if>
+<sc-if value="{{ws.pal}}" hint-placeholder-val="{{ false }}">
+<div class="k-scrim" onClick="{{ws.palClose}}">
+<div class="k-pal" role="dialog" aria-label="Command palette" onClick="{{ws.palStop}}">
+<div class="k-pal-i"><svg class="k-ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ws.icons.search}}"></path></svg><input type="text" autofocus="autofocus" value="{{ws.palQ}}" onChange="{{ws.onPalQ}}" onKeyDown="{{ws.palKey}}" placeholder="Type an action, panel, view or screen…" aria-label="Search commands"><kbd>Esc</kbd></div>
+<div class="k-pal-l">
+<sc-if value="{{ws.palNone}}" hint-placeholder-val="{{ false }}"><div class="k-empty">No matching command</div></sc-if>
+<sc-for list="{{ws.palGroups}}" as="pg" hint-placeholder-count="3"><div class="k-pal-g">{{pg.g}}</div><sc-for list="{{pg.rows}}" as="pr" hint-placeholder-count="4"><button type="button" class="{{pr.cls}}" onClick="{{pr.run}}" onMouseEnter="{{pr.hover}}"><svg class="k-ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="{{pr.ic}}"></path></svg><span>{{pr.label}}</span><sc-if value="{{pr.hasKey}}" hint-placeholder-val="{{ false }}"><span class="k-mut"><kbd>{{pr.key}}</kbd></span></sc-if></button></sc-for></sc-for>
+</div>
+<div class="k-pal-f"><span><kbd>↑</kbd> <kbd>↓</kbd> move</span><span><kbd>Enter</kbd> run</span><span><kbd>Esc</kbd> close</span><span style="margin-inline-start: auto">{{ws.palCount}} commands</span></div>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="position: absolute; left: 50%; bottom: 64px; z-index: 60; transform: translateX(-50%); padding: 10px 16px; background: var(--ink); color: var(--bg); font-size: 13px; font-weight: 600; box-shadow: var(--shadow)">{{toast}}</div>
+</sc-if>
+
+<sc-if value="{{importOpen}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; background: var(--scrim)">
+<div role="dialog" aria-label="Import a formula" style="display: flex; flex-direction: column; width: 1180px; max-width: calc(100% - 32px); height: 720px; max-height: calc(100% - 32px); background: var(--bg); border: 1px solid var(--line3); border-top: 3px solid var(--acc); box-shadow: var(--shadow)">
+<div style="display: flex; align-items: center; gap: 12px; flex: none; height: 52px; padding: 0 10px 0 18px; border-bottom: 1px solid var(--line)"><span style="font-size: 17px; font-weight: 700">Import a formula</span><span style="color: var(--mute); font-size: 12.5px">From EasyLanguage, Pine Script, MetaStock, AmiBroker AFL or Python — converted to PRO Script</span><button type="button" onClick="{{closeAll}}" aria-label="Close" style="margin-inline-start: auto; width: 36px; height: 36px; border: 0; background: transparent; color: var(--mute); font-size: 20px; cursor: pointer">×</button></div>
+<div style="flex: 1; min-height: 0; display: flex">
+<div style="flex: none; width: 250px; overflow: auto; padding: 8px 0; border-inline-end: 1px solid var(--line); background: var(--panel2)">
+<div style="padding: 4px 14px 8px; color: var(--head); font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em">FROM</div>
+<sc-for list="{{importLangs}}" as="il" hint-placeholder-count="7"><div><button type="button" onClick="{{il.pick}}" aria-pressed="{{il.on}}" style="display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 14px; border: 0; background: {{il.bg}}; box-shadow: {{il.ring}}; color: {{il.color}}; font-family: inherit; text-align: start; cursor: pointer"><span style="flex: none; width: 38px; padding: 2px 0; border: 1px solid currentColor; font-size: 9.5px; font-weight: 700; letter-spacing: 0.04em; text-align: center">{{il.short}}</span><span style="flex: 1; min-width: 0"><span style="display: block; font-size: 13.5px; font-weight: 600">{{il.label}}</span><span style="display: block; color: var(--mute); font-size: 11px">{{il.desc}}</span></span></button><sc-if value="{{il.hasSample}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{il.sample}}" style="margin: -4px 0 4px 62px; padding: 0; border: 0; background: transparent; color: var(--acc); font-family: inherit; font-size: 11.5px; font-weight: 600; text-decoration: underline; cursor: pointer">Load a sample</button></sc-if></div></sc-for>
+</div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 12px 14px; border-inline-end: 1px solid var(--line)">
+<div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px"><span style="font-weight: 700">Source code</span><span style="padding: 1px 8px; background: var(--sel); color: var(--acc); font-size: 11.5px; font-weight: 600">{{impDetected}}</span>
+<label class="tb" style="display: inline-flex; align-items: center; margin-inline-start: auto; height: 28px; padding: 0 10px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-size: 12.5px; font-weight: 600; cursor: pointer">📂 Open file…<input type="file" accept=".txt,.pine,.afl,.py,.els,.eld,.pro,.mfl" onChange="{{openFile}}" style="position: absolute; width: 1px; height: 1px; opacity: 0"></label>
+<button type="button" class="tb" onClick="{{clearImport}}" style="height: 30px; padding: 0 12px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; height: 28px">Clear</button></div>
+<textarea aria-label="Code to import" value="{{importText}}" onChange="{{importChange}}" spellcheck="false" wrap="off" placeholder="Paste code here — for example a TradingView Pine Script strategy, an AmiBroker AFL system or a MetaStock indicator." style="flex: 1; min-height: 0; padding: 10px 12px; border: 1px solid var(--line3); background: var(--edbg); color: var(--ink); font-family: var(--mono); font-size: 12.5px; line-height: 19px; white-space: pre; resize: none"></textarea>
+<div style="margin-top: 8px; color: var(--mute); font-size: 11.5px; line-height: 1.5">Supported: moving averages, RSI, MACD, stochastic, CCI, ROC, momentum, ATR, standard deviation, Bollinger bands, highest / lowest, crosses, bars-ago offsets, inputs, buy / sell / short / cover rules, alerts, plots and % stops. Anything else is listed as skipped — nothing is dropped silently.</div>
+</div>
+<div style="flex: none; width: 430px; display: flex; flex-direction: column; min-height: 0">
+<div style="display: flex; align-items: center; gap: 8px; padding: 12px 14px 8px"><span style="font-weight: 700">PRO Script result</span>
+<span style="margin-inline-start: auto; color: var(--up); font-size: 12px; font-weight: 700">✓ {{impOk}}</span><span style="color: var(--warn); font-size: 12px; font-weight: 700">≈ {{impApprox}}</span><span style="color: var(--dn); font-size: 12px; font-weight: 700">✕ {{impSkip}}</span></div>
+<sc-if value="{{noImp}}" hint-placeholder-val="{{ false }}"><div style="margin: 0 14px; padding: 30px 16px; border: 1px dashed var(--line3); color: var(--mute); text-align: center; line-height: 1.6">The converted formula appears here as you paste.<br>Pick a language on the left and press <b>Load a sample</b> to try it.</div></sc-if>
+<sc-if value="{{hasImp}}" hint-placeholder-val="{{ true }}">
+<div style="flex: 1; min-height: 0; overflow: auto; margin: 0 14px; border: 1px solid var(--line); background: var(--edbg); font-family: var(--mono); font-size: 12px; line-height: 18px; padding: 8px 0">
+<sc-for list="{{impLines}}" as="iln" hint-placeholder-count="10"><div style="display: flex; height: 18px; white-space: pre"><span style="flex: none; width: 34px; padding-inline-end: 8px; box-sizing: border-box; color: var(--dim); text-align: end">{{iln.n}}</span><span><sc-for list="{{iln.toks}}" as="itk" hint-placeholder-count="3"><span style="color: {{itk.c}}">{{itk.t}}</span></sc-for></span></div></sc-for>
+</div>
+<div style="flex: none; max-height: 150px; overflow: auto; margin: 8px 14px 0">
+<sc-for list="{{impReport}}" as="ir" hint-placeholder-count="3"><div style="display: grid; grid-template-columns: 14px 34px 1fr; gap: 6px; padding: 3px 0; border-bottom: 1px solid var(--rule); font-size: 11.5px"><span style="color: {{ir.color}}; font-weight: 700">{{ir.icon}}</span><span style="color: var(--mute); font-family: var(--mono)">{{ir.where}}</span><span><span style="font-family: var(--mono)">{{ir.text}}</span> <span style="color: var(--mute)">— {{ir.note}}</span></span></div></sc-for>
+</div>
+</sc-if>
+<div style="flex: none; display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; margin-top: auto; border-top: 1px solid var(--line); background: var(--panel)">
+<div style="display: flex; align-items: center; gap: 8px"><input type="text" aria-label="Name for the imported formula" value="{{importName}}" onChange="{{onImportName}}" placeholder="Name for the new formula" style="flex: 1; height: 32px; box-sizing: border-box; padding: 0 10px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 13px"><span style="padding: 2px 8px; border: 1px solid var(--line3); color: var(--ink2); font-size: 11.5px; font-weight: 700">{{impKind}}</span></div>
+<div style="display: flex; align-items: center; gap: 8px"><span style="color: {{impErrColor}}; font-size: 12px; font-weight: 600">{{impErrors}}</span><button type="button" onClick="{{doImport}}" style="margin-inline-start: auto; height: 34px; padding: 0 18px; border: 0; background: var(--acc); color: var(--onacc); font-family: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer">Import as new formula</button></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{exportOpen}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; background: var(--scrim)">
+<div role="dialog" aria-label="Export formula" style="display: flex; flex-direction: column; width: 1180px; max-width: calc(100% - 32px); height: 720px; max-height: calc(100% - 32px); background: var(--bg); border: 1px solid var(--line3); border-top: 3px solid var(--acc); box-shadow: var(--shadow)">
+<div style="display: flex; align-items: center; gap: 12px; flex: none; height: 52px; padding: 0 10px 0 18px; border-bottom: 1px solid var(--line)"><span style="font-size: 17px; font-weight: 700">Export formula</span><span style="color: var(--mute); font-size: 12.5px">Copy or download your formula for another platform</span><button type="button" onClick="{{closeAll}}" aria-label="Close" style="margin-inline-start: auto; width: 36px; height: 36px; border: 0; background: transparent; color: var(--mute); font-size: 20px; cursor: pointer">×</button></div>
+<div style="flex: 1; min-height: 0; display: flex">
+<div style="flex: none; width: 270px; overflow: auto; padding: 8px 0; border-inline-end: 1px solid var(--line); background: var(--panel2)">
+<div style="padding: 4px 14px 8px; color: var(--head); font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em">TO</div>
+<sc-for list="{{exportLangs}}" as="el" hint-placeholder-count="8"><div><button type="button" onClick="{{el.pick}}" aria-pressed="{{el.on}}" style="display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 14px; border: 0; background: {{el.bg}}; box-shadow: {{el.ring}}; color: {{el.color}}; font-family: inherit; text-align: start; cursor: pointer"><span style="flex: none; width: 38px; padding: 2px 0; border: 1px solid currentColor; font-size: 9.5px; font-weight: 700; letter-spacing: 0.04em; text-align: center">{{el.short}}</span><span style="flex: 1; min-width: 0"><span style="display: block; font-size: 13.5px; font-weight: 600">{{el.label}}</span><span style="display: block; color: var(--mute); font-size: 11px">{{el.desc}}</span></span><span style="color: var(--mute); font-family: var(--mono); font-size: 11px">{{el.ext}}</span></button></div></sc-for>
+</div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+<div style="flex: none; display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--line)"><span style="font-size: 15px; font-weight: 700">{{exportTitle}}</span><span style="color: var(--mute); font-family: var(--mono); font-size: 12px">{{exportExt}}</span>
+<button type="button" class="tb" onClick="{{copyExport}}" style="height: 30px; padding: 0 12px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; height: 32px; margin-inline-start: auto">Copy</button><button type="button" onClick="{{downloadExport}}" style="height: 32px; padding: 0 16px; border: 0; background: var(--acc); color: var(--onacc); font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer">⭳ Download {{exportExt}}</button></div>
+<div style="flex: none; padding: 8px 16px; background: var(--sel); color: var(--ink2); font-size: 12px"><span style="font-weight: 700">How to use · </span>{{exportHow}}</div>
+<sc-if value="{{exportBlocked}}" hint-placeholder-val="{{ false }}"><div style="padding: 30px; color: var(--dn); font-weight: 600">Fix the errors in PRO Script before exporting.</div></sc-if>
+<div style="flex: 1; min-height: 0; overflow: auto; background: var(--edbg); padding: 10px 0; font-family: var(--mono); font-size: 12.5px; line-height: 19px">
+<sc-for list="{{exportLines}}" as="xl" hint-placeholder-count="16"><div style="display: flex; height: 19px; white-space: pre"><span style="flex: none; width: 48px; padding-inline-end: 12px; box-sizing: border-box; color: var(--dim); font-size: 11.5px; text-align: end">{{xl.n}}</span><span><sc-for list="{{xl.toks}}" as="xt" hint-placeholder-count="3"><span style="color: {{xt.c}}">{{xt.t}}</span></sc-for></span></div></sc-for>
+</div>
+<div style="flex: none; padding: 8px 16px; border-top: 1px solid var(--line); color: var(--mute); font-size: 11.5px">Generated from the same formula, so every language gives the same signals. Verified by exporting and re-importing each template.</div>
+</div>
+</div>
+</div>
+</div>
+</sc-if>
+
+
+</div>
+

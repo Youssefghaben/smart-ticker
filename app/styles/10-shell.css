@@ -1,0 +1,49 @@
+/* 10-shell.css */
+/* screen tabs: close buttons, + menu, animations; theme for the top bar; clearer fonts */
+.nav-tab { display: inline-flex; align-items: center; gap: 6px; transition: color .15s, background-color .15s, box-shadow .2s; white-space: nowrap; overflow: hidden; }
+.nav-tab.sx-closed, .nav-tab.sx-home-tab { display: none !important; }
+.sx-tab-x { display: inline-grid; place-items: center; width: 16px; height: 16px; margin-inline-end: -6px; border-radius: 4px; font-size: 14px; line-height: 1; color: inherit; opacity: 0; transition: opacity .12s, background-color .12s; }
+.nav-tab:hover .sx-tab-x, .nav-tab[aria-pressed="true"] .sx-tab-x { opacity: .7; }
+.sx-tab-x:hover { opacity: 1 !important; background: rgba(255,255,255,.16); }
+.sx-tab-plus { flex: none; width: 34px; padding: 0 !important; justify-content: center; font-size: 18px; font-weight: 500 !important; }
+.sx-theme-btn { flex: none; width: 30px; height: 26px; margin-inline-start: 10px; border: 1px solid #2A3B57; border-radius: 6px; background: transparent; color: #E6EDF7; font-size: 14px; cursor: pointer; }
+.sx-theme-btn:hover { border-color: #1463FF; }
+#app { transform-origin: 50% 0; }
+
+/* light theme reaches the top bar and the page background */
+html[data-sts-theme="light"], html[data-sts-theme="light"] body { background: #F3F6FA; }
+html[data-sts-theme="light"] #nav { background: #FFFFFF; color: #0B1524; box-shadow: inset 0 -1px 0 #D6DEE8; }
+html[data-sts-theme="light"] .nav-tab { color: #475569; }
+html[data-sts-theme="light"] .nav-tab:hover { color: #0B1524; }
+html[data-sts-theme="light"] .nav-tab[aria-pressed="true"] { color: #0B1524; background: #E9F0FF; box-shadow: inset 0 -3px 0 #1463FF; }
+html[data-sts-theme="light"] .sx-tab-x:hover { background: rgba(11,21,36,.08); }
+html[data-sts-theme="light"] #nav .sub { color: #64748B; }
+html[data-sts-theme="light"] #nav-lang { border-color: #CBD5E1; }
+html[data-sts-theme="light"] #nav-lang button { color: #475569; }
+html[data-sts-theme="light"] #nav-lang button[aria-pressed="true"] { color: #fff; }
+html[data-sts-theme="light"] .sx-theme-btn { border-color: #CBD5E1; color: #0B1524; }
+html[data-sts-theme="dark"], html[data-sts-theme="dark"] body { background: #05080D; }
+
+/* start page */
+.sx-home { max-width: 860px; margin: 0 auto; padding: 64px 24px; text-align: center; }
+.sx-home-t { font-size: 22px; font-weight: 700; }
+.sx-home-s { margin: 8px 0 28px; color: var(--mute); }
+.sx-home-g { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.sx-home-tile { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 18px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--ink); font: 600 13px var(--sans); cursor: pointer; transition: transform .12s, border-color .12s, box-shadow .12s; }
+.sx-home-tile:hover { transform: translateY(-2px); border-color: var(--acc); box-shadow: var(--shadow); }
+.sx-home-ic { font-size: 22px; color: var(--acc); }
+
+/* G23 clearer text everywhere */
+html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+#app { font-variant-numeric: tabular-nums; }
+#app [style*="font-size: 9px"], #app [style*="font-size:9px"] { font-size: 10px !important; }
+@media (prefers-reduced-motion: reduce) { .nav-tab, .sx-home-tile { transition: none; } }
+
+/* top bar: no prototype note, compact brand */
+#nav .sub { display: none !important; }
+#nav .brand { white-space: nowrap; font-size: 12.5px; }
+#nav-tabs { flex: 1 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+#nav-tabs::-webkit-scrollbar { display: none; }
+.nav-tab { flex: none; }
+
+

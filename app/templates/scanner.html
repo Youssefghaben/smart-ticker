@@ -1,0 +1,279 @@
+
+<div class="{{themeClass}}" style="position: relative; box-sizing: border-box; width: 100%; height: 100%; min-height: 700px; display: flex; flex-direction: column; overflow: hidden; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 12.5px">
+<header class="k-head" data-kroot="{{ws.id}}">
+<div class="k-brand"><span>DirectFN</span><b>SMART TICKER</b></div>
+<div class="k-mod"><span class="k-modic"><svg class="k-ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ws.ic}}"></path></svg></span><div style="min-width: 0"><div class="k-modt">{{ws.title}}</div><div class="k-mods">{{ws.sub}}</div></div></div>
+<span class="k-chip ai">{{aiBadge}}</span><span class="k-chip">{{summary}}</span>
+<span class="k-sp"></span>
+<button type="button" class="k-cmd" onClick="{{ws.palOpen}}" title="Search every action, panel and view (Ctrl+K)"><svg class="k-ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ws.icons.search}}"></path></svg><span>Search actions, panels, views…</span><kbd>Ctrl K</kbd></button>
+<div style="position: relative">
+<button type="button" class="{{ws.viewsCls}}" onClick="{{ws.viewsToggle}}" aria-expanded="{{ws.viewsOpen}}" title="Saved views"><svg class="k-ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ws.icons.views}}"></path></svg><span>{{ws.viewName}}</span></button>
+<sc-if value="{{ws.viewsOpen}}" hint-placeholder-val="{{ false }}">
+<div class="k-pop" role="menu" style="width: 320px">
+<h6>Built-in views</h6>
+<sc-for list="{{ws.builtIn}}" as="v" hint-placeholder-count="3"><button type="button" class="k-mi" onClick="{{v.apply}}" title="{{v.desc}}"><svg class="k-ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="{{v.ic}}"></path></svg><span style="display: flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 4px 0"><span style="font-weight: 600">{{v.name}}</span><span style="color: var(--mute); font-size: 11px">{{v.desc}}</span></span><sc-if value="{{v.on}}" hint-placeholder-val="{{ false }}"><span class="k-mut">✓</span></sc-if></button></sc-for>
+<h6>My views</h6>
+<sc-if value="{{ws.noMine}}" hint-placeholder-val="{{ true }}"><div style="padding: 2px 8px 6px; color: var(--mute); font-size: 11.5px">Save the current layout, mode and filters as a view to come back to it in one click.</div></sc-if>
+<sc-for list="{{ws.mine}}" as="v" hint-placeholder-count="1"><div style="display: flex; align-items: center"><button type="button" class="k-mi" onClick="{{v.apply}}"><svg class="k-ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="{{v.ic}}"></path></svg><span style="display: flex; flex-direction: column; align-items: flex-start; padding: 4px 0"><span style="font-weight: 600">{{v.name}}</span><span style="color: var(--mute); font-size: 11px">{{v.desc}}</span></span></button><button type="button" class="k-ib" onClick="{{v.del}}" aria-label="Delete view" title="Delete view"><svg class="k-ic" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ws.icons.trash}}"></path></svg></button></div></sc-for>
+<div style="display: flex; gap: 6px; padding: 8px; border-top: 1px solid var(--line); margin-top: 6px"><input type="text" value="{{ws.viewInput}}" onChange="{{ws.onViewName}}" onKeyDown="{{ws.viewKey}}" placeholder="Name this view, e.g. Morning review" aria-label="View name" style="flex: 1; min-width: 0; height: 30px; padding: 0 8px; border: 1px solid var(--line3); background: var(--card); color: var(--ink); font-family: inherit; font-size: 12px"><button type="button" class="k-qa pri" onClick="{{ws.saveView}}"><svg class="k-ic" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ws.icons.save}}"></path></svg><span>Save view</span></button></div>
+</div>
+</sc-if>
+</div>
+<div style="position: relative">
+<button type="button" class="{{ws.panelsCls}}" onClick="{{ws.panelsToggle}}" aria-expanded="{{ws.panelsOpen}}" title="Show, hide and arrange panels"><svg class="k-ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ws.icons.grid}}"></path></svg><span>Panels</span><span style="color: var(--mute); font-family: var(--num)">{{ws.nPanels}}</span></button>
+<sc-if value="{{ws.panelsOpen}}" hint-placeholder-val="{{ false }}">
+<div class="k-pop" role="menu" style="width: 300px">
+<h6>Panels · drag a panel header to move it, its corner to resize</h6>
+<sc-for list="{{ws.panelMenu}}" as="pm" hint-placeholder-count="6"><button type="button" class="k-mi" onClick="{{pm.toggle}}" title="{{pm.desc}}" style="color: {{pm.ink}}"><svg class="k-ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="{{pm.ic}}"></path></svg><span style="flex: 1">{{pm.title}}</span><svg class="k-ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="{{pm.eye}}"></path></svg></button></sc-for>
+<div style="padding: 6px 4px 2px; border-top: 1px solid var(--line); margin-top: 6px"><button type="button" class="k-mi" onClick="{{ws.resetLayout}}"><svg class="k-ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ws.icons.refresh}}"></path></svg><span>Reset layout</span></button></div>
+</div>
+</sc-if>
+</div>
+<div class="k-seg" role="group" aria-label="Experience level"><sc-for list="{{ws.modes}}" as="m" hint-placeholder-count="2"><button type="button" class="{{m.cls}}" onClick="{{m.pick}}" title="{{m.tip}}"><svg class="k-ic" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="{{m.ic}}"></path></svg><span>{{m.label}}</span></button></sc-for></div>
+<div data-noi18n="1" title="Language / اللغة" style="display: flex; flex: none; margin: 0 4px; border: 1px solid var(--line3, #3A3A3A); background: var(--panel, #0D0D0D)"><sc-for list="{{i18nLangs}}" as="lg" hint-placeholder-count="2"><button type="button" onClick="{{lg.pick}}" aria-pressed="{{lg.on}}" title="{{lg.tip}}" style="height: 22px; padding: 0 10px; border: 0; background: {{lg.bg}}; color: {{lg.ink}}; font-family: {{lg.font}}; font-size: 11.5px; font-weight: 700; cursor: pointer"><span>{{lg.label}}</span></button></sc-for></div>
+<button type="button" class="k-hb ico" onClick="{{ws.themeToggle}}" title="Bright / dark theme" aria-label="Bright / dark theme"><svg class="k-ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ws.icons.sun}}"></path></svg></button>
+<button type="button" class="k-hb" onClick="{{ws.openWatch}}" title="Back to Market Watch"><svg class="k-ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ws.icons.mw}}"></path></svg><span>Market Watch</span></button>
+</header>
+<div class="k-qbar">
+<span style="flex: none; color: var(--mute); font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em">QUICK</span>
+<sc-for list="{{ws.quick}}" as="qa" hint-placeholder-count="6"><button type="button" class="{{qa.cls}}" onClick="{{qa.run}}" title="{{qa.tip}}"><svg class="k-ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="{{qa.ic}}"></path></svg><span>{{qa.label}}</span><sc-if value="{{qa.hasKey}}" hint-placeholder-val="{{ false }}"><kbd>{{qa.key}}</kbd></sc-if></button></sc-for>
+<button type="button" class="k-ib" onClick="{{ws.pinsToggle}}" title="Choose and order your quick actions" aria-label="Customize quick actions" style="width: 30px; height: 30px"><svg class="k-ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ws.icons.pin}}"></path></svg></button>
+<span class="k-sp"></span>
+<span style="color: var(--mute); font-size: 11px; white-space: nowrap">{{barsNote}} · <kbd>Ctrl K</kbd> for every command</span>
+</div>
+<sc-if value="{{ws.pinsOpen}}" hint-placeholder-val="{{ false }}">
+<div class="k-pop" role="dialog" aria-label="Quick actions" style="top: 96px; inset-inline-start: 12px; inset-inline-end: auto; width: 340px">
+<div style="display: flex; align-items: center; padding: 4px 8px 6px"><span style="flex: 1; font-size: 12.5px; font-weight: 700">Quick actions</span><button type="button" class="k-mi" onClick="{{ws.pinsReset}}" style="width: auto; min-height: 24px; color: var(--mute); font-size: 11.5px">Reset</button></div>
+<div style="padding: 0 8px 6px; color: var(--mute); font-size: 11.5px">Tick the actions you use most; ▲▼ sets their order on the bar. Every action is also in Ctrl+K.</div>
+<div style="max-height: 420px; overflow: auto">
+<sc-for list="{{ws.pinList}}" as="pl" hint-placeholder-count="8"><div style="display: flex; align-items: center; gap: 2px"><button type="button" class="k-mi" onClick="{{pl.toggle}}"><span style="color: var(--acc); font-size: 14px">{{pl.box}}</span><svg class="k-ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="{{pl.ic}}"></path></svg><span style="flex: 1">{{pl.label}}</span><span class="k-mut">{{pl.pos}}</span></button><button type="button" class="k-ib" onClick="{{pl.up}}" aria-label="Move up" title="Move up" style="width: 22px">▲</button><button type="button" class="k-ib" onClick="{{pl.down}}" aria-label="Move down" title="Move down" style="width: 22px">▼</button></div></sc-for>
+</div>
+</div>
+</sc-if>
+<div class="k-gridw">
+<div class="{{ws.grid.cls}}" data-kgrid="1" onMouseEnter="{{ws.hot}}" style="grid-template-columns: {{ws.grid.cols}}; grid-template-rows: {{ws.grid.rows}}; grid-auto-rows: {{ws.grid.auto}}">
+<sc-for list="{{ws.panels}}" as="kp" hint-placeholder-count="6">
+<section class="{{kp.cls}}" data-kpanel="{{kp.key}}" style="grid-column: {{kp.col}}; grid-row: {{kp.row}}">
+<div class="k-ch" onMouseDown="{{kp.drag}}" title="{{kp.tip}}">
+<span class="k-ci"><svg class="k-ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="{{kp.ic}}"></path></svg></span><span class="k-t">{{kp.title}}</span>
+<sc-if value="{{kp.hasBadge}}" hint-placeholder-val="{{ false }}"><span class="k-badge">{{kp.badge}}</span></sc-if>
+<span class="k-info" style="flex: 1">{{kp.info}}</span>
+<button type="button" class="k-ib" onClick="{{kp.toggle}}" title="{{kp.collTip}}" aria-label="{{kp.collTip}}"><svg class="k-ic" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="{{kp.collIc}}"></path></svg></button>
+<button type="button" class="k-ib" onClick="{{kp.maximize}}" title="{{kp.maxTip}}" aria-label="{{kp.maxTip}}"><svg class="k-ic" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="{{kp.maxIc}}"></path></svg></button>
+<button type="button" class="k-ib" onClick="{{kp.hide}}" title="Hide panel" aria-label="Hide panel"><svg class="k-ic" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ws.icons.x}}"></path></svg></button>
+</div>
+<sc-if value="{{kp.open}}" hint-placeholder-val="{{ true }}">
+<div class="k-cb">
+<sc-if value="{{kp.is.lib}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; gap: 6px; padding: 10px 12px 8px">
+<span style="flex: 1; color: var(--mute); font-size: 11.5px">Presets &amp; saved scans</span>
+<label title="Import a scan definition (.json)" style="display: inline-flex; align-items: center; height: 24px; padding: 0 8px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink2); font-size: 11px; font-weight: 700; cursor: pointer">IMPORT<input type="file" accept=".json,application/json" onChange="{{onImport}}" style="display: none"></label>
+<button type="button" onClick="{{newScan}}" style="height: 24px; padding: 0 10px; border: 0; background: var(--acc); color: var(--onacc); font-family: inherit; font-size: 11px; font-weight: 700; cursor: pointer">+ NEW</button>
+</div>
+<div style="padding: 0 12px 8px"><input type="search" value="{{listQ}}" onChange="{{onListQ}}" placeholder="Search scans" aria-label="Search scans" style="box-sizing: border-box; width: 100%; height: 28px; padding: 0 8px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 12px"></div>
+<div style="flex: 1; min-height: 0; overflow: auto">
+<div style="padding: 6px 12px 4px; color: var(--mute); font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em">MY SCANS</div>
+<sc-if value="{{noMine}}" hint-placeholder-val="{{ false }}"><div style="padding: 2px 12px 8px; color: var(--dim); font-size: 11.5px">Nothing saved yet — open a preset or build one, then SAVE.</div></sc-if>
+<sc-for list="{{mine}}" as="r" hint-placeholder-count="2">
+<div style="display: flex; align-items: stretch; background: {{r.bg}}; box-shadow: inset 3px 0 0 {{r.bar}}">
+<button type="button" onClick="{{r.pick}}" style="flex: 1; min-width: 0; padding: 7px 8px 7px 12px; border: 0; background: transparent; color: var(--ink); font-family: inherit; text-align: start; cursor: pointer"><div style="overflow: hidden; font-size: 12.5px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap">{{r.name}}</div><div style="margin-top: 2px; color: var(--mute); font-size: 11px">{{r.meta}}</div></button>
+<button type="button" onClick="{{r.del}}" aria-label="Delete scan" title="Delete" style="flex: none; width: 28px; border: 0; background: transparent; color: var(--mute); font-size: 14px; cursor: pointer">×</button>
+</div>
+</sc-for>
+<div style="padding: 10px 12px 4px; color: var(--mute); font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em">PRESETS</div>
+<sc-for list="{{presets}}" as="r" hint-placeholder-count="11">
+<button type="button" onClick="{{r.pick}}" style="display: block; width: 100%; padding: 7px 12px; border: 0; background: {{r.bg}}; box-shadow: inset 3px 0 0 {{r.bar}}; color: var(--ink); font-family: inherit; text-align: start; cursor: pointer"><div style="overflow: hidden; font-size: 12.5px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap">{{r.name}}</div><div style="margin-top: 2px; color: var(--mute); font-size: 11px">{{r.meta}}</div></button>
+</sc-for>
+</div>
+
+</sc-if>
+<sc-if value="{{kp.is.ai}}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; overflow: auto; padding: 10px 12px; background: var(--aibg)">
+<div style="color: var(--ink2); font-size: 12px">Describe the stocks you want; AI turns it into criteria you can edit.</div>
+<textarea value="{{askText}}" onChange="{{onAsk}}" onKeyDown="{{askKey}}" rows="4" placeholder="e.g. Banks above the 50-day SMA with RSI under 60 and net inflow" aria-label="Describe the scan" style="box-sizing: border-box; width: 100%; margin-top: 6px; padding: 6px 8px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 12px; resize: none"></textarea>
+<div style="display: flex; align-items: center; gap: 6px; margin-top: 6px"><span style="flex: 1; color: var(--mute); font-size: 10.5px">{{askVia}}</span><button type="button" onClick="{{askGo}}" style="height: 26px; padding: 0 12px; border: 0; background: var(--ai); color: #FFFFFF; font-family: inherit; font-size: 11px; font-weight: 700; cursor: pointer">{{askBtn}}</button></div>
+<div style="display: flex; flex-direction: column; gap: 3px; margin-top: 6px"><sc-for list="{{askEx}}" as="x" hint-placeholder-count="3"><button type="button" onClick="{{x.use}}" style="padding: 2px 0; border: 0; background: transparent; color: var(--ai); font-family: inherit; font-size: 11px; text-align: start; cursor: pointer">› <span>{{x.t}}</span></button></sc-for></div>
+</div>
+
+</sc-if>
+<sc-if value="{{kp.is.build}}" hint-placeholder-val="{{ false }}">
+
+<div style="display: flex; align-items: center; gap: 8px; flex: none; padding: 8px 12px; border-bottom: 1px solid var(--line); background: var(--cardh)">
+<input value="{{name}}" onChange="{{onName}}" aria-label="Scan name" style="flex: 1; min-width: 0; height: 30px; padding: 0 8px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 14px; font-weight: 700">
+<span style="color: {{dirtyInk}}; font-size: 11px; white-space: nowrap">{{dirtyTxt}}</span>
+</div>
+<div style="flex: 1; min-height: 0; overflow: auto; padding: 0 12px 16px">
+<div style="margin-top: 12px; color: var(--head); font-size: 11px; font-weight: 700; letter-spacing: 0.08em">UNIVERSE</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 6px"><sc-for list="{{tfs}}" as="p" hint-placeholder-count="2"><button type="button" onClick="{{p.pick}}" style="height: 26px; padding: 0 10px; border: 1px solid {{p.bd}}; background: {{p.bg}}; color: {{p.ink}}; font-family: inherit; font-size: 11.5px; font-weight: 700; cursor: pointer">{{p.label}}</button></sc-for></div>
+<div style="display: grid; grid-template-columns: 1fr 1fr 0.8fr; gap: 8px; margin-top: 8px">
+<label style="display: flex; flex-direction: column; gap: 3px; color: var(--mute); font-size: 11px">Sector<select onChange="{{onSector}}" style="height: 26px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 12px"><sc-for list="{{sectors}}" as="o" hint-placeholder-count="6"><option value="{{o.value}}" selected="{{o.selected}}">{{o.label}}</option></sc-for></select></label>
+<label style="display: flex; flex-direction: column; gap: 3px; color: var(--mute); font-size: 11px">Symbols<select onChange="{{onList}}" style="height: 26px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 12px"><sc-for list="{{lists}}" as="o" hint-placeholder-count="3"><option value="{{o.value}}" selected="{{o.selected}}">{{o.label}}</option></sc-for></select></label>
+<label style="display: flex; flex-direction: column; gap: 3px; color: var(--mute); font-size: 11px">Min turnover (M SAR)<input type="number" min="0" value="{{minTov}}" onChange="{{onMinTov}}" style="height: 24px; padding: 0 6px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 12px"></label>
+</div>
+
+<div style="display: flex; align-items: center; gap: 8px; margin-top: 16px"><span style="flex: 1; color: var(--head); font-size: 11px; font-weight: 700; letter-spacing: 0.08em">CRITERIA</span><span style="color: var(--mute); font-size: 11px">Match</span><div style="display: flex"><sc-for list="{{matches}}" as="p" hint-placeholder-count="3"><button type="button" onClick="{{p.pick}}" style="height: 24px; margin-inline-start: -1px; padding: 0 8px; border: 1px solid {{p.bd}}; background: {{p.bg}}; color: {{p.ink}}; font-family: inherit; font-size: 11px; font-weight: 700; cursor: pointer">{{p.label}}</button></sc-for></div><sc-if value="{{isAtLeast}}" hint-placeholder-val="{{ false }}"><input type="number" min="1" value="{{atLeast}}" onChange="{{onAtLeast}}" aria-label="At least" style="width: 44px; height: 22px; padding: 0 4px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: inherit"></sc-if></div>
+<sc-if value="{{noCrit}}" hint-placeholder-val="{{ false }}"><div style="margin-top: 8px; padding: 14px; border: 1px dashed var(--line3); color: var(--mute)">No criteria yet — add an indicator, formula or AI criterion below.</div></sc-if>
+<sc-for list="{{crit}}" as="c" hint-placeholder-count="3">
+<div style="margin-top: 8px; border: 1px solid var(--line); background: var(--bg); opacity: {{c.opacity}}">
+<div style="display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-bottom: 1px solid var(--rule); background: var(--panel)">
+<button type="button" onClick="{{c.toggle}}" aria-pressed="{{c.on}}" aria-label="Enable criterion" style="width: 16px; height: 16px; padding: 0; border: 1px solid var(--acc); background: {{c.onBg}}; color: var(--onacc); font-size: 10px; line-height: 14px; cursor: pointer">{{c.onTxt}}</button>
+<span style="color: var(--mute); font-family: var(--num); font-size: 11px">#<span>{{c.n}}</span></span>
+<span style="flex: 1; min-width: 0; overflow: hidden; font-size: 12px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap">{{c.label}}</span>
+<span style="color: {{c.passInk}}; font-family: var(--num); font-size: 11px; font-weight: 700; white-space: nowrap">{{c.passTxt}}</span>
+<button type="button" onClick="{{c.dup}}" aria-label="Duplicate criterion" title="Duplicate" style="width: 22px; height: 20px; border: 0; background: transparent; color: var(--mute); cursor: pointer">⧉</button>
+<button type="button" onClick="{{c.remove}}" aria-label="Remove criterion" title="Remove" style="width: 22px; height: 20px; border: 0; background: transparent; color: var(--mute); font-size: 14px; cursor: pointer">×</button>
+</div>
+<sc-if value="{{c.isInd}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px">
+<select onChange="{{c.onL}}" aria-label="Indicator" style="height: 26px; max-width: 170px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 12px; font-weight: 600"><sc-for list="{{c.lGroups}}" as="g" hint-placeholder-count="6"><optgroup label="{{g.g}}"><sc-for list="{{g.opts}}" as="o" hint-placeholder-count="5"><option value="{{o.value}}" selected="{{o.selected}}">{{o.label}}</option></sc-for></optgroup></sc-for></select>
+<sc-for list="{{c.lp}}" as="p" hint-placeholder-count="1"><label style="display: inline-flex; align-items: center; gap: 3px; color: var(--mute); font-size: 11px"><span>{{p.name}}</span><input type="number" value="{{p.value}}" onChange="{{p.on}}" style="width: 44px; height: 24px; padding: 0 4px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: var(--num); font-size: 12px"></label></sc-for>
+<select onChange="{{c.onOp}}" aria-label="Condition" style="height: 26px; border: 1px solid var(--acc); background: var(--sel); color: var(--head); font-family: inherit; font-size: 12px; font-weight: 700"><sc-for list="{{c.ops}}" as="o" hint-placeholder-count="10"><option value="{{o.value}}" selected="{{o.selected}}">{{o.label}}</option></sc-for></select>
+<sc-if value="{{c.needR}}" hint-placeholder-val="{{ true }}"><div style="display: flex"><sc-for list="{{c.rKinds}}" as="k" hint-placeholder-count="2"><button type="button" onClick="{{k.pick}}" style="height: 24px; margin-inline-start: -1px; padding: 0 7px; border: 1px solid {{k.bd}}; background: {{k.bg}}; color: {{k.ink}}; font-family: inherit; font-size: 10.5px; font-weight: 700; cursor: pointer">{{k.label}}</button></sc-for></div></sc-if>
+<sc-if value="{{c.rIsVal}}" hint-placeholder-val="{{ true }}"><input type="number" step="any" value="{{c.v}}" onChange="{{c.onV}}" aria-label="Value" style="width: 72px; height: 24px; padding: 0 6px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: var(--num); font-size: 12px"></sc-if>
+<sc-if value="{{c.isBtw}}" hint-placeholder-val="{{ false }}"><span style="color: var(--mute); font-size: 11px">and</span><input type="number" step="any" value="{{c.v2}}" onChange="{{c.onV2}}" aria-label="Second value" style="width: 72px; height: 24px; padding: 0 6px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: var(--num); font-size: 12px"></sc-if>
+<sc-if value="{{c.rIsInd}}" hint-placeholder-val="{{ false }}"><select onChange="{{c.onR}}" aria-label="Compare with" style="height: 26px; max-width: 160px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 12px; font-weight: 600"><sc-for list="{{c.rGroups}}" as="g" hint-placeholder-count="6"><optgroup label="{{g.g}}"><sc-for list="{{g.opts}}" as="o" hint-placeholder-count="5"><option value="{{o.value}}" selected="{{o.selected}}">{{o.label}}</option></sc-for></optgroup></sc-for></select><sc-for list="{{c.rp}}" as="p" hint-placeholder-count="1"><label style="display: inline-flex; align-items: center; gap: 3px; color: var(--mute); font-size: 11px"><span>{{p.name}}</span><input type="number" value="{{p.value}}" onChange="{{p.on}}" style="width: 44px; height: 24px; padding: 0 4px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: var(--num); font-size: 12px"></label></sc-for></sc-if>
+<sc-if value="{{c.needBars}}" hint-placeholder-val="{{ false }}"><label style="display: inline-flex; align-items: center; gap: 3px; color: var(--mute); font-size: 11px"><input type="number" min="1" value="{{c.bars}}" onChange="{{c.onBars}}" style="width: 40px; height: 24px; padding: 0 4px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: var(--num); font-size: 12px"><span>{{c.barsTxt}}</span></label></sc-if>
+<sc-if value="{{c.needPct}}" hint-placeholder-val="{{ false }}"><label style="display: inline-flex; align-items: center; gap: 3px; color: var(--mute); font-size: 11px"><input type="number" step="any" min="0" value="{{c.pct}}" onChange="{{c.onPct}}" style="width: 44px; height: 24px; padding: 0 4px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: var(--num); font-size: 12px"><span>%</span></label></sc-if>
+</div>
+</sc-if>
+<sc-if value="{{c.isFx}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 8px">
+<input value="{{c.fxLabel}}" onChange="{{c.onFxLabel}}" placeholder="Name this formula" aria-label="Formula name" style="box-sizing: border-box; width: 100%; height: 26px; padding: 0 8px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 12px">
+<textarea value="{{c.expr}}" onChange="{{c.onExpr}}" spellcheck="false" rows="2" aria-label="Formula" style="box-sizing: border-box; width: 100%; margin-top: 6px; padding: 6px 8px; border: 1px solid var(--line3); background: var(--panel2); color: var(--ink); font-family: 'IBM Plex Mono', Consolas, monospace; font-size: 12.5px; resize: vertical"></textarea>
+<sc-if value="{{c.hasErr}}" hint-placeholder-val="{{ false }}"><div style="margin-top: 4px; color: var(--dn); font-size: 11.5px">{{c.err}}</div></sc-if>
+<div style="margin-top: 4px; color: var(--up); font-size: 11px">{{c.okTxt}}</div>
+</div>
+</sc-if>
+</div>
+</sc-for>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px">
+<button type="button" onClick="{{addInd}}" style="height: 28px; padding: 0 12px; border: 1px dashed var(--acc); background: var(--bg); color: var(--acc); font-family: inherit; font-size: 11.5px; font-weight: 700; cursor: pointer">+ INDICATOR</button>
+<sc-if value="{{adv}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{addFx}}" style="height: 28px; padding: 0 12px; border: 1px dashed var(--line3); background: var(--bg); color: var(--ink2); font-family: inherit; font-size: 11.5px; font-weight: 700; cursor: pointer">+ ƒx FORMULA</button></sc-if>
+<button type="button" onClick="{{addAi}}" style="height: 28px; padding: 0 12px; border: 1px dashed var(--ai); background: var(--aibg); color: var(--ai); font-family: inherit; font-size: 11.5px; font-weight: 700; cursor: pointer">+ ✦ AI SCORE</button>
+</div>
+<sc-if value="{{adv}}" hint-placeholder-val="{{ true }}"><div style="margin-top: 10px; padding: 8px 10px; border-inline-start: 3px solid var(--line3); background: var(--panel); color: var(--mute); font-size: 11px; line-height: 1.5"><b style="color: var(--ink2)">ƒx formula language</b> · <span data-noi18n="1" style="font-family: 'IBM Plex Mono', Consolas, monospace">{{fxHelp}}</span><br>Example: <span data-noi18n="1" style="font-family: 'IBM Plex Mono', Consolas, monospace">CROSS(EMA(CLOSE,9), SMA(CLOSE,21)) AND NETCASH &gt; 0</span></div></sc-if>
+</div>
+<div style="display: flex; gap: 6px; flex: none; padding: 8px 12px; border-top: 1px solid var(--line); background: var(--panel)">
+<button type="button" onClick="{{rerun}}" style="height: 30px; padding: 0 14px; border: 1px solid var(--acc); background: var(--bg); color: var(--acc); font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer">▶ RUN SCAN</button>
+<button type="button" onClick="{{save}}" style="flex: 1; height: 30px; border: 0; background: var(--acc); color: var(--onacc); font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer">SAVE TO MY SCANS</button>
+</div>
+
+</sc-if>
+<sc-if value="{{kp.is.stats}}" hint-placeholder-val="{{ false }}">
+<div style="display: grid; grid-template-columns: minmax(250px, 1.05fr) minmax(220px, 1.25fr) minmax(170px, 0.9fr) minmax(170px, 0.8fr); gap: 0; flex: 1; min-height: 0">
+<div style="display: grid; grid-template-columns: 1fr 1fr; align-content: stretch">
+<sc-for list="{{sTiles}}" as="t" hint-placeholder-count="4"><div class="k-tile" style="border-bottom: 1px solid var(--line)"><span class="k-tl"><svg class="k-ic" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="{{t.ic}}"></path></svg><span>{{t.label}}</span></span><span class="k-tv" style="color: {{t.ink}}; font-size: 19px">{{t.value}}</span><span class="k-ts">{{t.sub}}</span><sc-if value="{{t.hasBar}}" hint-placeholder-val="{{ false }}"><span class="k-mbar"><i style="width: {{t.barW}}; background: {{t.barC}}"></i></span></sc-if></div></sc-for>
+</div>
+<div style="min-width: 0; padding: 8px 12px; border-inline-start: 1px solid var(--line); overflow: auto">
+<div class="k-tl" style="margin-bottom: 4px">Criteria funnel</div>
+<sc-for list="{{funnelRows}}" as="f" hint-placeholder-count="4"><div style="display: grid; grid-template-columns: minmax(0, 1fr) 34px; align-items: center; gap: 6px; height: 21px; font-size: 11px" title="{{f.label}}"><span style="position: relative; display: block; height: 17px; overflow: hidden; border-radius: 3px; background: var(--track)"><span style="position: absolute; inset-block: 0; inset-inline-start: 0; width: {{f.w}}; border-radius: 3px; background: {{f.c}}"></span><span style="position: relative; display: block; padding: 0 6px; overflow: hidden; color: var(--ink); line-height: 17px; white-space: nowrap; text-overflow: ellipsis">{{f.label}}</span></span><b style="font-family: var(--num); text-align: end">{{f.n}}</b></div></sc-for>
+<sc-if value="{{hasFunnelNote}}" hint-placeholder-val="{{ false }}"><div style="margin-top: 4px; color: var(--mute); font-size: 10.5px">{{funnelNote}}</div></sc-if>
+</div>
+<div style="min-width: 0; padding: 8px 12px; border-inline-start: 1px solid var(--line); overflow: auto">
+<div class="k-tl" style="margin-bottom: 4px">Matches by sector</div>
+<sc-if value="{{noSecM}}" hint-placeholder-val="{{ false }}"><div style="color: var(--mute); font-size: 11.5px">No matches</div></sc-if>
+<sc-for list="{{secBarsM}}" as="b" hint-placeholder-count="3"><button type="button" onClick="{{b.pick}}" style="display: grid; grid-template-columns: minmax(0, 1fr) 1fr 22px; align-items: center; gap: 6px; width: 100%; height: 22px; padding: 0; border: 0; background: transparent; color: var(--ink); font-family: inherit; font-size: 11.5px; cursor: pointer"><span style="overflow: hidden; text-align: start; white-space: nowrap; text-overflow: ellipsis">{{b.label}}</span><span style="display: block; height: 8px; border-radius: 4px; background: var(--track)"><span style="display: block; width: {{b.w}}; height: 8px; border-radius: 4px; background: {{b.c}}"></span></span><b style="font-family: var(--num); text-align: end">{{b.n}}</b></button></sc-for>
+</div>
+<div style="display: flex; flex-direction: column; min-width: 0; padding: 8px 12px; border-inline-start: 1px solid var(--line)">
+<div class="k-tl" style="margin-bottom: 4px">AI score · all symbols</div>
+<div style="display: flex; align-items: flex-end; gap: 6px; flex: 1; min-height: 50px">
+<sc-for list="{{hist}}" as="h" hint-placeholder-count="5"><button type="button" onClick="{{h.pick}}" title="{{h.label}}: {{h.n}}" style="display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 2px; flex: 1; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer"><span style="color: var(--ink2); font-family: var(--num); font-size: 10.5px">{{h.n}}</span><span style="display: block; width: 100%; height: {{h.h}}; max-height: calc(100% - 16px); border-radius: 3px 3px 0 0; background: {{h.c}}"></span></button></sc-for>
+</div>
+<div style="display: flex; gap: 6px; padding-top: 3px; border-top: 1px solid var(--line3); color: var(--mute); font-family: var(--num); font-size: 9.5px"><sc-for list="{{hist}}" as="h" hint-placeholder-count="5"><span style="flex: 1; text-align: center">{{h.label}}</span></sc-for></div>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{kp.is.res}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; gap: 10px; flex: none; height: 50px; padding: 0 10px; border-bottom: 1px solid var(--line); background: var(--cardh)">
+<div style="display: flex; flex-direction: column; min-width: 0"><b style="font-size: 15px">{{summary}}</b><span style="overflow: hidden; color: var(--mute); font-size: 11px; white-space: nowrap; text-overflow: ellipsis">{{summarySub}}</span></div>
+<button type="button" onClick="{{toggleAll}}" style="margin-inline-start: auto; height: 26px; padding: 0 10px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink2); font-family: inherit; font-size: 11px; font-weight: 700; white-space: nowrap; cursor: pointer">{{showAllTxt}}</button>
+<button type="button" onClick="{{doReview}}" style="height: 28px; padding: 0 12px; border: 0; background: var(--ai); color: #FFFFFF; font-family: inherit; font-size: 11.5px; font-weight: 700; white-space: nowrap; cursor: pointer">{{reviewBtn}}</button>
+<div style="position: relative">
+<button type="button" onClick="{{toggleExport}}" aria-expanded="{{exportOpen}}" style="height: 28px; padding: 0 14px; border: 0; background: var(--acc); color: var(--onacc); font-family: inherit; font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer">EXPORT / SEND ▾</button>
+<sc-if value="{{exportOpen}}" hint-placeholder-val="{{ false }}">
+<div role="menu" style="position: absolute; top: 32px; right: 0; z-index: 20; width: 300px; padding: 4px 0; border: 1px solid var(--line3); background: var(--bg); box-shadow: var(--shadow)">
+<sc-for list="{{exportGroups}}" as="g" hint-placeholder-count="4"><div style="padding: 6px 12px 2px; color: var(--mute); font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em">{{g.g}}</div><sc-for list="{{g.items}}" as="x" hint-placeholder-count="3"><button type="button" role="menuitem" class="xm" onClick="{{x.go}}" style="display: block; width: 100%; height: 28px; padding: 0 12px; border: 0; background: transparent; color: var(--ink); font-family: inherit; font-size: 12.5px; text-align: start; white-space: nowrap; cursor: pointer">{{x.label}}</button></sc-for></sc-for>
+</div>
+</sc-if>
+</div>
+</div>
+<sc-if value="{{hasReview}}" hint-placeholder-val="{{ false }}"><div style="display: flex; gap: 10px; flex: none; padding: 10px 12px; border-bottom: 1px solid var(--line); border-inline-start: 3px solid var(--ai); background: var(--aibg)"><div style="flex: 1"><div style="color: var(--ai); font-size: 11px; font-weight: 700; letter-spacing: 0.06em">✦ AI REVIEW · <span>{{reviewVia}}</span></div><div style="margin-top: 3px; font-size: 12.5px; line-height: 1.5">{{review}}</div></div><button type="button" onClick="{{closeReview}}" aria-label="Close review" style="align-self: flex-start; width: 24px; height: 24px; border: 0; background: transparent; color: var(--mute); font-size: 14px; cursor: pointer">×</button></div></sc-if>
+<div class="k-tb">
+<label class="k-srch"><svg class="k-ic" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="{{icSearch}}"></path></svg><input type="search" value="{{rq}}" onChange="{{onRq}}" placeholder="Filter results" aria-label="Filter results"></label>
+<sc-for list="{{rSecChips}}" as="c" hint-placeholder-count="4"><button type="button" class="{{c.cls}}" onClick="{{c.pick}}"><span>{{c.label}}</span><b>{{c.n}}</b></button></sc-for>
+<span class="k-qsep"></span>
+<sc-for list="{{scoreChips}}" as="c" hint-placeholder-count="3"><button type="button" class="{{c.cls}}" onClick="{{c.pick}}">{{c.label}}</button></sc-for>
+<sc-if value="{{hasF}}" hint-placeholder-val="{{ false }}"><button type="button" class="k-fc" onClick="{{clearF}}"><svg class="k-ic" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="{{icX}}"></path></svg><span>Clear</span></button></sc-if>
+</div>
+<div style="position: relative; flex: 1; min-height: 0; overflow: auto">
+<div style="position: sticky; top: 0; z-index: 2; display: grid; grid-template-columns: {{gtc}}; min-width: max-content; background: var(--chip); font-size: 11px; font-weight: 700"><sc-for list="{{head}}" as="h" hint-placeholder-count="12"><button type="button" onClick="{{h.pick}}" style="padding: 7px 8px; border: 0; background: transparent; color: var(--ink2); font-family: inherit; font-size: 11px; font-weight: 700; text-align: {{h.al}}; white-space: nowrap; cursor: pointer"><span>{{h.t}}</span><span>{{h.arrow}}</span></button></sc-for></div>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="10">
+<div onClick="{{r.pick}}" style="display: grid; grid-template-columns: {{r.gtc}}; align-items: center; min-width: max-content; height: 30px; border-bottom: 1px solid var(--rule); background: {{r.bg}}; color: {{r.ink}}; font-size: 12px; cursor: pointer">
+<span style="padding: 0 8px; color: var(--head); font-family: var(--num); font-weight: 700">{{r.sym}}</span>
+<span style="overflow: hidden; padding: 0 8px; text-overflow: ellipsis; white-space: nowrap">{{r.name}}</span>
+<span style="padding: 0 8px; font-family: var(--num); font-weight: 600; text-align: end">{{r.last}}</span>
+<span style="padding: 0 8px; color: {{r.pctInk}}; font-family: var(--num); text-align: end">{{r.pct}}</span>
+<span style="padding: 0 8px; font-family: var(--num); text-align: end">{{r.tov}}</span>
+<sc-for list="{{r.vals}}" as="v" hint-placeholder-count="3"><span style="padding: 0 8px; color: {{v.ink}}; font-family: var(--num); text-align: end">{{v.t}}</span></sc-for>
+<span style="display: flex; align-items: center; gap: 6px; padding: 0 8px"><span style="flex: 1; height: 6px; background: var(--track)"><span style="display: block; width: {{r.scoreW}}; height: 6px; background: {{r.scoreInk}}"></span></span><span style="width: 20px; font-family: var(--num); font-size: 11.5px; font-weight: 700; text-align: end">{{r.score}}</span></span>
+<span style="display: flex; align-items: center; justify-content: center; gap: 3px"><sc-for list="{{r.dots}}" as="d" hint-placeholder-count="3"><span style="width: 7px; height: 7px; background: {{d.c}}"></span></sc-for></span>
+<span style="display: flex; justify-content: center"><img src="{{r.spark}}" alt="" width="90" height="22"></span>
+</div>
+</sc-for>
+<sc-if value="{{empty}}" hint-placeholder-val="{{ false }}"><div style="padding: 30px; color: var(--mute); text-align: center">{{emptyTxt}}</div></sc-if>
+</div>
+
+</sc-if>
+<sc-if value="{{kp.is.detail}}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{hasDetail}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex: 1; min-height: 0">
+<div style="flex: 1; min-width: 0; padding: 8px 12px">
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="font-size: 14px; font-weight: 700">{{detail.title}}</span><span style="color: var(--mute); font-size: 11px">{{detail.sub}}</span>
+<span style="display: flex; gap: 4px; margin-inline-start: auto"><button type="button" onClick="{{openChart}}" style="height: 24px; padding: 0 9px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 11px; font-weight: 700; white-space: nowrap; cursor: pointer">PRO CHART</button><button type="button" onClick="{{addWatch}}" style="height: 24px; padding: 0 9px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 11px; font-weight: 700; white-space: nowrap; cursor: pointer">+ MY WATCH</button><button type="button" onClick="{{setAlert}}" style="height: 24px; padding: 0 9px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 11px; font-weight: 700; white-space: nowrap; cursor: pointer">ALERT</button></span></div>
+<img src="{{detail.img}}" alt="Chart" style="display: block; width: 100%; max-width: 100%; height: auto; max-height: calc(100% - 34px); object-fit: contain; margin-top: 6px; border: 1px solid var(--line)">
+</div>
+<div style="flex: none; width: 330px; overflow: auto; padding: 8px 12px; border-inline-start: 1px solid var(--line)">
+<div style="color: var(--head); font-size: 11px; font-weight: 700; letter-spacing: 0.08em">CRITERIA CHECK</div>
+<sc-for list="{{detail.checks}}" as="k" hint-placeholder-count="3"><div style="display: flex; gap: 6px; padding: 5px 0; border-bottom: 1px solid var(--rule); font-size: 11.5px"><span style="color: {{k.ink}}; font-weight: 700">{{k.mark}}</span><span style="flex: 1">{{k.label}}</span><span style="font-family: var(--num); white-space: nowrap">{{k.val}}</span><span style="color: var(--mute); font-family: var(--num); white-space: nowrap">{{k.tgt}}</span></div></sc-for>
+<div style="display: flex; align-items: baseline; margin-top: 10px"><span style="flex: 1; color: var(--ai); font-size: 11px; font-weight: 700; letter-spacing: 0.06em">✦ AI SETUP SCORE · MODEL</span><span style="color: var(--ai); font-family: var(--num); font-size: 18px; font-weight: 700">{{detail.score}}</span></div>
+<sc-for list="{{detail.parts}}" as="p" hint-placeholder-count="8"><div style="display: flex; gap: 6px; padding: 2px 0; color: {{p.ink}}; font-size: 11px"><span style="width: 10px">{{p.mark}}</span><span style="flex: 1">{{p.label}}</span><span style="font-family: var(--num)">{{p.pts}}</span></div></sc-for>
+<div style="margin-top: 6px; color: var(--dim); font-size: 10.5px">Transparent rule model (weights shown). Not a recommendation.</div>
+</div>
+</div>
+
+</sc-if>
+<sc-if value="{{empty}}" hint-placeholder-val="{{ false }}"><div class="k-empty">Select a result to see its chart</div></sc-if>
+</sc-if>
+<sc-if value="{{kp.is.guide}}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; overflow: auto">
+<div class="k-help" style="margin: 10px 12px 4px"><svg class="k-ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--acc)"><path d="{{ws.icons.help}}"></path></svg><span>New here? Follow these steps. Switch to <b>Advanced</b> at the top any time for every tool, or press <kbd>Ctrl K</kbd> to find any action.</span></div>
+<sc-for list="{{ws.guide}}" as="gs" hint-placeholder-count="4">
+<div class="k-step"><span class="{{gs.nCls}}">{{gs.mark}}</span><div style="flex: 1; min-width: 0"><div style="font-weight: 700">{{gs.title}}</div><div style="margin-top: 2px; color: var(--ink2); font-size: 12px; line-height: 1.45">{{gs.text}}</div><button type="button" class="k-fc" onClick="{{gs.run}}" style="margin-top: 6px">{{gs.btn}} →</button></div></div>
+</sc-for>
+<div style="display: flex; align-items: center; padding: 8px 12px; color: var(--mute); font-size: 11px"><span style="flex: 1">{{ws.guideInfo}} done</span><button type="button" class="k-mi" onClick="{{ws.guideReset}}" style="width: auto; min-height: 22px; color: var(--mute); font-size: 11px">Start over</button></div>
+</div>
+</sc-if>
+</div>
+<span class="k-rz" onMouseDown="{{kp.resize}}" title="Drag to resize" aria-hidden="true"></span>
+</sc-if>
+</section>
+</sc-for>
+<sc-if value="{{ws.ghost.on}}" hint-placeholder-val="{{ false }}"><div class="k-ghost" style="grid-column: {{ws.ghost.col}}; grid-row: {{ws.ghost.row}}"></div></sc-if>
+</div>
+</div>
+<sc-if value="{{ws.menuOpen}}" hint-placeholder-val="{{ false }}"><button type="button" aria-label="Close menu" onClick="{{ws.closeMenus}}" style="position: absolute; inset: 0; z-index: 30; border: 0; background: transparent; cursor: default"></button></sc-if>
+<sc-if value="{{ws.pal}}" hint-placeholder-val="{{ false }}">
+<div class="k-scrim" onClick="{{ws.palClose}}">
+<div class="k-pal" role="dialog" aria-label="Command palette" onClick="{{ws.palStop}}">
+<div class="k-pal-i"><svg class="k-ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ws.icons.search}}"></path></svg><input type="text" autofocus="autofocus" value="{{ws.palQ}}" onChange="{{ws.onPalQ}}" onKeyDown="{{ws.palKey}}" placeholder="Type an action, panel, view or screen…" aria-label="Search commands"><kbd>Esc</kbd></div>
+<div class="k-pal-l">
+<sc-if value="{{ws.palNone}}" hint-placeholder-val="{{ false }}"><div class="k-empty">No matching command</div></sc-if>
+<sc-for list="{{ws.palGroups}}" as="pg" hint-placeholder-count="3"><div class="k-pal-g">{{pg.g}}</div><sc-for list="{{pg.rows}}" as="pr" hint-placeholder-count="4"><button type="button" class="{{pr.cls}}" onClick="{{pr.run}}" onMouseEnter="{{pr.hover}}"><svg class="k-ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="{{pr.ic}}"></path></svg><span>{{pr.label}}</span><sc-if value="{{pr.hasKey}}" hint-placeholder-val="{{ false }}"><span class="k-mut"><kbd>{{pr.key}}</kbd></span></sc-if></button></sc-for></sc-for>
+</div>
+<div class="k-pal-f"><span><kbd>↑</kbd> <kbd>↓</kbd> move</span><span><kbd>Enter</kbd> run</span><span><kbd>Esc</kbd> close</span><span style="margin-inline-start: auto">{{ws.palCount}} commands</span></div>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}"><div role="status" style="position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 30; padding: 8px 14px; background: var(--ink); color: var(--bg); font-size: 12.5px; box-shadow: var(--shadow)">{{toast}}</div></sc-if>
+</div>
+

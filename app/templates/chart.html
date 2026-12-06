@@ -1,0 +1,574 @@
+
+<div class="{{themeClass}} {{cx.rootCls}}" style="position: relative; box-sizing: border-box; width: 100%; height: 100%; min-height: 1000px; display: flex; flex-direction: column; overflow: hidden; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 12.5px">
+
+<sc-if value="{{anyOpen}}" hint-placeholder-val="{{ false }}">
+<button type="button" aria-label="Close menu" onClick="{{closeAll}}" style="position: absolute; inset: 0; z-index: 25; border: 0; background: transparent; cursor: default"></button>
+</sc-if>
+
+<div style="display: flex; align-items: center; flex: none; height: 32px; background: var(--panel); border-bottom: 1px solid var(--line)">
+<div style="display: flex; align-items: center; height: 32px; padding: 0 14px; background: var(--acc); color: var(--onacc); font-size: 12.5px; font-weight: 700; letter-spacing: 0.08em">PRO CHART</div>
+<div style="padding: 0 12px; color: var(--mute); font-size: 12px; font-weight: 600; letter-spacing: 0.06em">SMART TICKER · TDWL · LINKED TO MARKET WATCH</div>
+<div style="display: flex; align-items: center; gap: 4px; margin-inline-start: auto; padding-inline-end: 8px"><div data-noi18n="1" title="Language / اللغة" style="display: flex; flex: none; margin: 0 4px; border: 1px solid var(--line3, #3A3A3A); background: var(--panel, #0D0D0D)"><sc-for list="{{i18nLangs}}" as="lg" hint-placeholder-count="2"><button type="button" onClick="{{lg.pick}}" aria-pressed="{{lg.on}}" title="{{lg.tip}}" style="height: 22px; padding: 0 10px; border: 0; background: {{lg.bg}}; color: {{lg.ink}}; font-family: {{lg.font}}; font-size: 11.5px; font-weight: 700; cursor: pointer"><span>{{lg.label}}</span></button></sc-for></div><span style="color: var(--mute); font-size: 10.5px; font-weight: 600; letter-spacing: 0.1em">THEME</span>
+<sc-for list="{{themes}}" as="th" hint-placeholder-count="2">
+<button type="button" onClick="{{th.pick}}" aria-pressed="{{th.on}}" style="display: flex; align-items: center; gap: 5px; height: 22px; margin-inline-start: -1px; padding: 0 9px; border: 1px solid {{th.border}}; background: {{th.bg}}; color: {{th.color}}; font-family: inherit; font-size: 11px; font-weight: 700; letter-spacing: 0.05em; cursor: pointer"><span style="width: 9px; height: 9px; border: 1px solid var(--line3); background: {{th.swatch}}"></span><span>{{th.label}}</span></button>
+</sc-for>
+</div>
+<button type="button" data-sts-head="1" aria-label="Minimize" style="display: flex; align-items: center; justify-content: center; width: 38px; height: 32px; border: 0; background: transparent; color: var(--ink); cursor: pointer"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true" style="stroke-width: 1.8"><path d="M6 12h12"></path></svg></button>
+<button type="button" data-sts-head="1" aria-label="Maximize" onClick="{{cx.maxChart}}" style="display: flex; align-items: center; justify-content: center; width: 38px; height: 32px; border: 0; background: transparent; color: var(--ink); cursor: pointer"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true" style="stroke-width: 1.8"><path d="M6.5 6.5h11v11h-11z"></path></svg></button>
+<button type="button" data-sts-head="1" aria-label="Close" onClick="{{cx.closeTab}}" style="display: flex; align-items: center; justify-content: center; width: 38px; height: 32px; border: 0; background: transparent; color: var(--ink); cursor: pointer"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true" style="stroke-width: 1.8"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+
+<div class="pc-quote" style="display: flex; flex-wrap: wrap; align-items: stretch; flex: none; min-height: 62px; background: var(--panel2); border-bottom: 1px solid var(--line)">
+<div style="display: flex; flex-direction: column; justify-content: center; padding: 0 16px; border-inline-end: 1px solid var(--line)">
+<div style="display: flex; align-items: baseline; gap: 8px"><span style="color: var(--acc); font-family: var(--num); font-size: 20px; font-weight: 700">{{lv.sym}}</span><span style="padding: 1px 6px; background: var(--chip); color: var(--ink2); font-size: 10.5px; font-weight: 600; letter-spacing: 0.06em">{{lv.tag}}</span></div>
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.02em">{{lv.name}}</div><div title="{{lv.srcTip}}" style="display: flex; align-items: center; gap: 5px; margin-top: 2px; color: {{lv.srcInk}}; font-size: 10.5px; font-weight: 700; letter-spacing: 0.04em"><span style="width: 7px; height: 7px; border-radius: 50%; background: {{lv.srcInk}}"></span><span>{{lv.src}}</span></div>
+</div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 0 16px; border-inline-end: 1px solid var(--line); font-family: var(--num)">
+<span style="font-size: 30px; font-weight: 600; letter-spacing: -0.01em">{{lv.last}}</span>
+<span style="display: flex; flex-direction: column; color: {{lv.chgInk}}; font-size: 13px; font-weight: 700"><span>{{lv.chg}}</span><span>{{lv.pct}}</span></span>
+<span style="color: var(--mute); font-size: 10.5px; line-height: 1.4">{{lv.lastLbl}}<br>{{lv.lastWhen}}</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, auto); align-content: center; gap: 3px 16px; padding: 0 16px; border-inline-end: 1px solid var(--line); font-family: var(--num); font-size: 12px">
+<span><span style="color: var(--mute)">OPEN</span> {{lv.open}}</span><span><span style="color: var(--mute)">HIGH</span> {{lv.high}}</span><span><span style="color: var(--mute)">LOW</span> {{lv.low}}</span>
+<span><span style="color: var(--mute)">1M HI</span> <span>{{periodHigh}}</span></span><span><span style="color: var(--mute)">1M LO</span> <span>{{periodLow}}</span></span><span><span style="color: var(--mute)">1M</span> <span style="color: {{periodColor}}">{{periodChg}}</span></span>
+</div>
+<div style="display: flex; align-items: center; margin-inline-start: auto">
+<sc-for list="{{gauges}}" as="ga" hint-placeholder-count="3">
+<div style="width: 176px; padding: 0 14px; border-inline-start: 1px solid var(--line)">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="color: var(--head); font-size: 10px; font-weight: 700; letter-spacing: 0.1em">{{ga.name}}</span><span style="color: var(--mute); font-size: 10px">1D</span></div>
+<div style="margin-top: 1px; color: {{ga.color}}; font-size: 14px; font-weight: 700; letter-spacing: 0.04em">{{ga.verdict}}</div>
+<div style="position: relative; display: flex; gap: 2px; height: 6px; margin-top: 4px"><span style="flex: {{ga.sellF}}; background: var(--dn)"></span><span style="flex: {{ga.neutF}}; background: var(--line3)"></span><span style="flex: {{ga.buyF}}; background: var(--up)"></span><span style="position: absolute; top: -3px; left: {{ga.needle}}; width: 3px; height: 12px; margin-inline-start: -1px; background: var(--ink)"></span></div>
+<div style="display: flex; justify-content: space-between; margin-top: 3px; font-family: var(--num); font-size: 10.5px"><span style="color: var(--dn)">SELL {{ga.sell}}</span><span style="color: var(--mute)">NEUT {{ga.neut}}</span><span style="color: var(--up)">BUY {{ga.buy}}</span></div>
+</div>
+</sc-for>
+</div>
+</div>
+
+<div style="position: relative; z-index: 31; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; flex: none; min-height: 40px; padding: 0 8px; background: var(--panel); border-bottom: 1px solid var(--line)">
+<label title="Type a symbol and press Enter" style="display: flex; align-items: center; gap: 6px; width: 116px; height: 28px; box-sizing: border-box; padding: 0 8px; border: 1px solid var(--line3); background: var(--bg); color: var(--acc); cursor: text"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true" style="flex: none; stroke-width: 2; stroke-linecap: round"><path d="M10.5 18a7.5 7.5 0 1 0 0-15a7.5 7.5 0 0 0 0 15zM16 16l5 5"></path></svg><input type="text" value="{{lv.symBox}}" onKeyDown="{{lv.symKey}}" aria-label="Chart symbol" spellcheck="false" maxlength="12" style="width: 100%; min-width: 0; border: 0; background: transparent; color: var(--acc); font-family: var(--num); font-size: 12.5px; font-weight: 700; outline: none"></label>
+<div style="display: flex">
+<sc-for list="{{intervals}}" as="iv" hint-placeholder-count="8">
+<button type="button" onClick="{{iv.pick}}" aria-pressed="{{iv.on}}" style="height: 28px; margin-inline-start: -1px; padding: 0 9px; border: 1px solid {{iv.border}}; background: {{iv.bg}}; color: {{iv.color}}; font-family: var(--num); font-size: 12px; font-weight: 600; cursor: pointer">{{iv.label}}</button>
+</sc-for>
+</div>
+<div style="position: relative">
+<button type="button" class="tb" onClick="{{toggleCtype}}" aria-expanded="{{ctypeOpen}}" style="display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true" style="stroke-width: 1.8"><path d="M7 3v4M7 17v4M17 6v3M17 15v4M5 7h4v10H5zM15 9h4v6h-4z"></path></svg><span>{{ctypeLabel}}</span><span style="color: var(--mute)">▾</span></button>
+<sc-if value="{{ctypeOpen}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; top: 32px; left: 0; z-index: 32; width: 230px; padding: 4px 0; background: var(--panel); border: 1px solid var(--line3); border-top: 2px solid var(--acc); box-shadow: var(--shadow)">
+<div style="padding: 4px 12px 6px; color: var(--head); font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em">CHART TYPE</div>
+<sc-for list="{{ctypes}}" as="ct" hint-placeholder-count="12">
+<button type="button" class="mi" onClick="{{ct.pick}}" style="display: flex; align-items: center; justify-content: space-between; width: 100%; height: 28px; padding: 0 12px; border: 0; background: {{ct.bg}}; color: {{ct.color}}; font-family: inherit; font-size: 12.5px; font-weight: 500; text-align: start; cursor: pointer"><span>{{ct.label}}</span><span style="color: var(--mute); font-size: 10px; font-weight: 600">{{ct.note}}</span></button>
+</sc-for>
+</div>
+</sc-if>
+</div>
+<button type="button" onClick="{{openCatalog}}" style="display: flex; align-items: center; gap: 8px; height: 28px; padding: 0 12px; border: 0; background: var(--acc); color: var(--onacc); font-family: inherit; font-size: 12.5px; font-weight: 700; letter-spacing: 0.02em; cursor: pointer"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true" style="stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M3 17l5-6 4 3 4-7 5 5M17 3v6M14 6h6"></path></svg><span>Indicators, patterns &amp; tools</span><span style="padding: 0 6px; background: var(--onacc); color: var(--acc); font-family: var(--num); font-size: 11px">{{addedCount}}</span></button>
+<button type="button" class="tb" onClick="{{openBuilder}}" title="Write your own formula or strategy" style="display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border: 1px solid var(--acc); background: var(--sel); color: var(--acc); font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer"><span style="font-family: var(--num); font-style: italic">ƒx</span><span>Formula builder</span><sc-if value="{{hasFx}}" hint-placeholder-val="{{ false }}"><span style="padding: 0 5px; background: var(--acc); color: var(--onacc); font-size: 10.5px">{{fxCount}}</span></sc-if></button>
+<button type="button" class="tb" onClick="{{ai.toggle}}" title="Ask PRO AI about this chart" style="display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border: 1px solid var(--ai); background: var(--aibg); color: var(--ai); font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer">✦ Ask AI</button>
+<button type="button" class="tb" onClick="{{cx.compare}}" style="height: 28px; padding: 0 10px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer">+ Compare</button>
+<button type="button" class="tb" onClick="{{cx.alert}}" style="height: 28px; padding: 0 10px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer">Alert</button>
+<button type="button" class="tb" onClick="{{cx.trade}}" title="Buy or sell at a chart level" style="height: 28px; padding: 0 10px; border: 1px solid var(--up); background: var(--bg); color: var(--up); font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer">Trade</button>
+<button type="button" class="tb" onClick="{{cx.templates}}" title="Chart templates" style="height: 28px; padding: 0 10px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer">Templates</button>
+<button type="button" class="tb" onClick="{{cx.replay}}" style="height: 28px; padding: 0 10px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer">{{cx.replayLabel}}</button>
+<div style="display: flex; align-items: center; gap: 6px; margin-inline-start: auto">
+<div style="display: flex">
+<sc-for list="{{scales}}" as="sc" hint-placeholder-count="3">
+<button type="button" onClick="{{sc.pick}}" aria-pressed="{{sc.on}}" style="height: 28px; margin-inline-start: -1px; padding: 0 9px; border: 1px solid {{sc.border}}; background: {{sc.bg}}; color: {{sc.color}}; font-family: var(--num); font-size: 11.5px; font-weight: 600; cursor: pointer">{{sc.label}}</button>
+</sc-for>
+</div>
+<div style="display: flex">
+<button type="button" aria-label="One chart" aria-pressed="true" style="display: flex; align-items: center; justify-content: center; width: 30px; height: 28px; border: 1px solid var(--acc); background: var(--sel); color: var(--acc); cursor: pointer"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true" style="stroke-width: 1.8"><path d="M4 4h16v16H4z"></path></svg></button>
+<button type="button" aria-label="Two charts" onClick="{{cx.lay2}}" style="display: flex; align-items: center; justify-content: center; width: 30px; height: 28px; margin-inline-start: -1px; border: 1px solid var(--line3); background: var(--bg); color: var(--mute); cursor: pointer"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true" style="stroke-width: 1.8"><path d="M4 4h16v16H4zM12 4v16"></path></svg></button>
+<button type="button" aria-label="Four charts" onClick="{{cx.lay4}}" style="display: flex; align-items: center; justify-content: center; width: 30px; height: 28px; margin-inline-start: -1px; border: 1px solid var(--line3); background: var(--bg); color: var(--mute); cursor: pointer"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true" style="stroke-width: 1.8"><path d="M4 4h16v16H4zM12 4v16M4 12h16"></path></svg></button>
+</div>
+<button type="button" aria-label="Library" title="Indicator &amp; strategy library" onClick="{{cx.library}}" style="display: flex; align-items: center; justify-content: center; width: 30px; height: 28px; border: 1px solid var(--line3); background: var(--bg); color: var(--acc); font-weight: 700; cursor: pointer">∑</button>
+<button type="button" aria-label="Data Window" title="Data Window" onClick="{{cx.dataWin}}" style="display: flex; align-items: center; justify-content: center; width: 30px; height: 28px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-size: 13px; cursor: pointer">▤</button>
+<button type="button" aria-label="Indicator colours" title="Indicator colours" onClick="{{cx.colors}}" style="display: flex; align-items: center; justify-content: center; width: 30px; height: 28px; border: 1px solid var(--line3); background: var(--bg); cursor: pointer">🎨</button>
+<button type="button" aria-label="Excel" title="Export the chart and its data to Excel" onClick="{{cx.excel}}" style="display: flex; align-items: center; justify-content: center; width: 30px; height: 28px; border: 1px solid var(--line3); background: var(--bg); color: var(--up); font-family: var(--num); font-size: 11px; font-weight: 700; cursor: pointer">XLS</button>
+<button type="button" aria-label="Detach" title="Open Pro Chart in its own window" onClick="{{cx.detach}}" style="display: flex; align-items: center; justify-content: center; width: 30px; height: 28px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); cursor: pointer">⧉</button>
+<button type="button" aria-label="Chart settings" title="Chart settings" onClick="{{cx.settings}}" style="display: flex; align-items: center; justify-content: center; width: 30px; height: 28px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-size: 15px; cursor: pointer">⚙</button>
+<button type="button" aria-label="Help" title="Help" onClick="{{cx.help}}" style="display: flex; align-items: center; justify-content: center; width: 30px; height: 28px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-weight: 700; cursor: pointer">?</button>
+<button type="button" aria-label="Snapshot" title="Snapshot" onClick="{{cx.snap}}" style="display: flex; align-items: center; justify-content: center; width: 30px; height: 28px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); cursor: pointer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true" style="stroke-width: 1.8; stroke-linejoin: round"><path d="M4 7h4l2-3h4l2 3h4v12H4zM9 13a3 3 0 1 0 6 0a3 3 0 1 0-6 0"></path></svg></button>
+</div>
+</div>
+
+<div class="pc-auto" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; flex: none; min-height: 34px; padding: 0 8px; background: var(--panel2); border-bottom: 1px solid var(--line)">
+<span style="margin-inline-end: 2px; color: var(--head); font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em">AUTO-DETECT</span>
+<sc-for list="{{layers}}" as="ly" hint-placeholder-count="7">
+<button type="button" onClick="{{ly.toggle}}" aria-pressed="{{ly.on}}" style="display: flex; align-items: center; gap: 6px; height: 24px; padding: 0 9px; border: 1px solid {{ly.border}}; background: {{ly.bg}}; color: {{ly.color}}; font-family: inherit; font-size: 11.5px; font-weight: 600; cursor: pointer"><span style="width: 8px; height: 8px; background: {{ly.dot}}; opacity: {{ly.dotOp}}"></span><span>{{ly.label}}</span><span style="font-family: var(--num); font-size: 10.5px; opacity: 0.75">{{ly.count}}</span><span style="color: var(--acc); font-weight: 700">{{ly.check}}</span></button>
+</sc-for>
+<sc-if value="{{hasFavTools}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-inline-start: auto">
+<span style="color: var(--acc); font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em">★ TOOLS</span>
+<sc-for list="{{favTools}}" as="ft" hint-placeholder-count="3">
+<button type="button" onClick="{{ft.pick}}" aria-pressed="{{ft.on}}" style="height: 24px; padding: 0 8px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 11.5px; font-weight: 500; cursor: pointer">{{ft.label}}</button>
+</sc-for>
+</div>
+</sc-if>
+</div>
+
+<div style="flex: 1; min-height: 0; display: flex">
+
+<div style="position: relative; z-index: 30; flex: none; width: 46px; display: flex; flex-direction: column; background: var(--panel); border-inline-end: 1px solid var(--line)">
+<sc-for list="{{toolGroups}}" as="tg" hint-placeholder-count="13">
+<div style="position: relative">
+<button type="button" onClick="{{tg.pick}}" aria-expanded="{{tg.open}}" aria-label="{{tg.name}}" title="{{tg.name}}" style="display: flex; align-items: center; justify-content: center; width: 46px; height: 34px; border: 0; background: {{tg.bg}}; box-shadow: {{tg.ring}}; color: {{tg.color}}; cursor: pointer"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true" style="stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round"><path d="{{tg.icon}}"></path></svg></button>
+<sc-if value="{{tg.open}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; top: 0; left: 46px; z-index: 32; width: 290px; padding: 4px 0; background: var(--panel); border: 1px solid var(--line3); border-inline-start: 2px solid var(--acc); box-shadow: var(--shadow)">
+<div style="display: flex; justify-content: space-between; padding: 4px 12px 6px; color: var(--head); font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase"><span>{{tg.name}}</span><span style="color: var(--mute)">★ = FAVOURITE</span></div>
+<sc-for list="{{tg.tools}}" as="tl" hint-placeholder-count="6">
+<div style="display: flex; align-items: center">
+<button type="button" class="mi" onClick="{{tl.pick}}" style="display: flex; flex: 1; align-items: center; justify-content: space-between; height: 28px; padding: 0 8px 0 12px; border: 0; background: {{tl.bg}}; color: {{tl.color}}; font-family: inherit; font-size: 12.5px; font-weight: 500; text-align: start; cursor: pointer"><span>{{tl.label}}</span><span style="color: var(--mute); font-family: var(--num); font-size: 10.5px">{{tl.key}}</span></button>
+<button type="button" class="ib" onClick="{{tl.fav}}" aria-label="Favourite" style="width: 30px; height: 28px; border: 0; background: transparent; color: {{tl.starColor}}; font-size: 14px; cursor: pointer">{{tl.star}}</button>
+</div>
+</sc-for>
+</div>
+</sc-if>
+</div>
+</sc-for>
+<div style="height: 1px; margin: 4px 8px; background: var(--line)"></div>
+<button type="button" aria-label="Magnet: snap to open, high, low, close" title="Magnet" aria-pressed="true" style="display: flex; align-items: center; justify-content: center; width: 46px; height: 32px; border: 0; background: transparent; color: var(--acc); cursor: pointer"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true" style="stroke-width: 1.6; stroke-linecap: round"><path d="M6 4v8a6 6 0 0 0 12 0V4M6 8h4M14 8h4"></path></svg></button>
+<button type="button" aria-label="Lock all drawings" title="Lock all drawings" style="display: flex; align-items: center; justify-content: center; width: 46px; height: 32px; border: 0; background: transparent; color: var(--mute); cursor: pointer"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true" style="stroke-width: 1.6; stroke-linejoin: round"><path d="M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3"></path></svg></button>
+<button type="button" aria-label="Remove all drawings" title="Remove all drawings" onClick="{{cx.clearDraw}}" style="display: flex; align-items: center; justify-content: center; width: 46px; height: 32px; border: 0; background: transparent; color: var(--mute); cursor: pointer"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true" style="stroke-width: 1.6; stroke-linejoin: round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"></path></svg></button>
+</div>
+
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+
+<div class="pc-price" style="display: flex; flex: 1; min-height: 260px; border-bottom: 1px solid var(--line)">
+<sc-if value="{{cx.leftAxis}}" hint-placeholder-val="{{ false }}"><div style="position: relative; flex: none; width: 64px; border-inline-end: 1px solid var(--line); font-family: var(--num); font-size: 11px; color: var(--mute)"><sc-for list="{{priceTicks}}" as="pt" hint-placeholder-count="10"><div style="position: absolute; top: {{pt.top}}; right: 8px">{{pt.label}}</div></sc-for><div style="position: absolute; top: {{lastTop}}; left: 0; right: 0; padding: 0 6px; background: var(--dn); color: #FFFFFF; font-weight: 600; line-height: 17px; text-align: end">{{lastLabel}}</div></div></sc-if>
+<div tabIndex="0" data-pc-chart="1" onDblClick="{{cx.dbl}}" onKeyDown="{{onKey}}" onContextMenu="{{chartCtx}}" aria-label="Price chart. Right-click for Ask PRO AI. Left and right arrow keys move between bars." style="position: relative; flex: 1; min-width: 0; overflow: hidden">
+<svg viewBox="0 0 1000 420" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%">
+<path d="{{gridPath}}" style="fill: none; stroke: var(--grid); stroke-width: 1; vector-effect: non-scaling-stroke"></path>
+<rect x="{{selX}}" y="0" width="{{slot}}" height="420" style="fill: var(--acc); fill-opacity: 0.07"></rect>
+<g style="display: {{srDisplay}}">
+<rect x="0" y="{{sr.rY}}" width="1000" height="{{sr.rH}}" style="fill: var(--dn); fill-opacity: 0.1"></rect>
+<rect x="0" y="{{sr.sY}}" width="1000" height="{{sr.sH}}" style="fill: var(--up); fill-opacity: 0.1"></rect>
+</g>
+<g style="display: {{chDisplay}}">
+<polygon points="{{ch.fill}}" style="fill: var(--s1); fill-opacity: 0.07"></polygon>
+<path d="{{ch.solid}}" style="fill: none; stroke: var(--s1); stroke-width: 1.4; vector-effect: non-scaling-stroke"></path>
+<path d="{{ch.mid}}" style="fill: none; stroke: var(--s1); stroke-width: 1; stroke-dasharray: 2 4; vector-effect: non-scaling-stroke"></path>
+<path d="{{ch.proj}}" style="fill: none; stroke: var(--s1); stroke-width: 1; stroke-dasharray: 6 5; vector-effect: non-scaling-stroke"></path>
+</g>
+<g style="display: {{fibDisplay}}">
+<path d="{{fibPath}}" style="fill: none; stroke: var(--gold); stroke-width: 1; stroke-dasharray: 1 3; vector-effect: non-scaling-stroke"></path>
+</g>
+<g style="display: {{dblDisplay}}">
+<path d="{{dbl.path}}" style="fill: none; stroke: var(--s4); stroke-width: 1.6; vector-effect: non-scaling-stroke"></path>
+<path d="{{dbl.neck}}" style="fill: none; stroke: var(--s4); stroke-width: 1; stroke-dasharray: 6 4; vector-effect: non-scaling-stroke"></path>
+</g>
+<g style="display: {{hmDisplay}}">
+<polygon points="{{hm.t1}}" style="fill: var(--s3); fill-opacity: 0.14"></polygon>
+<polygon points="{{hm.t2}}" style="fill: var(--s3); fill-opacity: 0.14"></polygon>
+<polyline points="{{hm.legs}}" style="fill: none; stroke: var(--s3); stroke-width: 1.6; vector-effect: non-scaling-stroke"></polyline>
+<path d="{{hm.ratios}}" style="fill: none; stroke: var(--s3); stroke-width: 1; stroke-dasharray: 3 3; vector-effect: non-scaling-stroke"></path>
+</g>
+<path d="{{areaPath}}" style="display: {{areaDisplay}}; fill: var(--acc); fill-opacity: 0.12"></path>
+<path d="{{closePath}}" style="display: {{lineDisplay}}; fill: none; stroke: var(--acc); stroke-width: 2; vector-effect: non-scaling-stroke"></path>
+<g style="display: {{barsDisplay}}">
+<path d="{{barsUp}}" style="fill: none; stroke: var(--up); stroke-width: 1.6; vector-effect: non-scaling-stroke"></path>
+<path d="{{barsDown}}" style="fill: none; stroke: var(--dn); stroke-width: 1.6; vector-effect: non-scaling-stroke"></path>
+</g>
+<g style="display: {{candleDisplay}}">
+<path d="{{wickUp}}" style="fill: none; stroke: var(--up); stroke-width: 1.2; vector-effect: non-scaling-stroke"></path>
+<path d="{{wickDown}}" style="fill: none; stroke: var(--dn); stroke-width: 1.2; vector-effect: non-scaling-stroke"></path>
+<path d="{{bodyUp}}" style="fill: {{upFill}}; stroke: var(--up); stroke-width: 1.2; vector-effect: non-scaling-stroke"></path>
+<path d="{{bodyDown}}" style="fill: var(--dn); stroke: var(--dn); stroke-width: 1.2; vector-effect: non-scaling-stroke"></path>
+</g>
+<g style="display: {{ewDisplay}}">
+<polyline points="{{ewPts}}" style="fill: none; stroke: var(--gold); stroke-width: 1.6; vector-effect: non-scaling-stroke"></polyline>
+<path d="{{ewTargetPath}}" style="fill: none; stroke: var(--gold); stroke-width: 1; stroke-dasharray: 5 4; vector-effect: non-scaling-stroke"></path>
+</g>
+<line x1="0" x2="1000" y1="{{lastY}}" y2="{{lastY}}" style="stroke: var(--dn); stroke-width: 1; stroke-dasharray: 2 3; vector-effect: non-scaling-stroke"></line>
+</svg>
+
+<sc-for list="{{overlays}}" as="ov" hint-placeholder-count="3">
+<svg viewBox="0 0 1000 420" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; display: {{ov.layer}}">
+<polygon points="{{ov.bandPts}}" style="display: {{ov.bandShow}}; fill: {{ov.bandColor}}; fill-opacity: 0.07"></polygon>
+<path d="{{ov.l1.d}}" style="display: {{ov.l1.show}}; fill: none; stroke: {{ov.l1.color}}; stroke-width: {{ov.l1.w}}; stroke-dasharray: {{ov.l1.dash}}; vector-effect: non-scaling-stroke"></path>
+<path d="{{ov.l2.d}}" style="display: {{ov.l2.show}}; fill: none; stroke: {{ov.l2.color}}; stroke-width: {{ov.l2.w}}; stroke-dasharray: {{ov.l2.dash}}; vector-effect: non-scaling-stroke"></path>
+<path d="{{ov.l3.d}}" style="display: {{ov.l3.show}}; fill: none; stroke: {{ov.l3.color}}; stroke-width: {{ov.l3.w}}; stroke-dasharray: {{ov.l3.dash}}; vector-effect: non-scaling-stroke"></path>
+<path d="{{ov.dots}}" style="display: {{ov.dotShow}}; fill: none; stroke: {{ov.dotColor}}; stroke-width: 3; vector-effect: non-scaling-stroke"></path>
+<path d="{{ov.piv}}" style="display: {{ov.pivShow}}; fill: none; stroke: var(--s1); stroke-width: 1; stroke-dasharray: 8 4; vector-effect: non-scaling-stroke"></path>
+<path d="{{ov.zz}}" style="display: {{ov.zzShow}}; fill: none; stroke: var(--ink2); stroke-width: 1.4; vector-effect: non-scaling-stroke"></path>
+</svg>
+</sc-for>
+
+<sc-if value="{{showSR}}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; top: {{sr.rTop}}; right: 8px; padding: 1px 6px; background: var(--dn); color: #FFFFFF; font-family: var(--num); font-size: 11px; font-weight: 600; pointer-events: none">{{sr.rLabel}}</div>
+<div style="position: absolute; top: {{sr.sTop}}; right: 8px; padding: 1px 6px; background: var(--up); color: #FFFFFF; font-family: var(--num); font-size: 11px; font-weight: 600; pointer-events: none">{{sr.sLabel}}</div>
+</sc-if>
+<sc-if value="{{showCh}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; top: {{ch.labelTop}}; left: {{ch.labelLeft}}; padding: 1px 6px; border: 1px solid var(--s1); background: var(--glass); color: var(--s1); font-size: 11px; font-weight: 700; letter-spacing: 0.04em; pointer-events: none">{{ch.label}}</div>
+</sc-if>
+<sc-if value="{{showDbl}}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; top: {{dbl.top}}; left: {{dbl.left}}; padding: 1px 6px; border: 1px solid var(--s4); background: var(--glass); color: var(--s4); font-size: 11px; font-weight: 700; letter-spacing: 0.04em; pointer-events: none">{{dbl.label}}</div>
+</sc-if>
+<sc-if value="{{showFib}}" hint-placeholder-val="{{ false }}">
+<sc-for list="{{fibLabels}}" as="fl" hint-placeholder-count="7">
+<div style="position: absolute; top: {{fl.top}}; right: 8px; padding: 0 4px; color: var(--gold); font-family: var(--num); font-size: 10.5px; line-height: 13px; pointer-events: none">{{fl.label}}</div>
+</sc-for>
+</sc-if>
+<sc-for list="{{pivLabels}}" as="pl" hint-placeholder-count="1">
+<div style="position: absolute; top: {{pl.top}}; right: 8px; color: {{pl.color}}; font-family: var(--num); font-size: 10.5px; font-weight: 600; pointer-events: none">{{pl.label}}</div>
+</sc-for>
+<sc-if value="{{showHm}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; top: {{hm.titleTop}}; left: {{hm.titleLeft}}; padding: 1px 6px; border: 1px solid var(--s3); background: var(--glass); color: var(--s3); font-size: 11px; font-weight: 700; letter-spacing: 0.04em; pointer-events: none">{{hm.title}}</div>
+<sc-for list="{{hm.points}}" as="hp" hint-placeholder-count="5">
+<div style="position: absolute; top: {{hp.top}}; left: {{hp.left}}; transform: translateX(-50%); padding: 0 5px; background: var(--s3); color: #FFFFFF; font-family: var(--num); font-size: 11px; font-weight: 700; pointer-events: none">{{hp.label}}</div>
+</sc-for>
+</sc-if>
+<sc-if value="{{showEw}}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; right: 8px; bottom: 6px; z-index: 3; display: flex; align-items: center; gap: 6px; padding: 2px 7px; border: 1px solid var(--gold); background: var(--glass); font-size: 11px; font-weight: 700; letter-spacing: 0.04em; pointer-events: none"><span style="color: var(--gold)">ELLIOTT</span><span style="color: {{ewTitleColor}}">{{ewTitle}}</span></div>
+<sc-for list="{{ewLabels}}" as="ew" hint-placeholder-count="6">
+<div style="position: absolute; top: {{ew.top}}; left: {{ew.left}}; display: flex; align-items: center; justify-content: center; width: 20px; height: 20px; margin-inline-start: -10px; border: 1.5px solid var(--gold); border-radius: 50%; background: var(--bg); color: var(--gold); font-family: var(--num); font-size: 11px; font-weight: 700; pointer-events: none">{{ew.label}}</div>
+</sc-for>
+<sc-for list="{{ewTargets}}" as="et" hint-placeholder-count="2">
+<div style="position: absolute; top: {{et.top}}; right: 8px; padding: 0 5px; background: var(--glass); color: var(--gold); font-family: var(--num); font-size: 10.5px; font-weight: 600; pointer-events: none">◎ {{et.label}}</div>
+</sc-for>
+</sc-if>
+<sc-if value="{{showCandles}}" hint-placeholder-val="{{ true }}">
+<sc-for list="{{patternMarks}}" as="pm" hint-placeholder-count="4">
+<div style="position: absolute; top: {{pm.top}}; left: {{pm.left}}; transform: translateX(-50%); display: flex; flex-direction: {{pm.dir}}; align-items: center; gap: 1px; pointer-events: none">
+<span style="color: {{pm.bg}}; font-size: 10px; line-height: 10px">{{pm.arrow}}</span>
+<span style="padding: 0 4px; background: {{pm.bg}}; color: #FFFFFF; font-size: 9.5px; font-weight: 700; letter-spacing: 0.05em; line-height: 15px; white-space: nowrap">{{pm.label}}</span>
+</div>
+</sc-for>
+</sc-if>
+
+<sc-for list="{{fxMarks}}" as="fm" hint-placeholder-count="1">
+<div style="position: absolute; top: {{fm.top}}; left: {{fm.left}}; z-index: 2; transform: translateX(-50%); padding: 0 5px; background: {{fm.bg}}; color: #FFFFFF; font-size: 10px; font-weight: 700; line-height: 16px; white-space: nowrap; pointer-events: none">{{fm.label}}</div>
+</sc-for>
+
+<sc-for list="{{candles}}" as="c" hint-placeholder-count="22">
+<button type="button" class="bar" onClick="{{c.pick}}" aria-label="{{c.aria}}" aria-pressed="{{c.selected}}" style="position: absolute; top: 0; bottom: 0; left: {{c.left}}; width: {{c.width}}; padding: 0; border: 0; background: transparent; cursor: crosshair"></button>
+</sc-for>
+
+<div style="position: absolute; top: 6px; left: 8px; z-index: 3; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; max-width: 70%">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; padding: 2px 6px; background: var(--glass); font-family: var(--num); font-size: 12px">
+<span style="font-family: var(--sans); font-weight: 700">{{lv.sym}} · {{lv.iv}} · TDWL</span>
+<span style="color: var(--mute)">{{d.date}}</span>
+<span><span style="color: var(--mute)">O</span> <span style="color: {{d.color}}">{{d.o}}</span></span>
+<span><span style="color: var(--mute)">H</span> <span style="color: {{d.color}}">{{d.h}}</span></span>
+<span><span style="color: var(--mute)">L</span> <span style="color: {{d.color}}">{{d.l}}</span></span>
+<span><span style="color: var(--mute)">C</span> <span style="color: {{d.color}}">{{d.c}}</span></span>
+<span style="color: {{d.color}}">{{d.chg}}</span>
+<span style="color: {{d.color}}">{{d.pctP}}</span>
+</div>
+<sc-for list="{{overlayLegend}}" as="lg" hint-placeholder-count="3">
+<div style="display: flex; align-items: center; gap: 8px; height: 22px; padding: 0 2px 0 6px; background: var(--glass); opacity: {{lg.dim}}; font-family: var(--num); font-size: 11.5px">
+<span style="font-family: var(--sans); font-weight: 700">{{lg.title}}</span><span style="color: var(--mute)">{{lg.params}}</span>
+<sc-if value="{{lg.hasBand}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{lg.openColours}}" title="Channel colours" aria-label="Channel colours" style="height: 18px; padding: 0 4px; border: 1px solid var(--line3); background: transparent; color: var(--mute); cursor: pointer; font-size: 11px">⚙</button></sc-if>
+<sc-for list="{{lg.vals}}" as="lv" hint-placeholder-count="1"><span style="color: {{lv.color}}"><span style="opacity: 0.7">{{lv.label}}</span> {{lv.value}}</span></sc-for>
+<button type="button" class="ib" onClick="{{lg.toggle}}" aria-label="{{lg.eyeLabel}}" title="{{lg.eyeLabel}}" style="width: 22px; height: 20px; padding: 0; border: 0; background: transparent; color: {{lg.eyeColor}}; font-size: 12px; cursor: pointer">{{lg.eye}}</button>
+<button type="button" class="ib" onClick="{{lg.remove}}" aria-label="{{lg.removeLabel}}" title="{{lg.removeLabel}}" style="width: 22px; height: 20px; padding: 0; border: 0; background: transparent; color: var(--mute); font-size: 15px; line-height: 1; cursor: pointer">×</button>
+</div>
+</sc-for>
+<sc-for list="{{libOnly}}" as="lo" hint-placeholder-count="1">
+<div style="display: flex; align-items: center; gap: 8px; height: 22px; padding: 0 2px 0 6px; background: var(--glass); font-size: 11.5px">
+<span style="font-weight: 700; color: var(--ink2)">{{lo.name}}</span><span style="color: var(--mute); font-family: var(--num)">{{lo.params}}</span><span style="padding: 0 5px; border: 1px solid var(--line3); color: var(--mute); font-size: 9.5px; font-weight: 700; letter-spacing: 0.06em">{{lo.why}}</span>
+<button type="button" class="ib" onClick="{{lo.remove}}" aria-label="Remove" style="width: 22px; height: 20px; padding: 0; border: 0; background: transparent; color: var(--mute); font-size: 15px; line-height: 1; cursor: pointer">×</button>
+</div>
+</sc-for>
+<sc-for list="{{fxErrRows}}" as="fe" hint-placeholder-count="1">
+<div style="display: flex; align-items: center; gap: 8px; height: 22px; padding: 0 2px 0 6px; background: var(--glass); font-size: 11.5px"><span style="font-weight: 700; color: var(--dn)">ƒx {{fe.name}}</span><span style="color: var(--mute)">{{fe.why}}</span><button type="button" class="ib" onClick="{{fe.remove}}" aria-label="Remove" style="width: 22px; height: 20px; padding: 0; border: 0; background: transparent; color: var(--mute); font-size: 15px; line-height: 1; cursor: pointer">×</button></div>
+</sc-for>
+<button type="button" class="tb" onClick="{{openCatalog}}" style="height: 22px; padding: 0 8px; border: 1px dashed var(--line3); background: var(--glass); color: var(--acc); font-family: inherit; font-size: 11.5px; font-weight: 600; cursor: pointer">+ Add indicator or pattern</button>
+</div>
+
+<div style="position: absolute; left: 8px; bottom: 6px; z-index: 3; display: flex; align-items: center; gap: 8px; padding: 3px 8px; border: 1px solid var(--acc); background: var(--glass); font-size: 11.5px; pointer-events: none"><span style="color: var(--acc); font-weight: 700; letter-spacing: 0.06em">TOOL</span><span style="font-weight: 600">{{toolName}}</span><span style="color: var(--mute)">{{toolHint}}</span></div>
+</div>
+<div data-pc-axis="1" title="Drag up / down to stretch the price scale · double-click: automatic" style="position: relative; flex: none; width: 64px; border-inline-start: 1px solid var(--line); font-family: var(--num); font-size: 11px; color: var(--mute); cursor: ns-resize">
+<sc-for list="{{priceTicks}}" as="pt" hint-placeholder-count="10"><div style="position: absolute; top: {{pt.top}}; left: 8px">{{pt.label}}</div></sc-for>
+<sc-for list="{{axisMarks}}" as="am" hint-placeholder-count="2"><div style="position: absolute; top: {{am.top}}; left: 0; right: 0; padding: 0 6px; background: {{am.color}}; color: #FFFFFF; font-size: 10.5px; font-weight: 600; line-height: 15px">{{am.label}}</div></sc-for>
+<div style="position: absolute; top: {{lastTop}}; left: 0; right: 0; padding: 0 6px; background: var(--dn); color: #FFFFFF; font-weight: 600; line-height: 17px">{{lastLabel}}</div>
+</div>
+</div>
+
+<sc-for list="{{panes}}" as="pn" hint-placeholder-count="2">
+<div class="pc-pane" data-pane-key="{{pn.key}}" style="position: relative; display: flex; flex: none; height: {{pn.h}}; border-bottom: 1px solid var(--line)">
+<div class="pc-pane-grip" data-pane-key="{{pn.key}}" title="Drag to resize"></div>
+<sc-if value="{{cx.leftAxis}}" hint-placeholder-val="{{ false }}"><div style="flex: none; width: 64px; border-inline-end: 1px solid var(--line)"></div></sc-if>
+<div style="position: relative; flex: 1; min-width: 0; overflow: hidden" onDblClick="{{cx.paneDbl}}">
+<svg viewBox="0 0 1000 72" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: {{pn.layer}}">
+<rect x="0" y="0" width="1000" height="{{pn.hiH}}" style="display: {{pn.zoneShow}}; fill: {{pn.hiFill}}; fill-opacity: {{pn.zoneOp}}"></rect>
+<rect x="0" y="{{pn.loY}}" width="1000" height="{{pn.loH}}" style="display: {{pn.zoneShow}}; fill: {{pn.loFill}}; fill-opacity: {{pn.zoneOp}}"></rect>
+<rect x="0" y="{{pn.bandY}}" width="1000" height="{{pn.bandH}}" style="display: {{pn.bandShow}}; fill: {{pn.bandFill}}; fill-opacity: 0.06"></rect>
+<path d="{{pn.guides}}" style="fill: none; stroke: var(--line3); stroke-dasharray: 3 3; vector-effect: non-scaling-stroke"></path>
+<rect x="{{pn.selX}}" y="0" width="{{pn.slot}}" height="72" style="fill: var(--acc); fill-opacity: 0.07"></rect>
+<path d="{{pn.histUp}}" style="display: {{pn.histShow}}; fill: var(--up); fill-opacity: 0.55"></path>
+<path d="{{pn.histDn}}" style="display: {{pn.histShow}}; fill: var(--dn); fill-opacity: 0.55"></path>
+<path d="{{pn.l1.d}}" style="display: {{pn.l1.show}}; fill: none; stroke: {{pn.l1.color}}; stroke-width: {{pn.l1.w}}; vector-effect: non-scaling-stroke"></path>
+<path d="{{pn.l2.d}}" style="display: {{pn.l2.show}}; fill: none; stroke: {{pn.l2.color}}; stroke-width: {{pn.l2.w}}; vector-effect: non-scaling-stroke"></path>
+<path d="{{pn.l3.d}}" style="display: {{pn.l3.show}}; fill: none; stroke: {{pn.l3.color}}; stroke-width: {{pn.l3.w}}; vector-effect: non-scaling-stroke"></path>
+</svg>
+<div style="position: absolute; top: 3px; left: 8px; display: flex; align-items: center; gap: 8px; height: 20px; padding: 0 2px 0 6px; background: var(--glass); font-family: var(--num); font-size: 11.5px">
+<span style="font-family: var(--sans); font-weight: 700">{{pn.title}}</span><span style="color: var(--mute)">{{pn.params}}</span>
+<sc-for list="{{pn.vals}}" as="pv" hint-placeholder-count="1"><span style="color: {{pv.color}}"><span style="opacity: 0.7">{{pv.label}}</span> {{pv.value}}</span></sc-for>
+<button type="button" class="ib" onClick="{{pn.toggle}}" aria-label="{{pn.eyeLabel}}" title="{{pn.eyeLabel}}" style="width: 22px; height: 20px; padding: 0; border: 0; background: transparent; color: {{pn.eyeColor}}; font-size: 12px; cursor: pointer">{{pn.eye}}</button>
+<sc-if value="{{pn.canUp}}" hint-placeholder-val="{{ false }}"><button type="button" class="ib" onClick="{{pn.moveUp}}" aria-label="{{pn.upLabel}}" title="{{pn.upLabel}}" style="width: 22px; height: 20px; padding: 0; border: 0; background: transparent; color: var(--mute); font-size: 12px; cursor: pointer">↑</button></sc-if>
+<button type="button" class="ib" onClick="{{pn.remove}}" aria-label="{{pn.removeLabel}}" title="{{pn.removeLabel}}" style="width: 22px; height: 20px; padding: 0; border: 0; background: transparent; color: var(--mute); font-size: 15px; line-height: 1; cursor: pointer">×</button>
+</div>
+</div>
+<div style="position: relative; flex: none; width: 64px; border-inline-start: 1px solid var(--line); font-family: var(--num); font-size: 10.5px; color: var(--mute)">
+<sc-for list="{{pn.ticks}}" as="tk" hint-placeholder-count="2"><div style="position: absolute; top: {{tk.top}}; left: 8px">{{tk.label}}</div></sc-for>
+</div>
+</div>
+</sc-for>
+
+<div style="display: flex; flex: none; height: 30px; border-bottom: 1px solid var(--line)">
+<sc-if value="{{cx.leftAxis}}" hint-placeholder-val="{{ false }}"><div style="flex: none; width: 64px; border-inline-end: 1px solid var(--line)"></div></sc-if>
+<div style="position: relative; flex: 1; min-width: 0; font-family: var(--num); font-size: 10.5px; color: var(--mute)">
+<sc-for list="{{candles}}" as="c" hint-placeholder-count="22">
+<div style="position: absolute; top: 3px; left: {{c.center}}; transform: translateX(-50%); text-align: center; color: {{c.dayColor}}"><div>{{c.day}}</div><div style="color: var(--head)">{{c.month}}</div></div>
+</sc-for>
+</div>
+<div style="display: flex; align-items: center; justify-content: center; flex: none; width: 64px; border-inline-start: 1px solid var(--line); color: var(--dim); font-family: var(--num); font-size: 10px">UTC+3</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px; flex: none; min-height: 30px; padding: 0 8px; background: var(--panel)">
+<div style="display: flex">
+<sc-for list="{{ranges}}" as="rg" hint-placeholder-count="9">
+<button type="button" onClick="{{rg.pick}}" aria-pressed="{{rg.on}}" style="height: 22px; margin-inline-start: -1px; padding: 0 8px; border: 1px solid {{rg.border}}; background: {{rg.bg}}; color: {{rg.color}}; font-family: var(--num); font-size: 11px; font-weight: 600; cursor: pointer">{{rg.label}}</button>
+</sc-for>
+</div>
+<span style="margin-inline-start: 8px; color: var(--mute); font-family: var(--num); font-size: 11px">{{lv.span}} · {{paneCount}} INDICATOR PANES</span>
+<div style="display: flex; gap: 2px; margin-inline-start: auto">
+<button type="button" onClick="{{cx.maxPanes}}" title="Enlarge the indicator panes" style="height: 22px; padding: 0 8px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 11px; font-weight: 600; cursor: pointer">⤢ Panes</button>
+<button type="button" onClick="{{cx.maxChart}}" title="Enlarge the chart" style="height: 22px; padding: 0 8px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 11px; font-weight: 600; cursor: pointer">⤢ Chart</button>
+<span style="align-self: center; padding: 0 6px; color: var(--mute); font-family: var(--num); font-size: 11px">{{cx.zoomTxt}}</span>
+<button type="button" aria-label="Zoom out" onClick="{{cx.zoomOut}}" style="width: 26px; height: 22px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); cursor: pointer">−</button>
+<button type="button" aria-label="Zoom in" onClick="{{cx.zoomIn}}" style="width: 26px; height: 22px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); cursor: pointer">+</button>
+<button type="button" onClick="{{cx.zoomReset}}" style="height: 22px; padding: 0 8px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 11px; font-weight: 600; cursor: pointer">Reset</button>
+</div>
+</div>
+
+</div>
+
+<div class="pc-side" style="flex: none; width: 320px; display: flex; flex-direction: column; border-inline-start: 1px solid var(--line); background: var(--panel2)">
+<div style="display: flex; flex: none; border-bottom: 1px solid var(--line)">
+<sc-for list="{{tabs}}" as="tb" hint-placeholder-count="4">
+<button type="button" onClick="{{tb.pick}}" aria-pressed="{{tb.on}}" style="flex: 1; height: 34px; border: 0; border-inline-end: 1px solid var(--line); background: {{tb.bg}}; box-shadow: {{tb.ring}}; color: {{tb.color}}; font-family: inherit; font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; cursor: pointer">{{tb.label}}</button>
+</sc-for>
+</div>
+<div style="flex: 1; min-height: 0; overflow: auto; font-size: 12px">
+
+<sc-if value="{{tabSignals}}" hint-placeholder-val="{{ false }}">
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 10px 10px 4px">
+<sc-for list="{{gauges}}" as="gb" hint-placeholder-count="3">
+<div style="padding: 8px; border: 1px solid var(--line); background: var(--bg); text-align: center">
+<div style="color: var(--mute); font-size: 9.5px; font-weight: 700; letter-spacing: 0.08em">{{gb.name}}</div>
+<div style="margin-top: 3px; color: {{gb.color}}; font-size: 12.5px; font-weight: 700">{{gb.verdict}}</div>
+<div style="margin-top: 3px; font-family: var(--num); font-size: 10.5px"><span style="color: var(--dn)">{{gb.sell}}</span> · <span style="color: var(--mute)">{{gb.neut}}</span> · <span style="color: var(--up)">{{gb.buy}}</span></div>
+</div>
+</sc-for>
+</div>
+<div style="padding: 10px 12px 4px; color: var(--head); font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em">MOVING AVERAGES · CLOSE {{lv.last}}</div>
+<sc-for list="{{maRows}}" as="mr" hint-placeholder-count="6">
+<div style="display: grid; grid-template-columns: 1fr 64px 66px; align-items: center; height: 28px; padding: 0 12px; border-bottom: 1px solid var(--rule)"><span style="font-weight: 600">{{mr.name}}</span><span style="font-family: var(--num); text-align: end">{{mr.value}}</span><span style="justify-self: end; padding: 1px 6px; color: {{mr.color}}; border: 1px solid {{mr.color}}; font-size: 10px; font-weight: 700; letter-spacing: 0.05em">{{mr.act}}</span></div>
+</sc-for>
+<div style="padding: 12px 12px 4px; color: var(--head); font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em">OSCILLATORS</div>
+<sc-for list="{{oscRows}}" as="orr" hint-placeholder-count="9">
+<div style="display: grid; grid-template-columns: 1fr 64px 66px; align-items: center; height: 28px; padding: 0 12px; border-bottom: 1px solid var(--rule)"><span style="font-weight: 600">{{orr.name}}</span><span style="font-family: var(--num); text-align: end">{{orr.value}}</span><span style="justify-self: end; padding: 1px 6px; color: {{orr.color}}; border: 1px solid {{orr.color}}; font-size: 10px; font-weight: 700; letter-spacing: 0.05em">{{orr.act}}</span></div>
+</sc-for>
+<div style="padding: 10px 12px 14px; color: var(--mute); font-size: 11px; line-height: 1.45">MAs: close above = buy. RSI &lt;30 buy, &gt;70 sell. Stochastic &lt;20 / &gt;80. %R &lt;−80 / &gt;−20. CCI &lt;−100 / &gt;100. MACD vs signal. Short MACD and MA lengths because the chart holds 22 bars.</div>
+</sc-if>
+
+<sc-if value="{{tabPatterns}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 10px 12px 4px; color: var(--head); font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em">CANDLESTICK · DETECTED ON THIS CHART</div>
+<sc-for list="{{candleList}}" as="fd" hint-placeholder-count="5">
+<button type="button" class="sr" onClick="{{fd.pick}}" style="display: flex; align-items: center; gap: 8px; width: 100%; min-height: 38px; padding: 4px 12px; border: 0; border-bottom: 1px solid var(--rule); background: transparent; color: var(--ink); font-family: inherit; text-align: start; cursor: pointer">
+<span style="flex: none; width: 62px; padding: 1px 0; background: {{fd.bg}}; color: #FFFFFF; font-size: 9.5px; font-weight: 700; letter-spacing: 0.05em; text-align: center">{{fd.kind}}</span>
+<span style="flex: 1; min-width: 0"><span style="display: block; font-size: 12.5px; font-weight: 600">{{fd.name}}</span><span style="display: block; color: var(--mute); font-size: 11px">{{fd.detail}}</span></span>
+</button>
+</sc-for>
+<div style="padding: 12px 12px 4px; color: var(--head); font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em">CHART PATTERNS &amp; CHANNELS</div>
+<sc-for list="{{chartList}}" as="cl" hint-placeholder-count="4">
+<button type="button" class="sr" onClick="{{cl.pick}}" style="display: flex; align-items: center; gap: 8px; width: 100%; min-height: 38px; padding: 4px 12px; border: 0; border-bottom: 1px solid var(--rule); background: transparent; color: var(--ink); font-family: inherit; text-align: start; cursor: pointer">
+<span style="flex: none; width: 62px; padding: 1px 0; background: {{cl.bg}}; color: #FFFFFF; font-size: 9.5px; font-weight: 700; letter-spacing: 0.05em; text-align: center">{{cl.kind}}</span>
+<span style="flex: 1; min-width: 0"><span style="display: block; font-size: 12.5px; font-weight: 600">{{cl.name}}</span><span style="display: block; color: var(--mute); font-size: 11px">{{cl.detail}}</span></span>
+</button>
+</sc-for>
+<div style="padding: 12px 12px 6px; color: var(--s3); font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em">HARMONIC MODEL MATCHER · ZIGZAG PIVOTS</div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px; padding: 0 12px 8px">
+<sc-for list="{{hmList}}" as="hl" hint-placeholder-count="8">
+<button type="button" onClick="{{hl.pick}}" aria-pressed="{{hl.on}}" style="display: flex; gap: 5px; height: 22px; align-items: center; padding: 0 7px; border: 1px solid {{hl.border}}; background: {{hl.bg}}; color: {{hl.color}}; font-family: inherit; font-size: 11px; font-weight: 600; cursor: pointer"><span>{{hl.label}}</span><span style="font-family: var(--num); opacity: 0.75">{{hl.fit}}</span></button>
+</sc-for>
+</div>
+<sc-for list="{{hmChecks}}" as="hc" hint-placeholder-count="4">
+<div style="display: grid; grid-template-columns: 74px 52px 1fr 18px; align-items: center; gap: 6px; height: 26px; padding: 0 12px; border-bottom: 1px solid var(--rule); font-family: var(--num); font-size: 11.5px"><span style="color: var(--mute)">{{hc.leg}}</span><span>{{hc.value}}</span><span style="color: var(--mute)">{{hc.target}}</span><span style="color: {{hc.color}}; font-weight: 700">{{hc.mark}}</span></div>
+</sc-for>
+<div style="padding: 8px 12px 14px; color: {{hmVerdictColor}}; font-size: 12px; font-weight: 700">{{hmVerdict}}</div>
+</sc-if>
+
+<sc-if value="{{tabElliott}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; align-items: center; gap: 6px; padding: 10px 12px 6px"><span style="color: var(--head); font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em">ZIGZAG</span>
+<div style="display: flex">
+<sc-for list="{{zzOpts}}" as="zo" hint-placeholder-count="4">
+<button type="button" onClick="{{zo.pick}}" aria-pressed="{{zo.on}}" style="height: 22px; margin-inline-start: -1px; padding: 0 8px; border: 1px solid {{zo.border}}; background: {{zo.bg}}; color: {{zo.color}}; font-family: var(--num); font-size: 11px; font-weight: 600; cursor: pointer">{{zo.label}}</button>
+</sc-for>
+</div>
+<span style="margin-inline-start: auto; color: var(--mute); font-family: var(--num); font-size: 11px">{{pivotCount}} PIVOTS</span>
+</div>
+<div style="padding: 4px 12px 4px; color: var(--head); font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em">WAVE MODELS · BEST FIT ON THIS CHART</div>
+<sc-for list="{{ewList}}" as="em" hint-placeholder-count="12">
+<button type="button" class="sr" onClick="{{em.pick}}" aria-pressed="{{em.on}}" style="display: grid; grid-template-columns: 1fr 52px; align-items: center; gap: 2px 8px; width: 100%; padding: 5px 12px; border: 0; border-bottom: 1px solid var(--rule); background: {{em.bg}}; box-shadow: {{em.ring}}; color: var(--ink); font-family: inherit; text-align: start; cursor: pointer">
+<span style="font-size: 12.5px; font-weight: 600">{{em.name}}</span><span style="font-family: var(--num); font-size: 12px; font-weight: 600; text-align: end">{{em.score}}</span>
+<span style="display: flex; align-items: center; gap: 6px; color: var(--mute); font-size: 10px; letter-spacing: 0.05em"><span style="display: block; width: 90px; height: 4px; background: var(--line)"><span style="display: block; width: {{em.barW}}; height: 4px; background: {{em.barColor}}"></span></span><span>{{em.sub}}</span></span><span style="color: {{em.badgeColor}}; font-size: 9px; font-weight: 700; text-align: end">{{em.badge}}</span>
+</button>
+</sc-for>
+<div style="margin: 10px 10px 0; border: 1px solid var(--line); border-top: 2px solid var(--gold); background: var(--bg)">
+<div style="display: flex; align-items: baseline; gap: 8px; padding: 8px 10px 2px"><span style="font-size: 14px; font-weight: 700">{{ewName}}</span><span style="color: var(--mute); font-size: 10px; font-weight: 700; letter-spacing: 0.08em">{{ewKind}}</span><span style="margin-inline-start: auto; font-family: var(--num); font-size: 14px; font-weight: 700">{{ewScore}}</span></div>
+<div style="padding: 0 10px 6px; color: {{ewVerdictColor}}; font-size: 11px; font-weight: 700; letter-spacing: 0.05em">{{ewVerdict}}</div>
+<div style="padding: 0 10px 6px; color: var(--mute); font-family: var(--num); font-size: 10.5px">{{ewSpan}}</div>
+<sc-for list="{{ewWaves}}" as="ww" hint-placeholder-count="6">
+<div style="display: grid; grid-template-columns: 26px 1fr 52px 52px; align-items: center; height: 22px; padding: 0 10px; border-top: 1px solid var(--rule); font-family: var(--num); font-size: 11.5px"><span style="color: var(--gold); font-weight: 700">{{ww.label}}</span><span style="color: var(--mute)">{{ww.date}}</span><span style="text-align: end">{{ww.price}}</span><span style="text-align: end; color: {{ww.color}}">{{ww.move}}</span></div>
+</sc-for>
+<div style="padding: 8px 10px 2px; color: var(--head); font-size: 10px; font-weight: 700; letter-spacing: 0.12em">RULES (MUST HOLD)</div>
+<sc-for list="{{ewRules}}" as="ru" hint-placeholder-count="4">
+<div style="display: grid; grid-template-columns: 16px 1fr; gap: 6px; padding: 3px 10px; font-size: 11.5px"><span style="color: {{ru.color}}; font-weight: 700">{{ru.mark}}</span><span>{{ru.text}}</span></div>
+</sc-for>
+<div style="padding: 8px 10px 2px; color: var(--head); font-size: 10px; font-weight: 700; letter-spacing: 0.12em">GUIDELINES</div>
+<sc-for list="{{ewGuides}}" as="gu" hint-placeholder-count="3">
+<div style="display: grid; grid-template-columns: 16px 1fr auto; gap: 6px; padding: 3px 10px; font-size: 11.5px"><span style="color: {{gu.color}}; font-weight: 700">{{gu.mark}}</span><span>{{gu.text}}</span><span style="color: var(--mute); font-family: var(--num)">{{gu.value}}</span></div>
+</sc-for>
+<div style="padding: 8px 10px 2px; color: var(--head); font-size: 10px; font-weight: 700; letter-spacing: 0.12em">FIBONACCI TARGETS</div>
+<sc-for list="{{ewTgtRows}}" as="tr" hint-placeholder-count="2">
+<div style="display: grid; grid-template-columns: 1fr 44px 58px; align-items: center; gap: 6px; padding: 3px 10px; font-size: 11.5px"><span>{{tr.text}}</span><span style="font-family: var(--num); font-weight: 600; text-align: end">{{tr.value}}</span><span style="font-family: var(--num); text-align: end; color: {{tr.color}}">{{tr.dist}}</span></div>
+</sc-for>
+<div style="height: 8px"></div>
+</div>
+<div style="padding: 8px 12px 14px; color: var(--mute); font-size: 11px; line-height: 1.45">Every model is tested on every run of ZigZag pivots; the best-fitting run is drawn. Fit = rules (double weight) + guidelines. Prices are read from the PRO 12 chart and are approximate.</div>
+</sc-if>
+
+<sc-if value="{{tabData}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; gap: 8px; padding: 10px 12px 4px; color: var(--head); font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em">DATA WINDOW · <span style="color: var(--ink)">{{d.date}}</span><span style="flex: 1"></span><button type="button" onClick="{{dwSettings}}" title="Data window settings" aria-label="Data window settings" style="height: 18px; padding: 0 4px; border: 1px solid var(--line3); background: transparent; color: var(--mute); cursor: pointer; font-size: 11px">⚙</button></div>
+<sc-for list="{{dataRows}}" as="dr" hint-placeholder-count="14">
+<div style="display: flex; justify-content: space-between; height: 24px; align-items: center; padding: 0 12px; border-bottom: 1px solid var(--rule)"><span style="color: var(--mute)">{{dr.label}}</span><span style="color: {{dr.color}}; font-family: var(--num); font-weight: 600">{{dr.value}}</span></div>
+</sc-for>
+</sc-if>
+
+</div>
+</div>
+
+</div>
+
+<div style="display: flex; flex-direction: column; flex: none; border-top: 1px solid var(--line3); background: var(--panel2)">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; flex: none; min-height: 32px; padding: 0 8px; border-bottom: 1px solid var(--line)">
+<button type="button" onClick="{{toggleScan}}" aria-expanded="{{scanOpen}}" style="display: flex; align-items: center; gap: 6px; height: 26px; padding: 0 6px; border: 0; background: transparent; color: var(--acc); font-family: inherit; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; cursor: pointer"><span>{{scanArrow}}</span><span>MARKET PATTERN SCANNER</span></button>
+<span style="color: var(--mute); font-family: var(--num); font-size: 11px">TDWL MAIN MARKET · DAILY CANDLE · 08 OCT 10:59 · {{scanCount}} SYMBOLS</span>
+<div style="display: flex; gap: 4px; margin-inline-start: auto">
+<sc-for list="{{scanFilters}}" as="sf" hint-placeholder-count="4">
+<button type="button" onClick="{{sf.pick}}" aria-pressed="{{sf.on}}" style="display: flex; align-items: center; gap: 6px; height: 22px; padding: 0 8px; border: 1px solid {{sf.border}}; background: {{sf.bg}}; color: {{sf.color}}; font-family: inherit; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; cursor: pointer"><span style="width: 6px; height: 6px; background: {{sf.dot}}"></span><span>{{sf.label}}</span><span style="font-family: var(--num); font-weight: 500">{{sf.count}}</span></button>
+</sc-for>
+</div>
+</div>
+<sc-if value="{{scanOpen}}" hint-placeholder-val="{{ true }}">
+<div style="display: grid; grid-template-columns: 70px minmax(120px, 1.2fr) minmax(150px, 1.4fr) 76px 70px 70px 110px 90px 80px minmax(160px, 1.6fr); align-items: center; flex: none; height: 24px; padding: 0 8px; background: var(--band); color: var(--mute); font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em">
+<span>SYMBOL</span><span>NAME</span><span>PATTERN</span><span>BIAS</span><span style="text-align: end">LAST</span><span style="text-align: end">% CHG</span><span style="text-align: end">NET CASH</span><span style="padding-inline-start: 12px">CLOSE IN RANGE</span><span>STRENGTH</span><span>FLAGS</span>
+</div>
+<div style="height: 140px; overflow: auto">
+<sc-for list="{{scanRows}}" as="sw" hint-placeholder-count="20">
+<div class="sr" style="display: grid; grid-template-columns: 70px minmax(120px, 1.2fr) minmax(150px, 1.4fr) 76px 70px 70px 110px 90px 80px minmax(160px, 1.6fr); align-items: center; height: 26px; padding: 0 8px; border-bottom: 1px solid var(--rule); background: {{sw.bg}}; font-family: var(--num); font-size: 12px">
+<span style="color: var(--acc); font-weight: 700">{{sw.sym}}</span>
+<span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--sans); font-weight: 600">{{sw.name}}</span>
+<span style="font-family: var(--sans); font-weight: 600">{{sw.pattern}}</span>
+<span><span style="padding: 1px 5px; background: {{sw.biasBg}}; color: #FFFFFF; font-family: var(--sans); font-size: 9.5px; font-weight: 700; letter-spacing: 0.05em">{{sw.bias}}</span></span>
+<span style="text-align: end">{{sw.last}}</span>
+<span style="text-align: end; color: {{sw.color}}">{{sw.pct}}</span>
+<span style="text-align: end; color: {{sw.netColor}}">{{sw.net}}</span>
+<span style="padding-inline-start: 12px"><span style="position: relative; display: block; width: 70px; height: 4px; background: var(--line3)"><span style="position: absolute; top: -3px; left: {{sw.pos}}; width: 3px; height: 10px; margin-inline-start: -1px; background: var(--acc)"></span></span></span>
+<span style="color: var(--acc); letter-spacing: 2px">{{sw.strength}}</span>
+<span style="color: var(--mute); font-size: 10.5px">{{sw.flags}}</span>
+</div>
+</sc-for>
+</div>
+</sc-if>
+</div>
+
+<sc-if value="{{catalogOpen}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; background: var(--scrim)">
+<div role="dialog" aria-label="Indicators, patterns and tools" style="display: flex; flex-direction: column; width: 1040px; max-width: calc(100% - 40px); height: 700px; max-height: calc(100% - 40px); background: var(--bg); border: 1px solid var(--line3); border-top: 3px solid var(--acc); box-shadow: var(--shadow)">
+<div style="display: flex; align-items: center; gap: 12px; flex: none; height: 52px; padding: 0 10px 0 16px; border-bottom: 1px solid var(--line)">
+<span style="font-size: 16px; font-weight: 700">Indicators, patterns &amp; tools</span>
+<span style="color: var(--mute); font-family: var(--num); font-size: 11.5px">{{libTotal}} IN LIBRARY · {{onChartCount}} ON THIS CHART</span>
+<label style="display: flex; align-items: center; gap: 8px; width: 340px; height: 32px; box-sizing: border-box; margin-inline-start: auto; padding: 0 10px; border: 1px solid var(--acc); background: var(--bg); color: var(--acc)">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true" style="stroke-width: 2; stroke-linecap: round"><path d="M10.5 18a7.5 7.5 0 1 0 0-15a7.5 7.5 0 0 0 0 15zM16 16l5 5"></path></svg>
+<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%)">Search indicators, patterns and tools</span>
+<input type="search" value="{{search}}" onChange="{{onSearch}}" placeholder="Search, e.g. RSI, Gartley, flat, Keltner" style="flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; outline: 0; background: transparent; color: var(--ink); font-family: inherit; font-size: 13px">
+</label>
+<button type="button" aria-label="Close" onClick="{{closeCatalog}}" style="display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; border: 0; background: transparent; color: var(--mute); cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true" style="stroke-width: 2; stroke-linecap: round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px; flex: none; min-height: 40px; padding: 0 16px; border-bottom: 1px solid var(--line); background: var(--panel)">
+<span style="color: var(--head); font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em">QUICK SETUPS</span>
+<sc-for list="{{presets}}" as="ps" hint-placeholder-count="6">
+<button type="button" class="tb" onClick="{{ps.pick}}" style="height: 26px; padding: 0 10px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer">{{ps.label}}</button>
+</sc-for>
+<span style="margin-inline-start: auto; color: var(--mute); font-size: 11px">One click replaces what is on the chart</span>
+</div>
+<div style="flex: 1; min-height: 0; display: flex">
+<div style="flex: none; width: 250px; overflow: auto; padding: 6px 0; border-inline-end: 1px solid var(--line); background: var(--panel2)">
+<sc-for list="{{cats}}" as="ca" hint-placeholder-count="13">
+<button type="button" onClick="{{ca.pick}}" aria-pressed="{{ca.on}}" style="display: flex; align-items: center; justify-content: space-between; width: 100%; height: 34px; padding: 0 14px; border: 0; background: {{ca.bg}}; box-shadow: {{ca.ring}}; color: {{ca.color}}; font-family: inherit; font-size: 13px; font-weight: 600; text-align: start; cursor: pointer"><span>{{ca.name}}</span><span style="color: var(--mute); font-family: var(--num); font-size: 11.5px">{{ca.count}}</span></button>
+</sc-for>
+</div>
+<div style="flex: 1; min-width: 0; overflow: auto; padding: 8px 16px">
+<div style="display: flex; align-items: center; gap: 8px; padding: 4px 0 8px; border-bottom: 1px solid var(--line)"><span style="font-size: 13px; font-weight: 700">{{listTitle}}</span></div>
+<sc-for list="{{libItems}}" as="li" hint-placeholder-count="12">
+<div class="sr" style="display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 4px; border-bottom: 1px solid var(--rule); background: {{li.rowBg}}">
+<button type="button" class="ib" onClick="{{li.fav}}" aria-label="{{li.starLabel}}" title="{{li.starLabel}}" style="flex: none; width: 26px; height: 26px; padding: 0; border: 0; background: transparent; color: {{li.starColor}}; font-size: 16px; cursor: pointer">{{li.star}}</button>
+<span style="flex: 1; min-width: 0"><span style="font-size: 13px; font-weight: 600">{{li.name}}</span> <span style="color: var(--mute); font-family: var(--num); font-size: 11.5px">{{li.params}}</span><span style="display: block; color: var(--dim); font-size: 10.5px">{{li.group}}</span></span>
+<span style="flex: none; padding: 1px 6px; border: 1px solid {{li.tagColor}}; color: {{li.tagColor}}; font-size: 9.5px; font-weight: 700; letter-spacing: 0.06em">{{li.tag}}</span>
+<button type="button" onClick="{{li.toggle}}" aria-pressed="{{li.on}}" style="flex: none; min-width: 104px; height: 28px; padding: 0 10px; border: 1px solid {{li.border}}; background: {{li.bg}}; color: {{li.color}}; font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer">{{li.action}}</button>
+</div>
+</sc-for>
+<sc-if value="{{libEmpty}}" hint-placeholder-val="{{ false }}"><div style="padding: 40px; text-align: center; color: var(--mute)">Nothing matches. <button type="button" onClick="{{clearSearch}}" style="border: 0; background: transparent; color: var(--acc); font: inherit; text-decoration: underline; cursor: pointer">Clear search</button></div></sc-if>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 16px; flex: none; padding: 8px 16px; border-top: 1px solid var(--line); color: var(--mute); font-size: 11px">
+<span><span style="color: var(--up); font-weight: 700">LIVE</span> calculated from this chart</span>
+<span><span style="color: var(--s1); font-weight: 700">AUTO-DETECT</span> drawn by the pattern engine</span>
+<span><span style="color: var(--gold); font-weight: 700">WAVE MODEL</span> fitted in the Elliott tab</span>
+<span><span style="font-weight: 700">NEEDS …</span> switches on when the Smart Ticker feed supplies volume, cash flow or longer history</span>
+<span style="margin-inline-start: auto">★ adds to Favourites · × on the chart removes</span>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{cmenu.open}}" hint-placeholder-val="{{ false }}">
+<button type="button" aria-label="Close menu" onClick="{{cmenu.close}}" style="position: absolute; inset: 0; z-index: 44; border: 0; background: transparent; cursor: default"></button>
+<div role="menu" aria-label="Chart menu" style="position: absolute; left: {{cmenu.x}}; top: {{cmenu.y}}; z-index: 45; width: 290px; padding-bottom: 4px; background: var(--panel); border: 1px solid var(--line3); border-top: 2px solid var(--ai); box-shadow: var(--shadow); font-family: var(--sans); font-size: 12.5px">
+<div style="padding: 7px 12px 6px; border-bottom: 1px solid var(--line)"><div style="display: flex; gap: 8px; align-items: baseline"><span style="color: var(--acc); font-family: var(--num); font-weight: 700">{{lv.sym}}</span><span style="font-weight: 600">{{cmenu.date}}</span><span style="margin-inline-start: auto; font-family: var(--num); font-weight: 700">{{cmenu.close2}}</span></div><div style="color: var(--mute); font-family: var(--num); font-size: 10.5px">{{cmenu.ohlc}}</div></div>
+<div style="padding: 6px 12px 2px; color: var(--ai); font-size: 10px; font-weight: 700; letter-spacing: 0.08em">✦ ASK PRO AI</div>
+<sc-for list="{{cmenu.ai}}" as="it" hint-placeholder-count="7"><button type="button" class="mi" role="menuitem" onClick="{{it.pick}}" style="display: flex; align-items: center; gap: 8px; width: 100%; height: 26px; padding: 0 12px; border: 0; background: transparent; color: var(--ink); font-family: inherit; font-size: 12.5px; text-align: start; cursor: pointer"><span style="width: 14px; color: var(--ai)">✦</span><span>{{it.label}}</span></button></sc-for>
+<div style="height: 1px; margin: 4px 0; background: var(--line)"></div>
+<sc-for list="{{cmenu.more}}" as="it" hint-placeholder-count="3"><button type="button" class="mi" role="menuitem" onClick="{{it.pick}}" style="display: flex; align-items: center; gap: 8px; width: 100%; height: 26px; padding: 0 12px; border: 0; background: transparent; color: var(--ink); font-family: inherit; font-size: 12.5px; text-align: start; cursor: pointer"><span style="width: 14px; color: var(--mute)">{{it.ic}}</span><span>{{it.label}}</span></button></sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ai.open}}" hint-placeholder-val="{{ false }}">
+<aside aria-label="Ask PRO AI" style="position: absolute; top: 72px; right: 0; bottom: 0px; z-index: 46; display: flex; flex-direction: column; width: 440px; background: var(--bg); border-inline-start: 1px solid var(--line3); border-top: 3px solid var(--ai); box-shadow: var(--shadow); color: var(--ink); font-family: var(--sans); font-size: 12.5px">
+<div style="display: flex; align-items: center; gap: 8px; flex: none; height: 40px; padding: 0 6px 0 12px; border-bottom: 1px solid var(--line)">
+<span style="display: flex; align-items: center; justify-content: center; width: 22px; height: 22px; background: var(--ai); color: #FFFFFF; font-size: 13px">✦</span>
+<span style="font-size: 13.5px; font-weight: 700">Ask PRO AI</span>
+<span style="color: {{ai.badgeInk}}; font-size: 11px; font-weight: 700">{{ai.badge}}</span>
+<button type="button" onClick="{{ai.clear}}" style="margin-inline-start: auto; height: 24px; padding: 0 8px; border: 0; background: transparent; color: var(--mute); font-family: inherit; font-size: 11px; cursor: pointer">Clear</button>
+<button type="button" aria-label="Close Ask PRO AI" onClick="{{ai.close}}" style="width: 30px; height: 30px; border: 0; background: transparent; color: var(--mute); font-size: 18px; cursor: pointer">×</button>
+</div>
+<div style="flex: none; padding: 7px 12px; border-bottom: 1px solid var(--line); background: var(--aibg)"><div style="color: var(--ai); font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em">CONTEXT</div><div style="font-size: 12px; font-weight: 600">{{ai.title}}</div><div style="color: var(--ink2); font-size: 11px">{{ai.sub}}</div></div>
+<div style="flex: 1; min-height: 0; overflow: auto; padding: 10px 12px">
+<sc-if value="{{ai.empty}}" hint-placeholder-val="{{ true }}"><div style="color: var(--ink2); line-height: 1.5">Ask about what you see. Pick a question below or type your own.</div><div style="margin-top: 6px; color: var(--mute); font-size: 11px; line-height: 1.4">{{ai.note}}</div></sc-if>
+<sc-for list="{{ai.msgs}}" as="m" hint-placeholder-count="2">
+<sc-if value="{{m.isUser}}" hint-placeholder-val="{{ false }}"><div style="display: flex; justify-content: flex-end; margin: 8px 0"><div style="max-width: 85%; padding: 7px 10px; background: var(--ai); color: #FFFFFF; line-height: 1.45">{{m.text}}</div></div></sc-if>
+<sc-if value="{{m.isAi}}" hint-placeholder-val="{{ true }}"><div style="margin: 8px 0; padding: 8px 10px; border: 1px solid var(--line); border-inline-start: 3px solid var(--ai); background: var(--panel)"><div style="display: flex; gap: 8px; color: var(--ai); font-size: 10.5px; font-weight: 700"><span>{{m.via}}</span><span style="color: var(--mute); font-weight: 500">{{m.topic}}</span></div><div style="margin-top: 3px; line-height: 1.5; white-space: pre-line">{{m.text}}</div></div></sc-if>
+</sc-for>
+<sc-if value="{{ai.busy}}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: center; gap: 8px; color: var(--ai)">✦ Thinking… <button type="button" onClick="{{ai.stop}}" style="height: 22px; padding: 0 8px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink2); font-family: inherit; font-size: 11px; cursor: pointer">STOP</button></div></sc-if>
+</div>
+<div style="flex: none; padding: 8px 12px 10px; border-top: 1px solid var(--line); background: var(--panel2)">
+<div style="display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 7px"><sc-for list="{{ai.suggest}}" as="s" hint-placeholder-count="5"><button type="button" onClick="{{s.pick}}" style="height: 22px; padding: 0 8px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink2); font-family: inherit; font-size: 11px; cursor: pointer">{{s.label}}</button></sc-for></div>
+<div style="display: flex; gap: 6px"><textarea value="{{ai.input}}" onChange="{{ai.onInput}}" onKeyDown="{{ai.onKey}}" rows="2" placeholder="Ask anything… (Enter to send)" aria-label="Ask PRO AI" style="flex: 1; resize: none; padding: 6px 8px; border: 1px solid var(--line3); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 12.5px">{{ai.input}}</textarea><button type="button" onClick="{{ai.send}}" style="width: 70px; border: 0; background: var(--ai); color: #FFFFFF; font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer">SEND</button></div>
+</div>
+</aside>
+</sc-if>
+
+</div>

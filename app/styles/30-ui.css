@@ -1,0 +1,198 @@
+/* 30-ui.css */
+/* 1.7 new screens: panels, sign-in screen, user badge, chart extras. Colours come from the theme tokens (dark + light). */
+
+/* user badge in the top bar */
+.sx-userbadge { flex: none; display: inline-flex; align-items: center; gap: 7px; height: 26px; max-width: 220px; margin-inline-start: 10px; padding: 0 10px 0 3px; border: 1px solid #2A3B57; border-radius: 13px; background: transparent; color: #E6EDF7; font: 600 12px 'IBM Plex Sans', 'Segoe UI', sans-serif; cursor: pointer; }
+.sx-userbadge:hover { border-color: #1463FF; }
+.sx-ub-i { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #1463FF; color: #fff; font-size: 11px; font-weight: 700; }
+.sx-ub-n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sx-userbadge.sx-ub-off .sx-ub-i { background: #64748B; }
+html[data-sts-theme="light"] .sx-userbadge { border-color: #CBD5E1; color: #0B1524; }
+
+/* sign-in screen */
+.sx-gate { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; padding: 24px; background: radial-gradient(ellipse at 20% 0%, #1b3761 0, #0b1524 55%, #070d17 100%); }
+.sx-gate-card { width: min(440px, 100%); padding: 30px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); color: var(--ink); box-shadow: 0 24px 80px rgba(0,0,0,.45); }
+.sx-gate-card h1 { margin: 0; font-size: 24px; }
+.sx-gate-card p { margin: 6px 0 20px; }
+.sx-gate-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; font-size: 11.5px; letter-spacing: .1em; }
+.sx-gate-logo { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 9px; background: var(--acc); color: var(--onacc); font-weight: 900; letter-spacing: 0; }
+.sx-gate-go { width: 100%; height: 38px; margin-top: 12px; font-size: 14px; }
+.sx-gate-demo { width: 100%; margin-top: 8px; }
+.sx-gate-st { min-height: 18px; margin-top: 8px; font-size: 12.5px; color: var(--mute); }
+.sx-gate-st.sx-err, .sx-err { color: var(--dn); }
+.sx-gate-help { margin-top: 12px; font-size: 11.5px; line-height: 1.5; }
+
+/* floating panels */
+.sx-panel { position: fixed; display: flex; flex-direction: column; min-width: 300px; min-height: 180px; background: var(--panel); color: var(--ink); border: 1px solid var(--line3); border-radius: 8px; box-shadow: var(--shadow); overflow: hidden; }
+.sx-p-head { display: flex; align-items: center; gap: 8px; flex: none; min-height: 34px; padding: 3px 6px 3px 12px; background: var(--panel2); border-bottom: 1px solid var(--line); cursor: move; user-select: none; }
+.sx-p-title { font-weight: 700; white-space: nowrap; }
+.sx-p-sym { width: 86px; height: 24px; padding: 0 7px; border: 1px solid var(--line3); border-radius: 5px; background: var(--bg); color: var(--acc); font: 700 12.5px var(--num); text-transform: uppercase; cursor: text; }
+.sx-p-link { width: 12px; height: 12px; padding: 0; border: 2px solid var(--line3); border-radius: 50%; background: transparent; cursor: pointer; }
+.sx-p-link.on { border-color: var(--acc); background: var(--acc); }
+.sx-p-tools { display: flex; align-items: center; gap: 6px; flex: 1; min-width: 0; flex-wrap: wrap; justify-content: flex-end; cursor: default; }
+.sx-p-tools .sx-select, .sx-p-tools .sx-input { width: auto; height: 26px; }
+.sx-p-body { flex: 1; min-height: 0; overflow: auto; padding: 10px 12px; }
+.sx-p-grip { position: absolute; right: 0; bottom: 0; width: 14px; height: 14px; cursor: nwse-resize; background: linear-gradient(135deg, transparent 50%, var(--line3) 50%); }
+[dir=rtl] .sx-p-grip { right: auto; left: 0; cursor: nesw-resize; background: linear-gradient(225deg, transparent 50%, var(--line3) 50%); }
+.sx-detached { min-height: 100vh; display: flex; flex-direction: column; background: var(--panel); color: var(--ink); font: 13px/1.45 var(--sans); }
+.sx-detached .sx-p-body { flex: 1; overflow: auto; padding: 10px 12px; }
+.sx-detached .sx-p-head { cursor: default; justify-content: space-between; }
+body:has(.sx-detached) { margin: 0; }
+
+.sx-seg { display: inline-flex; border: 1px solid var(--line3); border-radius: 6px; overflow: hidden; }
+.sx-seg-b { height: 26px; padding: 0 10px; border: 0; background: var(--bg); color: var(--ink2); font: 600 12px var(--sans); cursor: pointer; }
+.sx-seg-b + .sx-seg-b { border-inline-start: 1px solid var(--line3); }
+.sx-seg-b.on { background: var(--acc); color: var(--onacc); }
+.sx-kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 6px; margin-bottom: 10px; }
+.sx-kpi { display: flex; flex-direction: column; gap: 2px; padding: 7px 9px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel2); }
+.sx-kpi span { color: var(--mute); font-size: 10.5px; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; }
+.sx-kpi b { font-size: 14px; }
+.sx-canvas { display: block; width: 100%; height: 200px; margin: 6px 0 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); }
+.sx-cols2, .sx-cols3 { display: grid; gap: 12px; margin-top: 8px; }
+.sx-cols2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sx-cols3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 900px) { .sx-cols2, .sx-cols3 { grid-template-columns: 1fr; } }
+.sx-h { margin: 12px 0 6px; color: var(--head); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.sx-note { margin-top: 10px; padding: 8px 10px; border-inline-start: 3px solid var(--acc); background: var(--panel2); color: var(--mute); font-size: 11.5px; line-height: 1.5; }
+.sx-empty { padding: 28px 12px; text-align: center; }
+.sx-table.sx-dense td { padding: 3px 8px; } .sx-table tr.sx-click { cursor: pointer; }
+.sx-legend { display: flex; flex-wrap: wrap; gap: 6px; }
+.sx-chip { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 4px 0 8px; border: 1px solid var(--line3); border-radius: 12px; font: 600 12px var(--num); }
+.sx-chip i { width: 9px; height: 9px; border-radius: 50%; }
+.sx-x { border: 0; background: transparent; color: var(--mute); font-size: 15px; cursor: pointer; }
+.sx-co-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.sx-co-sym { color: var(--acc); font: 700 20px var(--num); } .sx-co-name { font-weight: 700; }
+.sx-co-px { display: flex; flex-direction: column; align-items: flex-end; } .sx-co-px b { font-size: 24px; }
+.sx-btn.sx-ai { border-color: var(--ai); color: var(--ai); background: var(--aibg); }
+.sx-steps { margin: 8px 0 0; padding-inline-start: 20px; color: var(--ink2); font-size: 12.5px; line-height: 1.6; }
+.sx-form { display: flex; flex-direction: column; gap: 8px; }
+.sx-f { display: grid; grid-template-columns: 180px 1fr; align-items: center; gap: 10px; color: var(--mute); font-size: 12.5px; }
+.sx-f.sx-f-top { align-items: start; }
+.sx-cols { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 4px 10px; }
+.sx-check.sx-sm { font-size: 12px; }
+.sx-li { display: flex; align-items: center; gap: 6px; padding: 7px 4px; border-bottom: 1px solid var(--rule); }
+.sx-code { height: auto !important; min-height: 240px; padding: 8px !important; font: 12.5px/1.5 var(--num) !important; white-space: pre; }
+.sx-help details { padding: 6px 0; border-bottom: 1px solid var(--rule); } .sx-help summary { font-weight: 700; cursor: pointer; } .sx-help p { margin: 6px 0 2px; color: var(--ink2); line-height: 1.5; }
+.sx-help { max-height: 56vh; overflow: auto; margin-top: 8px; }
+.sx-mgrid { display: grid; gap: 8px; height: 100%; }
+.sx-mgrid.sx-m2 { grid-template-columns: 1fr 1fr; } .sx-mgrid.sx-m4 { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
+.sx-mcell { display: flex; flex-direction: column; gap: 6px; min-height: 0; padding: 6px; border: 1px solid var(--line); border-radius: 6px; }
+.sx-mcell .sx-input, .sx-mcell .sx-select { width: auto; height: 24px; }
+.sx-mcell .sx-canvas { height: auto; margin: 0; }
+.sx-tip { position: fixed; z-index: 5; display: none; padding: 7px 9px; border: 1px solid var(--line3); border-radius: 6px; background: var(--panel); color: var(--ink); box-shadow: var(--shadow); font-size: 12px; line-height: 1.5; pointer-events: none; }
+.sx-solo-bar { display: flex; align-items: center; gap: 10px; margin-inline-start: auto; color: #B9C6D8; font-size: 12px; }
+html.sx-solo #nav-tabs, html.sx-solo .sx-tab-plus { display: none !important; }
+
+/* Pro Chart: enlarge the chart or the indicator panes (C3) */
+.pc-max-chart .pc-side, .pc-max-chart .pc-quote, .pc-max-chart .pc-auto { display: none !important; }
+.pc-max-panes .pc-price { flex: 0 0 160px !important; min-height: 160px !important; }
+.pc-max-panes .pc-pane { flex: 1 1 0 !important; height: auto !important; min-height: 110px; }
+[data-pc-chart] { cursor: crosshair; }
+/* indicator pane resize grip (item 22) */
+.pc-pane-grip { position: absolute; left: 0; right: 0; top: -3px; height: 7px; z-index: 6; cursor: row-resize; }
+.pc-pane-grip:hover { background: color-mix(in srgb, var(--acc) 35%, transparent); }
+/* organised settings (item 19) */
+.sx-set { display: grid; grid-template-columns: 190px 1fr; gap: 14px; margin-top: 10px; min-height: 360px; }
+.sx-set-nav { display: flex; flex-direction: column; gap: 2px; border-inline-end: 1px solid var(--line); padding-inline-end: 10px; }
+.sx-set-nb { height: 32px; padding: 0 10px; border: 0; border-radius: 6px; background: transparent; color: var(--ink2); font: 600 13px var(--sans); text-align: start; cursor: pointer; }
+.sx-set-nb:hover { background: var(--panel2); } .sx-set-nb.on { background: var(--sel); color: var(--acc); }
+.sx-set-pane { max-height: 60vh; overflow: auto; }
+.sx-set-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 9px 2px; border-bottom: 1px solid var(--rule); }
+.sx-set-row > span { color: var(--ink); }
+/* panel row spacing (item 33) */
+.sx-p-body.sx-roomy .sx-table td { padding: 8px 8px; } .sx-p-body.sx-tight .sx-table td { padding: 2px 6px; }
+/* user drawings on Pro Chart (above the chart, below panels and dialogs; clicks go through to the chart) */
+.sx-draw { position: fixed; pointer-events: none; overflow: hidden; }
+/* the drawing layer and the tooltip must let every click through to the chart and its menus
+   (#sts-layer > * turns clicks on for layer children, which made the drawing layer eat the clicks) */
+#sts-layer > .sx-draw, #sts-layer > .sx-tip, #sts-layer > .sx-draw * { pointer-events: none !important; }
+.sx-draw-pre { opacity: .75; }
+.sx-draw text { paint-order: stroke; stroke: var(--bg, #fff); stroke-width: 3px; stroke-linejoin: round; }
+
+/* 1.9 item 1: panels share one front-to-back order with the Market Watch floating windows (#sts-panels has no stacking context) */
+#sts-panels { font: 13px/1.45 var(--sans); color: var(--ink); }
+#sts-panels *, #sts-panels { box-sizing: border-box; }
+.sx-p-pin { font-size: 13px; opacity: .45; filter: grayscale(1); }
+.sx-p-pin.on { opacity: 1; filter: none; background: var(--chip); }
+/* minimized panels */
+.sx-dock { position: fixed; left: 8px; bottom: 6px; z-index: 2147400000; display: flex; gap: 6px; flex-wrap: wrap; max-width: calc(100vw - 16px); pointer-events: none; }
+.sx-dock-chip { pointer-events: auto; height: 26px; max-width: 220px; padding: 0 10px; border: 1px solid var(--line3); border-radius: 6px; background: var(--panel); color: var(--ink); font: 600 12px var(--sans); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; box-shadow: var(--shadow); }
+.sx-dock-chip:hover { border-color: var(--acc); color: var(--acc); }
+[dir=rtl] .sx-dock { left: auto; right: 8px; }
+/* a floating window popped out into its own program window fills it */
+html.sx-solo-win #app section[data-win] { position: fixed !important; left: 0 !important; top: 0 !important; right: 0 !important; bottom: 0 !important; width: auto !important; height: auto !important; z-index: 2147400000 !important; }
+html.sx-solo-win .sx-solo-bar { display: none !important; }
+
+/* 1.9 live Excel tables: column picker */
+.sx-xl-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 12px; max-height: 260px; overflow: auto; padding: 4px; border: 1px solid var(--line); border-radius: 6px; margin-bottom: 10px; }
+.sx-xl-col { display: flex; align-items: center; gap: 6px; min-height: 26px; opacity: .7; }
+.sx-xl-col.on { opacity: 1; }
+.sx-xl-col .sx-check { flex: 1; min-width: 0; }
+.sx-xl-col .sx-icon-btn { width: 20px; height: 20px; font-size: 12px; }
+
+/* 1.9 item 11: toolbar of the selected drawing */
+.sx-draw-bar { position: fixed; display: flex; gap: 4px; padding: 3px; border: 1px solid var(--line3); border-radius: 7px; background: var(--panel); box-shadow: var(--shadow); z-index: 3; }
+.sx-draw-bar button { height: 26px; padding: 0 8px; border: 0; border-radius: 5px; background: transparent; color: var(--ink); font: 600 12px var(--sans); cursor: pointer; white-space: nowrap; }
+.sx-draw-bar button:hover { background: var(--sel); color: var(--acc); }
+#sts-layer > .sx-draw-bar { pointer-events: auto !important; }
+
+/* 1.9.3: floating Pro Chart windows (the full Pro Chart in a window) */
+.sx-fchart { display: block; width: 100%; height: 100%; border: 0; background: var(--bg); }
+html.sx-embed #nav, html.sx-embed .sx-solo-bar, html.sx-embed #sx-dock { display: none !important; }
+html.sx-embed body { overflow: hidden; }
+/* chart symbol box: matches as you type */
+.sx-symdd { position: fixed; z-index: 5; max-height: 360px; }
+.sx-symdd .sx-menu-item.on { background: var(--sel); color: var(--acc); }
+.sx-symdd .sx-menu-item.sx-exact { font-weight: 700; }
+
+.sx-foot td { min-width: 70px; } .sx-foot td.r { font-size: 11px; }
+
+/* 1.9.4 global symbol search */
+.sx-pal .sx-dlg-body { padding-top: 10px; }
+.sx-pal-list { max-height: 52vh; overflow: auto; }
+.sx-pal-row { display: grid; grid-template-columns: 70px 1fr auto; gap: 10px; align-items: center; padding: 7px 10px; border-radius: 6px; cursor: pointer; }
+.sx-pal-row b { color: var(--acc); }
+.sx-pal-row.on, .sx-pal-row:hover { background: var(--sel); }
+/* TASI / NOMUC bar on every screen */
+.sx-tasibar { position: fixed; left: 0; right: 0; height: 24px; display: flex; align-items: center; gap: 18px; padding: 0 12px; background: var(--panel2); border-bottom: 1px solid var(--line); font-size: 12px; z-index: 1; white-space: nowrap; overflow: hidden; }
+.sx-tb-c { display: inline-flex; gap: 6px; align-items: center; cursor: default; }
+.sx-tb-c[data-ix] { cursor: pointer; }
+html.sx-has-tasibar #app { margin-top: 24px; }
+/* watch list beside Pro Chart */
+.sx-wl-btn { position: fixed; z-index: 3; height: 22px; padding: 0 8px; border: 1px solid var(--line3); border-radius: 5px; background: var(--panel); color: var(--ink); font: 600 11.5px var(--sans); cursor: pointer; }
+.sx-wl-btn:hover { color: var(--acc); border-color: var(--acc); }
+.sx-wl { position: fixed; z-index: 2; width: 256px; display: flex; flex-direction: column; gap: 6px; padding: 6px; background: var(--panel); border: 1px solid var(--line3); border-radius: 8px; box-shadow: var(--shadow); }
+.sx-wl-rows { flex: 1; overflow: auto; min-height: 0; }
+.sx-wl-row { display: grid; grid-template-columns: 44px 1fr 56px 56px; gap: 6px; align-items: center; padding: 4px 6px; font-size: 12px; border-radius: 4px; cursor: pointer; }
+.sx-wl-row b { color: var(--acc); } .sx-wl-row .r { text-align: end; }
+.sx-wl-row.on, .sx-wl-row:hover { background: var(--sel); }
+.sx-wl-row span:nth-child(2) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* 1.9.5: a popup window shows one title bar - the window inside the popup has no minimise / maximise / close / pop-out of its own */
+html.sx-embed.sx-solo-win section[data-win] button[aria-label="Minimize"], html.sx-embed.sx-solo-win section[data-win] button[aria-label="Maximize"], html.sx-embed.sx-solo-win section[data-win] button[aria-label="Close"], html.sx-embed.sx-solo-win section[data-win] button[aria-label="Pop out"] { display: none !important; }
+/* 1.9.5: in a popup / popped-out window only the window shows - the Market Watch header (z-index 31) used to cover its top half */
+html.sx-solo-win #app *:not(:has(section[data-win])):not(section[data-win]):not(section[data-win] *) { visibility: hidden !important; }
+html.sx-solo-win section[data-win] { inset: 0 !important; border-radius: 0 !important; border: 0 !important; }
+html.sx-solo-win section[data-win] .sx-hide-solo { display: none !important; }
+/* 1.9.5: formula auto-complete */
+.sx-ac { position: fixed; min-width: 260px; max-width: 460px; max-height: 240px; overflow: auto; background: var(--bg, #fff); color: var(--ink, #111); border: 1px solid var(--line3, #ccd); border-radius: 6px; box-shadow: 0 8px 24px rgba(0,0,0,.18); font: 12px var(--mono, Consolas, monospace); padding: 3px 0; }
+.sx-ac-it { display: flex; gap: 8px; align-items: baseline; padding: 4px 10px; cursor: pointer; white-space: nowrap; }
+.sx-ac-it.on, .sx-ac-it:hover { background: var(--sel, rgba(20,99,255,.12)); }
+.sx-ac-k { width: 12px; color: var(--acc, #1463ff); font-weight: 700; }
+.sx-ac-d { color: var(--ink2, #667); font-family: var(--sans, sans-serif); overflow: hidden; text-overflow: ellipsis; }
+/* 1.9.5: dialogs never run off a small or scaled screen */
+.sx-dialog { max-width: calc(100vw / var(--sx-z, 1) - 24px) !important; max-height: calc(100vh / var(--sx-z, 1) - 24px) !important; overflow: auto; }
+/* 1.9.5: tab strip arrows + tighter tabs on narrow windows */
+.sx-tabs-arrow { flex: none; width: 22px; height: 26px; border: 0; border-radius: 4px; background: rgba(127,140,160,.22); color: inherit; font: 700 16px/1 sans-serif; cursor: pointer; padding: 0; }
+.sx-tabs-arrow:hover { background: rgba(127,140,160,.4); }
+html.sx-narrow #nav-tabs .nav-tab { padding-left: 9px !important; padding-right: 9px !important; font-size: 12.5px; }
+html.sx-narrow #nav .sub { display: none !important; }
+/* 1.9.6: while a window is moved / resized, frames (Pro Chart and popup windows) do not take the mouse */
+html.sx-dragging iframe { pointer-events: none !important; }
+html.sx-dragging, html.sx-dragging * { user-select: none !important; }
+.sx-hide-solo, .sx-hide-main { display: none !important; }
+/* 2.4: the screen headers' − and × (main window) and − □ × (inside a popup / floating chart) are hidden by a rule on
+   attributes the screens keep. The class tidy() added was taken off by every redraw, so on each live update the buttons
+   came back for up to 1.2 s, the top row wrapped to two lines and the whole interface jumped 34 px (or the header
+   buttons slid sideways on Pro Chart). */
+html.sx-main-win [data-sts-head][aria-label="Minimize"], html.sx-main-win [data-sts-head][aria-label="Close"], html.sx-embed-win [data-sts-head] { display: none !important; }
+
